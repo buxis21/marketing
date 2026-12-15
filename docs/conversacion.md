@@ -40,3 +40,4 @@ Resumen de la sesión de Claude Code en la que se creó este orquestador, para s
 - Hecho (10 dic): el agente de Portadas de Instagram sale de la skill `carrusel-instagram-westlabs`. Hace la fase de texto (preguntas y guion) y deja el encargo para montar el carrusel con la skill en Claude. Si Alba lo tenía en otro sitio, se cambia en `sync.py` y `reglas/portadas.md`.
 - Decidir si se borra el artefacto duplicado del orquestador (https://claude.ai/artifact/XAfErdpZuTjiikk1oUfHCq), creado antes de pasar el diseño a la app instalada.
 - Opcional: una tarea programada que pase `sync.py --pull` y vuelva a publicar cada noche.
+- Hecho (15 dic): agente de Vídeos animados (id `animados`) con la skill `videos-westlabs`, que Alba pasó como archivo. Hace la idea, el guion, los datos por verificar y el copy; el montaje (voz, escenas, render) se hace con la skill en su ordenador. Es distinto del agente de Vídeo (reels con clips grabados).

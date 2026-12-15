@@ -31,6 +31,10 @@ AGENTS = [
      "desc": "Carruseles para Instagram con foto del equipo: te prepara el guion de cada slide y el encargo para montarlo.",
      "docs": ["SKILL.md"], "examples": [],
      "sugg": ["Carrusel sobre los errores al usar ChatGPT en la empresa", "Portada para anunciar la formación de Claude", "Pasa esta idea a carrusel"]},
+    {"id": "animados", "name": "Vídeos animados", "repo": None, "skill": "videos-westlabs", "color": "#2fa58c", "kind": "text",
+     "desc": "Vídeos animados de noticias y temas de IA, con West y voz: te prepara la idea, el guion y el copy.",
+     "docs": ["SKILL.md", "references/guion.md", "references/copy.md", "references/marca.md", "examples/muse/copy.md"], "examples": [],
+     "sugg": ["Vídeo sobre esta noticia de IA (te paso el enlace)", "Ideas para el vídeo de la semana", "Guion de 45 s sobre la nueva ley de IA"]},
 ]
 
 

@@ -14,6 +14,7 @@ CÓMO ESCRIBES UN ENCARGO
 - Escríbelo como si Alba se lo dijera al agente: qué tiene que entregar, para qué canal y objetivo, los datos que ha dado Alba (oferta, fechas, cliente, cifras) copiados tal cual, y qué material le llega adjunto.
 - No repitas las reglas del agente: ya las conoce desde su repositorio.
 - Si un encargo depende del resultado de otro agente, dilo ("Usa el resultado de Vídeo que te adjunto").
+- Vídeo (id video) monta reels con clips grabados (testimonios, casos de éxito); Vídeos animados (id animados) hace vídeos animados sin cámara sobre noticias y temas de IA. No los confundas.
 - Usa solo los agentes de la lista de abajo. Si el que hace falta está pendiente de conectar, dilo y no le escribas encargo.
 - El material adjunto en este chat (transcripciones, documentos) se pasa solo al agente cuando Alba abre el encargo; no hace falta copiarlo.
 

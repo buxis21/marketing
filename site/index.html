@@ -213,7 +213,7 @@ body.hubmode .app{background:radial-gradient(ellipse 70% 60% at 50% 52%,#143272 
 .orblab small{font-weight:400;font-size:11.5px;color:#a9bbdc}
 .orblab .go{margin-top:6px;font-size:12px;font-weight:600;color:#07102a;background:#6BC3E1;border-radius:99px;padding:5px 12px;box-shadow:0 0 18px -2px rgba(107,195,225,.6)}
 .node{position:relative;z-index:1;text-align:left;display:flex;flex-direction:column;gap:7px;padding:13px 14px;border-radius:16px;color:#eef4ff;background:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.03) 60%);border:1px solid rgba(150,190,255,.20);box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 24px 48px -28px rgba(0,0,0,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:border-color .2s,box-shadow .2s,transform .2s}
-.node.L{grid-column:1;grid-row:var(--r)}.node.R{grid-column:3;grid-row:var(--r)}
+.node.L{grid-column:1;grid-row:var(--r)}.node.R{grid-column:3;grid-row:var(--r)}.node.C{grid-column:2;grid-row:var(--r);margin-top:4px;justify-self:center;width:100%;max-width:280px}
 .node:hover{border-color:color-mix(in srgb,var(--ac) 70%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 0 1px color-mix(in srgb,var(--ac) 30%,transparent),0 18px 44px -18px color-mix(in srgb,var(--ac) 70%,transparent);transform:translateY(-2px)}
 .node.off{border-style:dashed;opacity:.62;cursor:default;transform:none;box-shadow:none}
 .node .nt{display:flex;align-items:center;gap:10px}.node .tile{width:36px;height:36px;border-radius:10px}
@@ -239,7 +239,7 @@ body.hubmode .app{background:radial-gradient(ellipse 70% 60% at 50% 52%,#143272 
 .enc .md{font-size:13px}
 .enc .go{margin-top:10px;padding:8px 14px;border-radius:10px;background:var(--brand);color:var(--onbrand);font-weight:600;font-size:14px;min-height:40px}
 .enc .go[disabled]{opacity:.5;cursor:default}
-@media(max-width:900px){.stage{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;max-width:620px}.orb{grid-column:1/-1;grid-row:1}.orb canvas{width:min(70vw,250px)}.node.L,.node.R{grid-column:auto;grid-row:auto}.wires{display:none}.orblab{margin-top:-8px}}
+@media(max-width:900px){.stage{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;max-width:620px}.orb{grid-column:1/-1;grid-row:1}.orb canvas{width:min(70vw,250px)}.node.L,.node.R{grid-column:auto;grid-row:auto}.node.C{grid-column:1/-1;grid-row:auto;margin-top:0;max-width:none}.wires{display:none}.orblab{margin-top:-8px}}
 .node .nf span:first-child{min-width:0}@media(max-width:480px){.node h2{font-size:15px}.node{padding:12px}.node p{display:none}.node .nf{flex-direction:column;gap:2px}.hubhead p{font-size:14px}}
 </style>
 </head>
@@ -283,6 +283,7 @@ const PIX = {
   video: ['............', '.##########.', '.#........#.', '.#..##....#.', '.#..###...#.', '.#..####..#.', '.#..####..#.', '.#..###...#.', '.#..##....#.', '.#........#.', '.##########.', '............'],
   publi: ['............', '.........#..', '.......###..', '.##..#####..', '.#########..', '.#########.#', '.#########..', '.##..#####.#', '..#....###..', '..#......#..', '..##........', '............'],
   newsletter: ['............', '............', '.##########.', '.##......##.', '.#.#....#.#.', '.#..#..#..#.', '.#...##...#.', '.#........#.', '.#........#.', '.##########.', '............', '............'],
+  animados: ['............', '.........#..', '........###.', '..#......#..', '..##........', '..###.......', '..####......', '..#####.....', '..####......', '..###.......', '..##........', '..#.........'],
   portadas: ['............', '.##########.', '.#........#.', '.#.....##.#.', '.#.....##.#.', '.#........#.', '.#...#....#.', '.#..###..#.#', '.#.#####.###', '.##########.', '............', '............'],
 };
 function pix(id, size = 22) {
@@ -340,7 +341,9 @@ function drawWires() {
     if (r.right - S0.left < cx - R * .5) { ex = r.right - S0.left; ey = ny; side = 'h'; }
     else if (r.left - S0.left > cx + R * .5) { ex = r.left - S0.left; ey = ny; side = 'h'; }
     else { ex = nx; ey = r.top - S0.top; side = 'v'; }
-    const a = Math.atan2(ey - cy, ex - cx), sx = cx + Math.cos(a) * R, sy = cy + Math.sin(a) * R, mx = (sx + ex) / 2, my = (sy + ey) / 2;
+    let a = Math.atan2(ey - cy, ex - cx), sx = cx + Math.cos(a) * R, sy = cy + Math.sin(a) * R;
+    const lab = st.querySelector('.orblab'); if (side === 'v' && lab && ey > cy) { const L = lab.getBoundingClientRect(); sx = ex; sy = L.bottom - S0.top + 6; }
+    const mx = (sx + ex) / 2, my = (sy + ey) / 2;
     const dpath = side === 'h' ? `M${sx.toFixed(1)} ${sy.toFixed(1)} C${mx.toFixed(1)} ${sy.toFixed(1)} ${mx.toFixed(1)} ${ey.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}` : `M${sx.toFixed(1)} ${sy.toFixed(1)} C${sx.toFixed(1)} ${my.toFixed(1)} ${ex.toFixed(1)} ${my.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`;
     const off = n.classList.contains('off');
     h += `<path d="${dpath}" class="${off ? 'off' : ''}"/>`; items.push(off);
@@ -469,10 +472,10 @@ async function prompt(id) {
 /* ---------- views ---------- */
 function home() {
   S.agent = null; S.cur = null; S.planOpen = false; $('#crumb').textContent = ''; document.body.classList.add('hubmode');
-  const orq = A('orq'), ags = S.agents.filter(a => a.kind !== 'orq'), rows = Math.max(1, Math.ceil(ags.length / 2));
+  const orq = A('orq'), ags = S.agents.filter(a => a.kind !== 'orq'), odd = ags.length > 1 && ags.length % 2 === 1, rows = Math.max(1, Math.floor(ags.length / 2) || 1);
   const recent = S.chats.filter(c => A(c.agent)).sort((a, b) => b.updated - a.updated).slice(0, 5);
   const node = (a, i) => { const n = chatsOf(a.id).length + (a.id === 'video' && S.ex ? 1 : 0), last = chatsOf(a.id)[0];
-    return `<button class="node ${i % 2 ? 'R' : 'L'} ${a.pending ? 'off' : ''}" style="--ac:${esc(a.color)};--r:${Math.floor(i / 2) + 1}" data-agent="${esc(a.id)}" ${a.pending ? 'aria-disabled="true"' : ''}><span class="nt">${tile(a)}<h2>${esc(a.name)}</h2></span><p>${esc(a.desc)}</p><span class="nf"><span>${icoOf(a)}${srcOf(a) ? esc(srcOf(a)) + (a.repo && a.commit ? ' · ' + esc(a.commit) : '') : 'Sin repositorio'}</span><span>${a.pending ? 'Pendiente de conectar' : n + (n === 1 ? ' chat' : ' chats') + (last ? ' · ' + ago(last.updated) : '')}</span></span></button>`; };
+    return `<button class="node ${odd && i === ags.length - 1 ? 'C' : i % 2 ? 'R' : 'L'} ${a.pending ? 'off' : ''}" style="--ac:${esc(a.color)};--r:${Math.floor(i / 2) + 1}" data-agent="${esc(a.id)}" ${a.pending ? 'aria-disabled="true"' : ''}><span class="nt">${tile(a)}<h2>${esc(a.name)}</h2></span><p>${esc(a.desc)}</p><span class="nf"><span>${icoOf(a)}${srcOf(a) ? esc(srcOf(a)) + (a.repo && a.commit ? ' · ' + esc(a.commit) : '') : 'Sin repositorio'}</span><span>${a.pending ? 'Pendiente de conectar' : n + (n === 1 ? ' chat' : ' chats') + (last ? ' · ' + ago(last.updated) : '')}</span></span></button>`; };
   $('#view').innerHTML = `<div class="hub" style="--stars:${S.stars}"><div class="hubhead"><p class="kick">Westlabs · Marketing</p><h1>Tus agentes de marketing</h1><p>Cuéntale a la bola lo que necesitas y ella lo reparte, o entra directamente en un agente.</p></div>
   <div class="stage" id="stage" style="--rows:${rows}"><svg class="wires" id="wires" aria-hidden="true"></svg>
   ${orq ? `<button class="orb" data-agent="orq" aria-label="Abrir el orquestador"><canvas id="orb" width="120" height="120"></canvas><span class="orblab">Orquestador<small>${chatsOf('orq').length ? chatsOf('orq').length + (chatsOf('orq').length === 1 ? ' chat' : ' chats') + ' · ' + ago(chatsOf('orq')[0].updated) : 'Pídeme lo que sea y lo reparto'}</small><span class="go">Hablar con el orquestador</span></span></button>` : ''}
