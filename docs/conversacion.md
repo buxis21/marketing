@@ -41,3 +41,4 @@ Resumen de la sesión de Claude Code en la que se creó este orquestador, para s
 - Hecho (10 dic): el artefacto duplicado del orquestador ya no existe; solo queda la app instalada.
 - Opcional: una tarea programada que pase `sync.py --pull` y vuelva a publicar cada noche.
 - Hecho (15 dic): agente de Vídeos animados (id `animados`) con la skill `videos-westlabs`, que Alba pasó como archivo. Hace la idea, el guion, los datos por verificar y el copy; el montaje (voz, escenas, render) se hace con la skill en su ordenador. Es distinto del agente de Vídeo (reels con clips grabados).
+- Hecho (16 dic): agente de Reels de Instagram (id `reels`) con la skill `reels-instagram-westlabs`, que Alba pasó como archivo. Escribe el copy completo en el formato de `copys/` y deja el encargo para que la skill lo guarde, pase el comprobador y apunte el seguimiento en el Drive. Publicidad se queda con los anuncios de pago.

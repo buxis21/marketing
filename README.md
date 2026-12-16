@@ -10,6 +10,7 @@ Página (artefacto de Claude) para trabajar con los agentes de marketing de West
   - Newsletter (`newsletter`).
   - Portadas de Instagram: sale de la skill `carrusel-instagram-westlabs`.
   - Vídeos animados: sale de la skill `videos-westlabs` (sus textos están en `skills/videos-westlabs/`).
+  - Reels de Instagram: sale de la skill `reels-instagram-westlabs` (sus textos están en `skills/reels-instagram-westlabs/`).
 
 Contexto completo de cómo se hizo: `docs/conversacion.md`. Notas para Claude Code: `CLAUDE.md`.
 

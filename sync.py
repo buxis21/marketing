@@ -35,6 +35,10 @@ AGENTS = [
      "desc": "Vídeos animados de noticias y temas de IA, con West y voz: te prepara la idea, el guion y el copy.",
      "docs": ["SKILL.md", "references/guion.md", "references/copy.md", "references/marca.md", "examples/muse/copy.md"], "examples": [],
      "sugg": ["Vídeo sobre esta noticia de IA (te paso el enlace)", "Ideas para el vídeo de la semana", "Guion de 45 s sobre la nueva ley de IA"]},
+    {"id": "reels", "name": "Reels de Instagram", "repo": None, "skill": "reels-instagram-westlabs", "color": "#d9a62b", "kind": "text",
+     "desc": "Reels a cámara: el texto para decir, los rótulos, la portada y las descripciones de Instagram y LinkedIn.",
+     "docs": ["SKILL.md", "references/ganxos.md"], "examples": [],
+     "sugg": ["Fes-me el copy d'un reel sobre la shadow AI", "Idees de reels per a aquesta setmana", "Escurça'm aquest reel a 30 segons"]},
 ]
 
 

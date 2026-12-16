@@ -1,6 +1,6 @@
 {
  "owner": "buxis21",
- "syncedAt": "2026-12-15T17:15:11+00:00",
+ "syncedAt": "2026-12-16T13:22:36+00:00",
  "agents": [
   {
    "id": "orq",
@@ -10,10 +10,10 @@
    "color": "#3aa7d6",
    "kind": "orq",
    "pending": false,
-   "commit": "365ea2c",
-   "commitDate": "2026-12-10T16:39:23+00:00",
-   "commitMsg": "Portada más pequeña, a juego con la vista de los agentes",
-   "chars": 11990,
+   "commit": "a28421b",
+   "commitDate": "2026-12-15T17:16:24+00:00",
+   "commitMsg": "Actualiza el resumen: el artefacto duplicado ya no existe",
+   "chars": 14862,
    "desc": "Cuéntale lo que necesitas: decide qué agentes lo hacen, en qué orden, y les prepara el encargo.",
    "sugg": [
     "Quiero lanzar la formación de Claude en enero",
@@ -133,6 +133,28 @@
     "examples/muse/copy.md"
    ],
    "chars": 24773
+  },
+  {
+   "id": "reels",
+   "name": "Reels de Instagram",
+   "repo": null,
+   "color": "#d9a62b",
+   "kind": "text",
+   "desc": "Reels a cámara: el texto para decir, los rótulos, la portada y las descripciones de Instagram y LinkedIn.",
+   "sugg": [
+    "Fes-me el copy d'un reel sobre la shadow AI",
+    "Idees de reels per a aquesta setmana",
+    "Escurça'm aquest reel a 30 segons"
+   ],
+   "pending": false,
+   "skill": "reels-instagram-westlabs",
+   "commit": "b0c33bf",
+   "commitDate": "2026-12-16T13:22:36+00:00",
+   "files": [
+    "SKILL.md",
+    "references/ganxos.md"
+   ],
+   "chars": 21102
   }
  ]
 }
