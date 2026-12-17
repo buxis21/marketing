@@ -254,7 +254,7 @@ body.hubmode .app{background:radial-gradient(ellipse 70% 60% at 50% 52%,#143272 
   <main class="view" id="view"><div class="loading">Cargando tus agentes de marketing…</div></main>
 </div>
 <div class="overlay" id="ov" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="ovTitle"><div class="mh"><b id="ovTitle"></b><button class="ghost" id="ovClose">Cerrar</button></div><pre id="ovBody"></pre></div></div>
-<input type="file" id="file" multiple hidden accept=".json,.txt,.srt,.vtt,.md,.csv,.html,image/png,image/jpeg,image/webp,image/gif">
+<input type="file" id="file" multiple hidden accept=".json,.txt,.srt,.vtt,.md,.csv,.html,image/*,.heic,.heif,video/*,.mov,.mp4,.m4v">
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -435,7 +435,7 @@ function cleanPlan(p) {
 }
 
 /* ---------- material ---------- */
-function clipName(n) { return n.replace(/\.json$/i, '').replace(/\.(srt|vtt|txt)$/i, '').replace(/\.(wav|mp3|m4a|aac|mov|mp4)$/i, ''); }
+function clipName(n) { return n.replace(/\.json$/i, '').replace(/\.(srt|vtt|txt)$/i, '').replace(/\.(wav|mp3|m4a|aac|mov|mp4|m4v|webm|3gp|avi|mkv)$/i, ''); }
 function parseWhisper(txt) { const d = JSON.parse(txt), segs = Array.isArray(d) ? d : (d.segments || []), out = []; segs.forEach(sg => { if (Array.isArray(sg.words) && sg.words.length) sg.words.forEach(w => { const t = String(w.w ?? w.word ?? w.text ?? '').trim(); if (t) out.push([+(+(w.s ?? w.start)).toFixed(2), +(+(w.e ?? w.end)).toFixed(2), t]); }); else if (sg.text) out.push([+(+sg.start).toFixed(2), +(+sg.end).toFixed(2), String(sg.text).trim()]); }); if (!out.length || out.some(w => !isFinite(w[0]) || !isFinite(w[1]))) throw new Error('x'); return out; }
 function parseSrt(txt) { const sec = t => { const m = t.trim().replace(',', '.').split(':').map(Number); return m.length === 3 ? m[0] * 3600 + m[1] * 60 + m[2] : m[0] * 60 + m[1]; }, out = []; txt.replace(/\r/g, '').split(/\n\n+/).forEach(b => { const m = b.match(/([\d:.,]+)\s*-->\s*([\d:.,]+)[^\n]*\n([\s\S]+)/); if (m) out.push([+sec(m[1]).toFixed(2), +sec(m[2]).toFixed(2), m[3].replace(/\n/g, ' ').replace(/<[^>]+>/g, '').trim()]); }); if (!out.length) throw new Error('x'); return out; }
 function timed(c) { const L = []; Object.entries(c.clips || {}).forEach(([name, ws]) => { L.push(`CLIP ${name} (aprox. ${ws.length ? ws[ws.length - 1][1].toFixed(1) : 0} s). Cada palabra lleva delante su segundo de inicio; entre corchetes, inicio y final de la línea:`); let line = [], st = 0; const flush = e => { if (line.length) L.push(`[${st.toFixed(2)}-${e.toFixed(2)}] ` + line.join(' ')); line = []; }; ws.forEach((w, k) => { if (!line.length) st = w[0]; line.push(w[0].toFixed(2) + ' ' + w[2]); const nx = ws[k + 1]; if (/[.?!]$/.test(w[2]) || !nx || nx[0] - w[1] > .6 || line.length >= 14) flush(w[1]); }); L.push(''); }); return L.join('\n'); }
@@ -513,7 +513,7 @@ function renderAgent() {
   <section class="chat" id="chat">
     <div class="chead"><button class="ghost" id="drawerBtn" data-drawer="1">Chats</button><input id="ctitle" aria-label="Título del chat" value="${esc(c?.title || 'Chat nuevo')}" ${!c || c.example ? 'readonly' : ''}>${vid ? `<button class="ghost" data-plan="1">${S.planOpen ? 'Ocultar plano' : 'Plano y material'}</button>` : ''}${c && !c.example ? '<button class="ghost" id="delBtn">Borrar</button>' : ''}</div>
     <div class="msgs" id="msgs"></div>
-    <div class="composer"><div class="cbox"><div class="pend" id="pend"></div><div class="row"><button class="icon" data-attach="1" title="Adjuntar archivos" aria-label="Adjuntar archivos">${I_CLIP}</button><textarea id="inp" rows="1" placeholder="Pídele algo a ${esc(a.name)}…"></textarea><button class="icon" id="send" aria-label="Enviar">${I_SEND}</button></div></div><p class="hint" id="hint">Adjunta transcripciones (.json de Whisper, .srt), documentos o imágenes. Intro envía, Mayús+Intro hace salto de línea.</p></div>
+    <div class="composer"><div class="cbox"><div class="pend" id="pend"></div><div class="row"><button class="icon" data-attach="1" title="Adjuntar archivos" aria-label="Adjuntar archivos">${I_CLIP}</button><textarea id="inp" rows="1" placeholder="Pídele algo a ${esc(a.name)}…"></textarea><button class="icon" id="send" aria-label="Enviar">${I_SEND}</button></div></div><p class="hint" id="hint">${HINT}</p></div>
   </section>
   ${vid && S.planOpen ? '<section class="plan" id="plan"></section>' : ''}</div>`;
   renderMsgs(); renderPend(); if (vid && S.planOpen) renderPlan(); setBusy(S.busy);
@@ -541,7 +541,7 @@ function renderPlan() {
   const el = $('#plan'); if (!el) return; const c = S.cur;
   let h = `<div class="ptabs" role="tablist"><button role="tab" data-ptab="plan" aria-selected="${S.ptab === 'plan'}">Plano</button><button role="tab" data-ptab="mat" aria-selected="${S.ptab === 'mat'}">Material</button><button class="x" data-plan="1" aria-label="Cerrar">×</button></div>`;
   if (!c) h += '<div class="sec"><p class="note">Empieza un chat para ver aquí el plano.</p></div>';
-  else if (S.ptab === 'mat') { const ks = Object.keys(c.clips || {}); h += `<div class="sec"><h3>Transcripciones</h3><div class="clips">${ks.length ? ks.map(k => `<div class="clip"><b>${esc(k)}</b><span>${c.clips[k].length} fragmentos · ${c.clips[k].length ? c.clips[k][c.clips[k].length - 1][1].toFixed(0) : 0} s</span>${c.example ? '' : `<button data-rmclip="${esc(k)}">Quitar</button>`}</div>`).join('') : '<p class="note">Adjúntalas desde el chat (.json de Whisper o .srt).</p>'}</div><label class="lbl" for="notes">Recursos (b-roll): qué se ve en cada clip</label><textarea id="notes" ${c.example ? 'readonly' : ''} placeholder="IMG_3842: entrada a la empresa">${esc(c.notes || '')}</textarea></div>`; }
+  else if (S.ptab === 'mat') { const ks = Object.keys(c.clips || {}); h += `<div class="sec"><h3>Transcripciones</h3><div class="clips">${ks.length ? ks.map(k => `<div class="clip"><b>${esc(k)}</b><span>${c.clips[k].length} fragmentos · ${c.clips[k].length ? c.clips[k][c.clips[k].length - 1][1].toFixed(0) : 0} s</span>${c.example ? '' : `<button data-rmclip="${esc(k)}">Quitar</button>`}</div>`).join('') : '<p class="note">Adjúntalas desde el chat (.json de Whisper o .srt).</p>'}</div>${Object.keys(c.vids || {}).length ? `<h3>Vídeos</h3><div class="clips">${Object.entries(c.vids).map(([k, v]) => `<div class="clip"><b>${esc(k)}</b><span>${fmtT(v.dur)} · ${v.h > v.w ? 'vertical' : 'horizontal'}</span>${c.example ? '' : `<button data-rmvid="${esc(k)}">Quitar</button>`}</div>`).join('')}</div>` : ''}<label class="lbl" for="notes">Recursos (b-roll): qué se ve en cada clip</label><textarea id="notes" ${c.example ? 'readonly' : ''} placeholder="IMG_3842: entrada a la empresa">${esc(c.notes || '')}</textarea></div>`; }
   else if (!c.plan?.spans?.length) h += '<div class="sec"><h2>Plano del montaje</h2><p class="note">Cuando el agente proponga un montaje, aquí verás los tramos de voz, los recursos y los títulos.</p></div>';
   else {
     const plan = c.plan, k = calc(plan), T = k.total || 1, sp = plan.spans, sel = Math.min(S.sel, sp.length - 1), s = sp[sel], cu = [...new Set(sp.map(x => x.clip))], col = n => CLIPC[cu.indexOf(n) % CLIPC.length], pct = x => (Math.max(0, Math.min(1, x / T)) * 100).toFixed(2) + '%';
@@ -593,7 +593,7 @@ async function send(txt) {
   if (S.busy || (!text && !S.pend.length)) return;
   if (!S.sample) { $('#hint').innerHTML = '<span class="err">Esta vista no puede hablar con Claude: ábrela en claude.ai con tu cuenta.</span>'; return; }
   const a = S.agent, c = await ensureChat();
-  const imgs = S.pend.filter(f => f.kind === 'img').map(f => f.blob), txts = S.pend.filter(f => f.kind === 'txt');
+  const imgs = S.pend.flatMap(f => f.kind === 'img' ? [f.blob] : f.kind === 'vid' ? f.frames : []), txts = S.pend.filter(f => f.text), hasVid = S.pend.some(f => f.kind === 'vid');
   const um = { id: uid('m_'), role: 'user', text: text || 'Te adjunto material.', files: S.pend.map(f => f.label), ts: Date.now() };
   if (txts.length) um.ctx = txts.map(f => `ARCHIVO ${f.name}:\n${f.text}`).join('\n\n').slice(0, 40000);
   S.msgs.push(um); saveMsg(c, um); S.pend = [];
@@ -605,13 +605,13 @@ async function send(txt) {
     const sys = await prompt(a.id);
     const docs = S.msgs.filter(m => m.ctx).map(m => m.ctx).join('\n\n').slice(-40000);
     const mat = a.kind === 'video'
-      ? `=== TRANSCRIPCIONES ===\n${timed(c) || '(ninguna)'}\n=== RECURSOS (b-roll) SEGÚN ALBA ===\n${c.notes || '(sin notas)'}\n=== PLAN ACTUAL ===\n${c.plan ? JSON.stringify(c.plan) : '(todavía no hay plan)'}`
-      : `${Object.keys(c.clips || {}).length ? '=== TRANSCRIPCIONES ===\n' + plain(c) + '\n' : ''}${c.notes ? '=== NOTAS ===\n' + c.notes + '\n' : ''}`;
+      ? `=== TRANSCRIPCIONES ===\n${timed(c) || '(ninguna)'}\n${vids(c)}=== RECURSOS (b-roll) SEGÚN ALBA ===\n${c.notes || '(sin notas)'}\n=== PLAN ACTUAL ===\n${c.plan ? JSON.stringify(c.plan) : '(todavía no hay plan)'}`
+      : `${Object.keys(c.clips || {}).length ? '=== TRANSCRIPCIONES ===\n' + plain(c) + '\n' : ''}${vids(c)}${c.notes ? '=== NOTAS ===\n' + c.notes + '\n' : ''}`;
     const hist = S.msgs.slice(0, -1).slice(-14).map(m => ({ role: m.role === 'user' ? 'user' : 'assistant', content: m.text || '' }));
     while (hist.length && hist[0].role !== 'user') hist.shift();
     const merged = []; hist.forEach(m => { const l = merged[merged.length - 1]; if (l && l.role === m.role) l.content += '\n\n' + m.content; else merged.push({ ...m }); });
     if (merged.length && merged[merged.length - 1].role === 'user') merged.push({ role: 'assistant', content: '(sin respuesta)' });
-    const last = `${sys}\n\n${mat}${docs ? '\n=== DOCUMENTOS ADJUNTOS EN ESTE CHAT ===\n' + docs : ''}\n\n=== MENSAJE DE ALBA ===\n${um.text}${imgs.length ? `\n(Adjunta ${imgs.length} imagen/es.)` : ''}`;
+    const last = `${sys}\n\n${mat}${docs ? '\n=== DOCUMENTOS ADJUNTOS EN ESTE CHAT ===\n' + docs : ''}\n\n=== MENSAJE DE ALBA ===\n${um.text}${imgs.length ? `\n(Adjunta ${imgs.length} imagen/es${hasVid ? ', con fotogramas de vídeo' : ''}.)` : ''}`;
     const opts = { modelTier: 'complex', cache: false, signal: S.ctrl.signal, onText: ({ text: t }) => { const el = $('#liveBody'); if (!el) return; const i = a.kind === 'video' ? t.indexOf('```json') : -1; el.innerHTML = md(i < 0 ? t : t.slice(0, i)) + '<span class="typing"></span>' + (i < 0 ? '' : '<div class="planchip">Preparando el plano…</div>'); $('#msgs').scrollTop = 1e9; } };
     if (imgs.length && S.imgs) opts.images = imgs;
     res = await S.sample([...merged, { role: 'user', content: last }], opts);
@@ -629,12 +629,80 @@ async function send(txt) {
 }
 
 /* ---------- attachments ---------- */
+const HINT = 'Adjunta transcripciones (.json de Whisper, .srt), vídeos (.mov, .mp4), fotos (también HEIC) o documentos. Intro envía, Mayús+Intro hace salto de línea.';
+const HEIC = /\.(heic|heif)$/i, VIDX = /\.(mov|mp4|m4v|webm|3gp|avi|mkv)$/i;
+const fmtT = x => { x = Math.round(x); return Math.floor(x / 60) + ':' + String(x % 60).padStart(2, '0'); };
+const imgRoom = () => (S.imgLim?.maxCount || 20) - S.pend.reduce((k, f) => k + (f.kind === 'img' ? 1 : f.kind === 'vid' ? f.frames.length : 0), 0);
+function vids(c) { const v = Object.entries(c.vids || {}); return v.length ? '=== VÍDEOS ADJUNTOS (sin audio: lo que se dice está en las transcripciones) ===\n' + v.map(([k, x]) => `${k} (${x.file}): ${fmtT(x.dur)} (${x.dur.toFixed(1)} s), ${x.w}x${x.h} ${x.h > x.w ? 'vertical' : 'horizontal'}`).join('\n') + '\n' : ''; }
+function toJpeg(src, w, h, max) {
+  const k = Math.min(1, max / Math.max(w, h)), cv = document.createElement('canvas');
+  cv.width = Math.round(w * k); cv.height = Math.round(h * k); cv.getContext('2d').drawImage(src, 0, 0, cv.width, cv.height);
+  return new Promise((ok, ko) => cv.toBlob(b => b ? ok(b) : ko(new Error('canvas')), 'image/jpeg', 0.85));
+}
+async function decodeImg(blob) {
+  try { const b = await createImageBitmap(blob); return { src: b, w: b.width, h: b.height, close: () => b.close() }; } catch { /* probamos con <img> */ }
+  const u = URL.createObjectURL(blob), im = new Image(); im.src = u;
+  try { await im.decode(); } catch (e) { URL.revokeObjectURL(u); throw e; }
+  return { src: im, w: im.naturalWidth, h: im.naturalHeight, close: () => URL.revokeObjectURL(u) };
+}
+let heicLib = null;
+const HEIC_JS = ['https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/heic2any/0.0.4/heic2any.min.js'];
+function loadHeic() {
+  const one = src => new Promise((ok, ko) => { const sc = document.createElement('script'); sc.src = src; sc.onload = () => window.heic2any ? ok(window.heic2any) : ko(new Error('heic')); sc.onerror = () => { sc.remove(); ko(new Error('heic')); }; document.head.appendChild(sc); });
+  return heicLib ||= one(HEIC_JS[0]).catch(() => one(HEIC_JS[1])).catch(e => { heicLib = null; throw e; });
+}
+/* Deja la imagen en un formato que Claude acepta: las HEIC y las muy grandes pasan a JPEG. */
+async function imgBlob(f) {
+  const types = S.imgLim?.mediaTypes || ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+  if (types.includes(f.type) && f.size <= (S.imgLim?.maxInputBytes || 5e6)) return f;
+  let d;
+  try { d = await decodeImg(f); } catch {
+    if (!HEIC.test(f.name) && !/hei[cf]/i.test(f.type)) throw new Error('decode');
+    const h = await loadHeic(), out = await h({ blob: f, toType: 'image/jpeg', quality: 0.85 });
+    d = await decodeImg(Array.isArray(out) ? out[0] : out);
+  }
+  try { return await toJpeg(d.src, d.w, d.h, 1600); } finally { d.close(); }
+}
+/* Lee la duración y el tamaño del vídeo y saca unos fotogramas repartidos. El archivo no sale del ordenador. */
+async function videoFrames(f, want) {
+  const u = URL.createObjectURL(f), v = document.createElement('video');
+  v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = u;
+  const wait = ev => new Promise((ok, ko) => { const t = setTimeout(() => ko(new Error('timeout')), 20000); const fin = e => { clearTimeout(t); v.removeEventListener(ev, fin); v.removeEventListener('error', fin); e.type === 'error' ? ko(new Error('decode')) : ok(); }; v.addEventListener(ev, fin); v.addEventListener('error', fin); });
+  try {
+    await wait('loadeddata');
+    const dur = v.duration, w = v.videoWidth, h = v.videoHeight;
+    if (!isFinite(dur) || !dur || !w || !h) throw new Error('decode');
+    const frames = [], at = [];
+    for (let i = 0; i < want; i++) { const t = dur * (i + 0.5) / want; v.currentTime = t; await wait('seeked'); frames.push(await toJpeg(v, w, h, 1024)); at.push(t); }
+    return { dur, w, h, frames, at };
+  } finally { v.removeAttribute('src'); v.load(); URL.revokeObjectURL(u); }
+}
 async function addFiles(list) {
+  const bad = [], say = t => { const h = $('#hint'); if (h) h.textContent = t; };
   for (const f of list) {
-    const n = f.name;
-    if (/^(video|audio)\//.test(f.type)) { note(`${n}: los vídeos y audios no se suben aquí. Adjunta su transcripción.`); continue; }
-    if (f.type.startsWith('image/')) { if (!S.imgs) { note('Esta vista no puede enviar imágenes a Claude.'); continue; } if (f.size > 5e6) { note(`${n} pesa más de 5 MB.`); continue; } S.pend.push({ kind: 'img', name: n, label: n, blob: f }); continue; }
-    if (f.size > 2e6) { note(`${n} es demasiado grande.`); continue; }
+    const n = f.name, isVid = f.type.startsWith('video/') || VIDX.test(n);
+    if (!isVid && f.type.startsWith('audio/')) { bad.push(`${n}: los audios no se suben aquí, adjunta su transcripción (.json de Whisper o .srt).`); continue; }
+    if (isVid) {
+      say(`Leyendo ${n}…`);
+      const want = S.imgs ? Math.max(0, Math.min(4, imgRoom())) : 0;
+      try {
+        const v = await videoFrames(f, want), k = clipName(n), c = await ensureChat();
+        c.vids = c.vids || {}; c.vids[k] = { file: n, dur: v.dur, w: v.w, h: v.h }; touch(c);
+        const text = `Clip ${k}: ${fmtT(v.dur)} (${v.dur.toFixed(1)} s), ${v.w}x${v.h} ${v.h > v.w ? 'vertical' : 'horizontal'}.` + (v.frames.length ? ` Van ${v.frames.length} fotogramas suyos en este mensaje, en los segundos ${v.at.map(t => t.toFixed(1)).join(', ')}.` : ' Sin fotogramas.') + ' El audio no viaja: lo que se dice sale de su transcripción.';
+        S.pend.push({ kind: 'vid', name: n, label: `${k} · vídeo ${fmtT(v.dur)}`, frames: v.frames, text });
+        if (!v.frames.length) bad.push(S.imgs ? `${n}: ya hay muchas imágenes en este mensaje; envía y vuelve a adjuntarlo para que vea los fotogramas.` : `${n}: esta vista no puede enviar imágenes, solo su duración.`);
+      } catch { bad.push(`${n}: este navegador no sabe abrir el vídeo (pasa con algunos .mov HEVC). Exporta una copia en MP4 o adjunta capturas.`); }
+      continue;
+    }
+    if (f.type.startsWith('image/') || HEIC.test(n)) {
+      if (!S.imgs) { bad.push('Esta vista no puede enviar imágenes a Claude.'); continue; }
+      if (imgRoom() < 1) { bad.push(`${n}: ya hay muchas imágenes en este mensaje.`); continue; }
+      say(`Preparando ${n}…`);
+      try { S.pend.push({ kind: 'img', name: n, label: n, blob: await imgBlob(f) }); }
+      catch { bad.push(HEIC.test(n) || /hei[cf]/i.test(f.type) ? `${n}: no he podido convertir la foto HEIC (hace falta conexión). Exporta una copia en JPEG.` : `${n}: no he podido leer la imagen.`); }
+      continue;
+    }
+    if (f.size > 2e6) { bad.push(`${n} es demasiado grande.`); continue; }
     const txt = await f.text();
     try {
       let ws = null, lab = '';
@@ -644,8 +712,9 @@ async function addFiles(list) {
     S.pend.push({ kind: 'txt', name: n, label: n, text: txt.slice(0, 40000) });
   }
   const keep = $('#inp')?.value || ''; renderAgent(); $('#inp').value = keep; autosize();
+  if (bad.length) note(bad.join(' '));
 }
-function note(t) { const h = $('#hint'); if (!h) return; h.innerHTML = `<span class="err">${esc(t)}</span>`; setTimeout(() => { if ($('#hint')) $('#hint').textContent = 'Adjunta transcripciones (.json de Whisper, .srt), documentos o imágenes. Intro envía, Mayús+Intro hace salto de línea.'; }, 6000); }
+function note(t) { const h = $('#hint'); if (!h) return; h.innerHTML = `<span class="err">${esc(t)}</span>`; setTimeout(() => { if ($('#hint')) $('#hint').textContent = HINT; }, 9000); }
 async function copy(text) { try { await navigator.clipboard.writeText(text); return true; } catch { return false; } }
 async function forward(i, to) {
   const m = S.msgs[i], from = S.agent, c = S.cur; if (!m || !A(to)) return;
@@ -679,6 +748,7 @@ $('#view').addEventListener('click', async e => {
   if (d.cfg) { S.showCfg = !S.showCfg; renderPlan(); return; }
   if (d.brief) { const ok = await copy(brief(S.cur)); if (!ok) { S.showCfg = true; renderPlan(); } $('#copyMsg').textContent = ok ? 'Copiado. Pégalo en una sesión de Claude Code con el repo westlabs-video.' : 'No he podido copiar: selecciona el texto de abajo.'; return; }
   if (d.rmclip) { if (S.cur && !S.cur.example) { delete S.cur.clips[d.rmclip]; touch(S.cur); renderPlan(); } return; }
+  if (d.rmvid) { if (S.cur && !S.cur.example && S.cur.vids) { delete S.cur.vids[d.rmvid]; touch(S.cur); renderPlan(); } return; }
   if (t.id === 'delBtn') {
     if (!t.dataset.arm) { t.dataset.arm = 1; t.textContent = '¿Borrar este chat?'; t.classList.add('danger'); setTimeout(() => { if (t.isConnected) { delete t.dataset.arm; t.textContent = 'Borrar'; t.classList.remove('danger'); } }, 4000); return; }
     const c = S.cur; S.chats = S.chats.filter(x => x !== c);
@@ -740,7 +810,7 @@ desktopSetup();
   const h = location.hash.slice(1); A(h) && !A(h).pending ? openAgent(h) : home();
   const [db, user, sample] = await Promise.all([use('db'), use('user'), use('sample')]);
   S.sample = sample;
-  if (sample) { try { S.imgs = !!(await sample.limits())?.images; } catch { S.imgs = false; } }
+  if (sample) { try { S.imgLim = (await sample.limits())?.images || null; S.imgs = !!S.imgLim; } catch { S.imgs = false; } }
   if (db && user) {
     try {
       S.db = db; S.uid = await user.id();
