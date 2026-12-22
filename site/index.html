@@ -825,7 +825,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') $('#ov').hid
 addEventListener('hashchange', () => { if (!S.meta || S.busy) return; const h = location.hash.slice(1); if (h === 'meta') { if (!M.on) metaView(); return; } if (h === 'agentes') { if (S.agent || M.on || !$('#stage')) home(); return; } if (A(h)) { if (S.agent?.id !== h) openAgent(h); } else if (S.agent || M.on || $('#stage')) menuView(); });
 
 /* ---------- Meta Ads: KPIs de la agenda de Westlabs (conector WESTLABS) ---------- */
-const MS = 'WESTLABS';
+const MS = 'WESTLABS', ART_URL = 'https://claude.ai/artifact/HTHXcgUsU2vGgZqfyhkVgT';
 const PERIODOS = [['avui', 'Hoy'], ['ahir', 'Ayer'], ['7', '7 días'], ['30', '30 días'], ['mes', 'Este mes'], ['mes_passat', 'Mes pasado']];
 const M = { on: false, per: '7', data: {}, at: {}, err: {}, busy: {} };
 try { const t = localStorage.getItem('metaPer'); if (PERIODOS.some(p => p[0] === t)) M.per = t; } catch { /* sin localStorage */ }
@@ -865,14 +865,19 @@ async function metaFetch(k, fresh) {
 }
 async function metaRefresh(fresh) {
   NEED.forEach(k => { M.busy[k] = true; }); metaRender();
-  await Promise.all(NEED.map(k => metaFetch(k, fresh)));
-  if (M.on) metaRender();
+  for (const k of NEED) { await metaFetch(k, fresh); if (M.on) metaRender(); }
+}
+const ASK = /^(not_in_manifest|approval_required|consent_required|upstream_error)$/;
+async function metaAsk() {
+  NEED.forEach(k => { M.busy[k] = true; }); metaRender();
+  try { const perm = await Promise.race([claude.use('permissions'), new Promise(ok => setTimeout(() => ok(null), 3000))]); if (perm?.request) await perm.request(['mcp:' + MS]); } catch { /* sin permisos: la llamada pregunta */ }
+  await metaRefresh(true);
 }
 function mcpErr(e) {
   const c = e?.code || '';
   if (c === 'server_not_connected' || c === 'server_not_found') return ['No encuentro el conector WESTLABS en tu cuenta. Añádelo en claude.ai, en Ajustes, Conectores.', false];
   if (c === 'needs_reauth') return ['El conector WESTLABS necesita que lo vuelvas a conectar en claude.ai, en Ajustes, Conectores.', false];
-  if (c === 'not_in_manifest' || c === 'approval_required' || c === 'consent_required') return ['Para leer la agenda de Westlabs, esta app necesita tu permiso.', true];
+  if (c === 'not_in_manifest' || c === 'approval_required' || c === 'consent_required') return ['Para leer la agenda de Westlabs, esta app necesita tu permiso para usar el conector WESTLABS. Pulsa "Dar permiso" y acepta el aviso de Claude.', true];
   if (c === 'selection_required') return ['Tienes más de un conector WESTLABS: elige cuál en el aviso de Claude.', true];
   if (c === 'blocked_by_policy') return ['Esta herramienta del conector WESTLABS no está disponible para la app.', false];
   if (c === 'held_export') return [e.message || 'En esta vista no se pueden usar conectores.', false];
@@ -887,7 +892,7 @@ function sec(k, title, body, cls = '') {
   let inner;
   if (has) inner = body(got(k));
   else if (M.busy[k]) inner = '<p class="mnote">Leyendo la agenda…</p>';
-  else if (e) { const [t, btn] = mcpErr(e); inner = `<p class="mbad">${esc(t)}</p>${btn ? `<button class="mbtn" data-mref="1">${/not_in_manifest|approval_required|consent_required/.test(e.code || '') ? 'Dar permiso' : 'Volver a intentarlo'}</button>` : ''}`; }
+  else if (e) { const [t, btn] = mcpErr(e), ask = ASK.test(e.code || ''); inner = `<p class="mbad">${esc(t)}</p>${btn ? `<button class="mbtn" ${ask ? 'data-mask="1"' : 'data-mref="1"'}>${ask && e.code !== 'upstream_error' ? 'Dar permiso' : 'Volver a intentarlo'}</button>` : ''}${ask ? `<p class="mnote">Si no sale ningún aviso (pasa a veces en la app de escritorio), abre la app en <a href="${ART_URL}" target="_blank" rel="noopener">claude.ai</a>, entra en Meta Ads y da el permiso allí. También puedes revisarlo en el menú de la app, en Conectores. Después funciona aquí también.</p>` : ''}<p class="mnote">Código: ${esc(e.code || 'desconocido')}</p>`; }
   else inner = '<p class="mnote">Sin datos todavía.</p>';
   const warn = has && e ? `<p class="mnote">${esc(mcpErr(e)[0])} Se muestran los últimos datos.</p>` : '';
   return `<section class="mcard${cls}">${title ? `<h3>${title}</h3>` : ''}${warn}${inner}</section>`;
@@ -930,7 +935,7 @@ function speed(rep) {
 }
 function metaRender() {
   if (!M.on) return;
-  const at = Math.max(0, ...NEED.map(k => M.at[qid(k)] || 0)), busy = NEED.some(k => M.busy[k]), rep = got('rep');
+  const at = M.at[qid('rep')] || 0, busy = NEED.some(k => M.busy[k]), rep = got('rep');
   const link = /^https:\/\//.test(rep?.a_l_app || '') ? rep.a_l_app : '';
   const lab = PERIODOS.find(p => p[0] === M.per)[1];
   $('#view').innerHTML = `<div class="mview"><div class="mtitle"><h1>Meta Ads</h1><p>Los números de las campañas, de cada lead hasta el cliente cerrado, con los datos de la agenda de Westlabs.</p></div>
@@ -963,8 +968,9 @@ function metaView() {
 $('#view').addEventListener('click', e => {
   const go = e.target.closest('[data-go]'); if (go) { if (go.dataset.go === 'meta') metaView(); else home(); return; }
   if (!M.on) return;
-  const b = e.target.closest('[data-mper],[data-mref]'); if (!b) return;
-  if (b.dataset.mper) { M.per = b.dataset.mper; try { localStorage.setItem('metaPer', M.per); } catch { /* sin localStorage */ } metaRender(); metaRefresh(false); }
+  const b = e.target.closest('[data-mper],[data-mref],[data-mask]'); if (!b) return;
+  if (b.dataset.mask) metaAsk();
+  else if (b.dataset.mper) { M.per = b.dataset.mper; try { localStorage.setItem('metaPer', M.per); } catch { /* sin localStorage */ } metaRender(); metaRefresh(false); }
   else metaRefresh(true);
 });
 
