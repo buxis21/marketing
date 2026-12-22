@@ -1,10 +1,10 @@
-# Orquestador de agentes de marketing (Westlabs)
+# Marketing Westlabs (antes Orquestador de agentes de marketing)
 
 Contexto para Claude Code. Este repo continúa una conversación con Alba (Westlabs); el resumen completo está en `docs/conversacion.md`. Léelo antes de cambiar nada.
 
 ## Qué es
 
-- Una página (artefacto de Claude) que Alba tiene instalada como app de escritorio. Artefacto: https://claude.ai/artifact/HTHXcgUsU2vGgZqfyhkVgT (slug `853dbe02-a87d-4bbb-b9a6-e4bf65aa7298`).
+- Una página (artefacto de Claude) que Alba tiene instalada como app de escritorio. Se llama "Marketing Westlabs" (título del artefacto y `<title>`). Artefacto: https://claude.ai/artifact/HTHXcgUsU2vGgZqfyhkVgT (slug `853dbe02-a87d-4bbb-b9a6-e4bf65aa7298`).
 - Para publicar, usa las herramientas de artefactos de Claude (`publish_files` con `slug`) y sube los archivos de `site/`. Primero llama a `list_files`.
 - No crees un artefacto nuevo: la app instalada es esta.
 - Capacidades declaradas: `db`, `user`, `sample` (con imágenes), `ui` (claims: all) y `desktop`.
@@ -33,6 +33,9 @@ Contexto para Claude Code. Este repo continúa una conversación con Alba (Westl
   - Audios: se rechazan, hace falta la transcripción.
 - **Pestaña Meta Ads (`#meta`, `metaView`):** clara, como los chats (Alba no la quería oscura). Es solo para ver KPIs: Alba no quiere listas de revisión, notas ni lecturas de Claude. Lee la agenda de Westlabs con la capacidad `mcp` (conector `WESTLABS`, solo lectura):
   - `informe_meta` del periodo elegido (Hoy, Ayer, 7 días, 30 días, Este mes, Mes pasado) comparado con el anterior: resumen de KPIs, embudo de lead a cliente, leads cada día, tablas por campaña y por anuncio, y rapidez de la primera llamada.
+  - **Anuncios** (`adsTable`, `adsModel`): anuncios de los últimos 30 días (modo `cohort`) con estado (Activo si gastó ayer según `informe_meta` `ahir`; si la agenda aún no tiene el gasto de ayer, si gastó en 7 días), columna Desempeño y una línea "Qué hacer" por anuncio, con las reglas de la guía de Meta Ads de Alba: 3 veces el CPL medio sin leads, apagar; más de 10 leads, coste por conversación frente a la media (50 % peor, flojo); más de 25 leads, coste por propuesta; sin gasto en 7 días, sin entrega; más de la mitad del gasto y coste por conversación igual o mejor que la media, ganador; CTR por debajo del 1 % con 1.000 impresiones, no engancha; si no, pocos datos.
+  - Tres tarjetas: **¿Funciona o hay que darle una vuelta?** (primer paso del recorrido que falla y si el coste por conversación sube o se dispara), **¿Subo el presupuesto?** (coste por conversación estable o mejor que la semana anterior y más del 80 % de leads llamados en menos de 30 min; subir del 30 al 50 %) y **¿Hay que reformular?** (6 a 8 semanas con gasto y el coste por propuesta no baja, con `informe_meta` `tot` por semanas en modo `activitat`).
+  - El resumen de la guía está en el historial del repo (`site/guia-meta.md`, quitado el 22 de diciembre).
   - `leads_meta` (`per_atendre`): leads por atender ahora y cuántos llevan más de 24 h.
   - El periodo elegido se guarda en `localStorage` (`metaPer`).
   - Los datos del conector son reales: nunca los copies en la página ni en el repo.

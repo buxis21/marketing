@@ -46,3 +46,4 @@ Resumen de la sesión de Claude Code en la que se creó este orquestador, para s
 - Hecho (22 dic): dos pestañas al entrar, Agentes y Meta Ads. La de Meta Ads lee la agenda de Westlabs por el conector y sigue la guía de Meta Ads de Alba para revisar cada día, cada semana y cada mes.
 - Hecho (22 dic): al entrar sale un menú para elegir entre Agentes y Meta Ads; Meta Ads pasa a fondo claro; el repo pasa a llamarse `marketing`.
 - Hecho (22 dic): Meta Ads pasa a ser solo un panel de KPIs de la agenda (por periodo y comparado con el anterior), sin listas de revisión, notas, objetivos ni lectura de Claude.
+- Hecho (22 dic): la app pasa a llamarse "Marketing Westlabs". En Meta Ads, tabla de anuncios con estado (activo), desempeño y qué hacer según la guía, y tarjetas de funciona o darle una vuelta, subir presupuesto y reformular.

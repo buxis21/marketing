@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Orquestador de agentes de marketing</title>
+<title>Marketing Westlabs</title>
 <meta name="claude:search" content="Panel de marketing de Westlabs con dos pestañas. Agentes: portada azul noche con una bola de píxeles que gira y reparte las peticiones entre agentes de vídeo, publicidad, newsletter, portadas y reels, cada uno con sus chats y archivos adjuntos. Meta Ads: revisión de las campañas cada día, cada semana y cada mes, con leads por llamar, embudo, decisión por anuncio, lista de revisión y lectura de Claude según la guía.">
 <script type="application/json" id="claude-artifacts-manifest">{"permissions": []}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -267,6 +267,20 @@ body.hubmode .brand{color:#fff}body.hubmode .crumb,body.hubmode .status{color:#9
 .mev small{font-size:10px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .mtab td{white-space:nowrap}.mtab td:first-child{white-space:normal;min-width:180px}
 .mhead .mseg{margin:0;max-width:100%;overflow-x:auto}.mseg button{white-space:nowrap}.tablewrap{overflow-x:auto}
+.mgrid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+.mverd{padding:10px 12px;border-radius:12px;background:var(--soft);border-left:4px solid var(--line);margin-top:8px}.mverd:first-child{margin-top:0}
+.mverd>b{display:block;font-size:15px;margin-bottom:4px}.mverd p{margin:4px 0 0;font-size:12.5px}
+.mverd.good{border-left-color:#2fae6b;background:color-mix(in srgb,#2fae6b 8%,var(--bg))}.mverd.good>b{color:#1f8a52}
+.mverd.bad{border-left-color:#d64545;background:color-mix(in srgb,#d64545 7%,var(--bg))}.mverd.bad>b{color:var(--bad)}
+.mverd.mid{border-left-color:#e0a100;background:color-mix(in srgb,#e0a100 9%,var(--bg))}.mverd.mid>b{color:#9a6b00}
+.mconds{margin:4px 0 0;padding:0;list-style:none;font-size:12.5px}.mconds li{margin:3px 0}.mconds li.ok{color:#1f8a52}.mconds li.no{color:var(--bad)}
+.mbadges{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}.mbadges .mseg{margin:0 0 0 auto}
+.mtag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:600;background:var(--soft);color:var(--mute);white-space:nowrap}
+.mtag.on{background:color-mix(in srgb,#2fae6b 16%,var(--bg));color:#1f8a52}.mtag.mid{background:color-mix(in srgb,#e0a100 18%,var(--bg));color:#9a6b00}.mtag.off{background:var(--soft);color:var(--mute)}
+.mperf{display:inline-block;padding:2px 9px;border-radius:8px;font-size:12px;font-weight:700;white-space:nowrap}
+.mperf.good{background:color-mix(in srgb,#2fae6b 16%,var(--bg));color:#1f8a52}.mperf.bad{background:color-mix(in srgb,#d64545 13%,var(--bg));color:var(--bad)}.mperf.mid{background:color-mix(in srgb,#e0a100 18%,var(--bg));color:#9a6b00}
+.mtads tr:not(.mwhat) td{border-bottom:0;padding-bottom:3px}.mtads tr.mwhat td{white-space:normal;font-size:12.5px;padding-top:0;padding-bottom:10px;color:var(--ink)}.mtads tr.mwhat .mperf{font-size:11px;margin-right:6px;padding:1px 7px}.mtads td:first-child small.mdup{display:block;color:var(--warn);font-size:11px}
+@media(max-width:980px){.mgrid3{grid-template-columns:minmax(0,1fr)}}
 /* menú de entrada */
 .menu{min-height:100%;display:flex;flex-direction:column;justify-content:center;padding:clamp(18px,3vw,40px) max(16px,3vw) 40px;background-image:var(--stars);background-size:360px 360px;image-rendering:pixelated}
 .menu .hubhead{margin-bottom:clamp(18px,3vw,34px)}
@@ -842,9 +856,13 @@ const xf = (r, k) => r?.xifres?.[k];
 /* ---- lecturas del conector (solo lectura) ---- */
 const QUERIES = {
   rep: () => ['informe_meta', { periode: M.per, comparar: true, mode: M.mode, agrupar: 'dia', seccions: ['campanyes', 'anuncis', 'velocitat', 'evolucio'] }],
-  leads: () => ['leads_meta', { filtre: 'per_atendre', limit: 30 }]
+  leads: () => ['leads_meta', { filtre: 'per_atendre', limit: 30 }],
+  a30: () => ['informe_meta', { periode: '30', comparar: false, mode: 'cohort', seccions: ['anuncis'] }],
+  a7: () => ['informe_meta', { periode: '7', comparar: true, mode: 'cohort', seccions: ['anuncis', 'velocitat'] }],
+  ayer: () => ['informe_meta', { periode: 'ahir', comparar: false, mode: 'cohort', seccions: ['anuncis'] }],
+  hist: () => ['informe_meta', { periode: 'tot', comparar: false, mode: 'activitat', agrupar: 'setmana', seccions: ['evolucio'] }]
 };
-const NEED = ['rep', 'leads'];
+const NEED = ['rep', 'leads', 'a30', 'a7', 'ayer', 'hist'];
 const qid = k => { const [t, i] = QUERIES[k](); return t + JSON.stringify(i); };
 const got = k => M.data[qid(k)];
 const DENY = /^(needs_reauth|server_not_connected|server_not_found|not_in_manifest|blocked_by_policy|approval_required|consent_required|selection_required|not_granted|capability_disabled|capability_removed|held_export)$/;
@@ -942,6 +960,91 @@ function speed(rep) {
   const max = Math.max(1, ...f.map(r => num(r['% dels leads']) || 0));
   return `<div class="mfun">${f.map(r => { const v = num(r['% dels leads']) || 0; return `<div class="mfr"><span>${esc(VEL(r['Fins al 1r contacte'] || ''))}</span><div class="mbar"><i style="width:${v / max * 100}%"></i></div><b>${esc(String(r.Leads ?? ''))}</b><small>${esc(r['% dels leads'] || '')}${r['Hi hem parlat'] != null ? ' · ' + esc(String(r['Hi hem parlat'])) + ' hablado' : ''}</small></div>`; }).join('')}</div>`;
 }
+/* ---- anuncios: estado, desempeño y qué hacer (reglas de la guía de Meta Ads de Alba) ---- */
+function secN(ks, title, body, cls = '') {
+  const miss = ks.filter(k => got(k) == null), e = ks.map(k => M.err[k]).find(Boolean);
+  let inner;
+  if (!miss.length) inner = body(...ks.map(got));
+  else if (miss.some(k => M.busy[k])) inner = '<p class="mnote">Leyendo la agenda…</p>';
+  else if (e) { const [t, btn] = mcpErr(e); inner = `<p class="mbad">${esc(t)}</p>${btn ? '<button class="mbtn" data-mref="1">Volver a intentarlo</button>' : ''}`; }
+  else inner = '<p class="mnote">Sin datos todavía.</p>';
+  return `<section class="mcard${cls}">${title ? `<h3>${title}</h3>` : ''}${inner}</section>`;
+}
+const adList = rep => (rep?.anuncis?.files || []).map(r => ({ name: String(r.Anunci ?? ''), g: num(r.Gastat) || 0, imp: +r.Impressions || 0, cl: +r.Clics || 0, L: +r.Leads || 0, P: +r.Parlat || 0, reu: +r.Reunions || 0, prop: +r.Propostes || 0, acc: +r.Acceptades || 0, cli: +r.Tancats || 0 }));
+const spendBy = rep => { const m = {}; adList(rep).forEach(a => { m[a.name] = (m[a.name] || 0) + a.g; }); return m; };
+const sum = (a, k) => a.reduce((s, x) => s + x[k], 0);
+const fastPct = rep => { const f = rep?.velocitat?.files || []; return f.length ? f.filter(r => /menys de 5|5.30 min/i.test(r['Fins al 1r contacte'] || '')).reduce((s, r) => s + (num(r['% dels leads']) || 0), 0) : NaN; };
+function adsModel(a30, a7, ayer) {
+  const ads = adList(a30), G = sum(ads, 'g'), L = sum(ads, 'L'), P = sum(ads, 'P'), PR = sum(ads, 'prop');
+  const cpl = L ? G / L : NaN, cpc = P ? G / P : NaN, cpp = PR ? G / PR : NaN;
+  const s7 = spendBy(a7), s1 = spendBy(ayer), ayerOk = Object.values(s1).some(v => v > 0);
+  const dup = new Set(ads.map(a => a.name).filter((n, i, arr) => arr.indexOf(n) !== i));
+  const rows = ads.map(a => {
+    const g7 = s7[a.name] || 0, g1 = s1[a.name] || 0, ctr = a.imp ? a.cl / a.imp * 100 : NaN, c = a.P ? a.g / a.P : Infinity, share = G ? a.g / G : 0;
+    const est = ayerOk ? (g1 > 0 ? ['on', 'Activo'] : g7 > 0 ? ['mid', 'Sin gasto ayer'] : ['off', 'Parado']) : (g7 > 0 ? ['on', 'Activo'] : ['off', 'Parado']);
+    let k, d, q;
+    if (!g7 && a.g) [k, d, q] = ['mid', 'Sin entrega', 'Meta no le da gasto desde hace 7 días: déjalo y sustitúyelo en la próxima tanda de anuncios.'];
+    else if (!a.L && isFinite(cpl) && a.g >= 3 * cpl) [k, d, q] = ['bad', 'Apagar', `Ha gastado ${eur(a.g)}, más de 3 veces el coste por lead medio, sin ningún lead. Apágalo.`];
+    else if (share > .5 && a.L >= 10 && c <= cpc) [k, d, q] = ['good', 'Ganador', 'Se lleva más de la mitad del gasto y su coste por conversación es igual o mejor que la media. Haz 2 o 3 variaciones (otro gancho, otra persona, otro formato).'];
+    else if (a.L > 25) [k, d, q] = a.prop ? (a.g / a.prop <= cpp * 1.5 ? ['good', 'Funciona', `Coste por propuesta de ${eur(a.g / a.prop)} (media ${eur(cpp)}). Déjalo.`] : ['bad', 'Flojo', `Coste por propuesta de ${eur(a.g / a.prop)}, un 50 % peor que la media (${eur(cpp)}). Cambia el gancho o apágalo.`]) : ['bad', 'Darle una vuelta', 'Más de 25 leads y ninguna propuesta: llega a quien no compra. Di en el anuncio a quién va y filtra con el formulario.'];
+    else if (a.L > 10) [k, d, q] = c > 1.5 * cpc ? ['bad', 'Flojo', `Coste por conversación de ${isFinite(c) ? eur(c) : 'sin conversaciones'}, un 50 % peor que la media (${eur(cpc)}). Apágalo o cambia el gancho.`] : ['good', 'Funciona', `Coste por conversación de ${eur(c)}, dentro de la media (${eur(cpc)}). Déjalo.`];
+    else if (a.imp >= 1000 && ctr < 1) [k, d, q] = ['bad', 'No engancha', `CTR del ${ctr.toFixed(1).replace('.', ',')} %: el anuncio no engancha. Prueba otro mensaje y otros primeros 3 segundos.`];
+    else [k, d, q] = ['mid', 'Pocos datos', `Lleva ${a.L} de los 10 leads que hacen falta para juzgarlo. No lo toques todavía.`];
+    return { ...a, g7, g1, ctr, c: a.P ? a.g / a.P : NaN, share, est, k, d, q, dup: dup.has(a.name) };
+  });
+  const ord = { on: 0, mid: 1, off: 2 };
+  rows.sort((x, y) => ord[x.est[0]] - ord[y.est[0]] || y.g - x.g);
+  return { rows, G, L, P, cpl, cpc, cpp, ayerOk, dup: dup.size > 0 };
+}
+function adsTable(a30, a7, ayer) {
+  const m = adsModel(a30, a7, ayer), rows = M.adsAll ? m.rows : m.rows.filter(r => r.est[0] !== 'off'), act = m.rows.filter(r => r.est[0] === 'on').length;
+  if (!m.rows.length) return '<p class="mnote">La agenda no tiene anuncios con gasto en los últimos 30 días.</p>';
+  return `<div class="mads"><div class="mbadges"><span class="mtag on">${act} ${act === 1 ? 'activo' : 'activos'}</span><span class="mtag">${m.rows.length} con gasto en 30 días</span><div class="mseg"><button data-mall="0" aria-pressed="${!M.adsAll}">Activos y sin gasto ayer</button><button data-mall="1" aria-pressed="${!!M.adsAll}">Todos</button></div></div>
+  <div class="tablewrap"><table class="mtab mtads"><thead><tr><th>Anuncio</th><th>Estado</th><th>Gasto 30 días</th><th>Gasto 7 días</th><th>CTR</th><th>Leads</th><th>€ por lead</th><th>Hablados</th><th>€ por conversación</th><th>Propuestas</th><th>Desempeño</th></tr></thead><tbody>
+  ${rows.map(r => `<tr><td><b>${esc(r.name)}</b>${r.dup ? '<small class="mdup">Nombre repetido</small>' : ''}</td><td><span class="mtag ${r.est[0]}">${r.est[1]}</span></td><td>${eur(r.g)}<small> · ${pct(r.share * 100)}</small></td><td>${eur(r.g7)}</td><td>${isFinite(r.ctr) ? r.ctr.toFixed(1).replace('.', ',') + ' %' : '—'}</td><td>${r.L}</td><td>${r.L ? eur(r.g / r.L) : '—'}</td><td>${r.P}</td><td>${isFinite(r.c) ? eur(r.c) : '—'}</td><td>${r.prop}</td><td><span class="mperf ${r.k}">${r.d}</span></td></tr><tr class="mwhat"><td colspan="11"><span class="mperf ${r.k}">Qué hacer</span> ${esc(r.q)}</td></tr>`).join('') || '<tr><td colspan="11">Ningún anuncio activo ahora mismo.</td></tr>'}
+  </tbody></table></div>
+  <p class="mnote">Desempeño con los leads de los últimos 30 días y las reglas de la guía. Medias: ${eur(m.cpl)} por lead, ${eur(m.cpc)} por conversación${isFinite(m.cpp) ? ', ' + eur(m.cpp) + ' por propuesta' : ''}. Activo: ha gastado ayer${m.ayerOk ? '' : ' (la agenda aún no tiene el gasto de ayer, así que cuenta el de los últimos 7 días)'}. Para juzgar un anuncio hacen falta unos 10 leads y 7 días desde el último cambio.${m.dup ? ' Hay anuncios con el mismo nombre: ponles nombres distintos en Meta para poder distinguirlos aquí.' : ''} Son los anuncios que tiene la agenda: si en el Administrador de anuncios hay más, a la agenda le faltan datos de Meta.</p></div>`;
+}
+function verdict(cls, t, body) { return `<div class="mverd ${cls}"><b>${t}</b>${body}</div>`; }
+function vFunciona(a30, a7) {
+  const m = adsModel(a30, a7, null), x = a7?.xifres || {};
+  const g = num(cur(x['Gastat a Meta'])), gp = num(prv(x['Gastat a Meta'])), p = num(cur(x['Hi hem parlat'])), pp = num(prv(x['Hi hem parlat']));
+  const c = p ? g / p : NaN, cp = pp ? gp / pp : NaN, fast = fastPct(a30) || fastPct(a7);
+  const ads = adList(a30), imp = sum(ads, 'imp'), cl = sum(ads, 'cl'), ctr = imp ? cl / imp * 100 : NaN, reu = sum(ads, 'reu'), prop = sum(ads, 'prop'), cli = sum(ads, 'cli'), conv = m.L ? m.P / m.L * 100 : NaN;
+  const steps = [
+    [!m.G, 'Casi no gasta', 'Presupuesto muy bajo, anuncio rechazado o público limitado.', 'Revisa los avisos de la cuenta, amplía el público o sube algo el presupuesto.'],
+    [m.G && isFinite(ctr) && ctr < 1, 'Gasta, pero el CTR es bajo', `CTR del ${isFinite(ctr) ? ctr.toFixed(1).replace('.', ',') : '—'} %: los anuncios no enganchan.`, 'Anuncios nuevos con otro mensaje y otros primeros 3 segundos.'],
+    [m.G && !m.L, 'Buen CTR, pero pocos leads', 'La oferta no convence o el formulario es demasiado largo.', 'Prueba otra oferta o quita alguna pregunta del formulario.'],
+    [m.L >= 10 && (conv < 50 || (isFinite(fast) && fast < 80)), isFinite(fast) && fast < 80 ? 'Se llama tarde' : 'Muchos leads, pero pocos contestan', isFinite(fast) && fast < 80 ? `Solo el ${pct(fast)} de los leads se llama en menos de 30 minutos y se habla con el ${pct(conv)}.` : `Se habla con el ${pct(conv)} de los leads (objetivo: más del 50 %).`, isFinite(fast) && fast < 80 ? 'Aviso al móvil cuando entra un lead, una persona responsable en cada franja y primera llamada en menos de 5 minutos.' : 'Formulario de "Mayor intención", correo de empresa y preguntas de filtro; que el anuncio diga a quién va.'],
+    [m.P >= 5 && !reu && !prop, 'Se habla, pero no aceptan reunión', 'Oferta de entrada débil o guion de llamada.', 'Mejora la oferta de entrada y cierra la reunión con día y hora en la primera llamada.'],
+    [prop >= 3 && !cli, 'Hay propuestas, pero no cierres', 'Precio, propuesta o seguimiento.', 'Esto ya no es un problema de Meta: revisa la propuesta y el seguimiento.']
+  ];
+  const bad = steps.find(s => s[0]);
+  const jump = isFinite(c) && isFinite(cp) && c > cp * 1.5, up = isFinite(c) && isFinite(cp) && c > cp * 1.1;
+  const trend = isFinite(c) && isFinite(cp) ? `<p>Coste por conversación: ${eur(c)} esta semana, ${eur(cp)} la anterior.</p>` : '';
+  if (!bad && !up) return verdict('good', 'Funciona', `${trend}<p>Ningún paso del recorrido falla y el coste por conversación se mantiene o baja. No toques la campaña.</p>`);
+  const head = bad ? verdict('bad', 'Hay que darle una vuelta', `<p><b>${esc(bad[1])}.</b> ${esc(bad[2])}</p><p>Qué cambiar: ${esc(bad[3])} Cambia solo eso y espera 7 días.</p>${trend}`) : '';
+  const cost = jump ? verdict('bad', 'El coste se ha disparado', `${trend}<p>Si cambiaste algo en la campaña, espera 7 días. Si no, es temporada (en Navidad pasa) o el ganador se ha agotado: anuncios nuevos.</p>`) : up && !bad ? verdict('mid', 'El coste sube poco a poco', `${trend}<p>Desgaste de los anuncios: sustituye los que marcan "creatividad limitada" o "fatiga creativa" en el Administrador.</p>`) : '';
+  return head + cost;
+}
+function vPresupuesto(a7) {
+  const x = a7?.xifres || {}, g = num(cur(x['Gastat a Meta'])), gp = num(prv(x['Gastat a Meta'])), p = num(cur(x['Hi hem parlat'])), pp = num(prv(x['Hi hem parlat']));
+  const c = p ? g / p : NaN, cp = pp ? gp / pp : NaN, fast = fastPct(a7), dia = g / 7;
+  const ok1 = isFinite(c) && isFinite(cp) && c <= cp * 1.1, ok2 = isFinite(fast) && fast >= 80;
+  const li = (ok, t) => `<li class="${ok ? 'ok' : 'no'}">${ok ? 'Cumple' : 'Falta'}: ${t}</li>`;
+  const conds = `<ul class="mconds">${li(ok1, `coste por conversación estable o mejor (${isFinite(c) ? eur(c) : '—'} esta semana, ${isFinite(cp) ? eur(cp) : '—'} la anterior)`)}${li(ok2, `leads llamados enseguida (${pct(fast)} en menos de 30 minutos; hace falta más del 80 %)`)}</ul>`;
+  if (ok1 && ok2) return verdict('good', 'Sí, puedes subir', `${conds}<p>Sube entre un 30 y un 50 %: de unos ${eur(dia)} al día a ${eur(dia * 1.3)}–${eur(dia * 1.5)}. Espera 7 días antes de la siguiente subida; al subir, el coste casi siempre sube un poco.</p>`);
+  return verdict('mid', 'Todavía no', `${conds}<p>Se sube cuando las dos cosas se cumplen durante 2 semanas. Gasto actual: unos ${isFinite(dia) ? eur(dia) : '—'} al día.</p>`);
+}
+function vReformular(hist) {
+  const w = (hist?.evolucio?.punts || []).filter(x => +x.despesa > 0).slice(-8);
+  if (w.length < 6) return verdict('mid', 'Todavía no toca', `<p>Llevas ${w.length} ${w.length === 1 ? 'semana' : 'semanas'} con gasto. Para saber si hay que reformular hacen falta 6 a 8 semanas y al menos 3 tandas de anuncios distintos.</p>`);
+  const h = Math.floor(w.length / 2), a = w.slice(0, h), b = w.slice(h), cp = ws => { const pr = ws.reduce((s, x) => s + (+x.propostes || 0), 0), g = ws.reduce((s, x) => s + (+x.despesa || 0), 0); return pr ? g / pr : Infinity; };
+  const c1 = cp(a), c2 = cp(b), f = v => isFinite(v) ? eur(v) : 'sin propuestas';
+  const line = `<p>Coste por propuesta: ${f(c1)} en las primeras ${a.length} semanas, ${f(c2)} en las últimas ${b.length}.</p>`;
+  if (c2 < c1) return verdict('good', 'No hace falta', `${line}<p>El coste por propuesta baja: sigue con los anuncios y añade 2 a 4 nuevos al mes.</p>`);
+  return verdict('bad', 'Toca reformular', `${line}<p>Si ya has probado al menos 3 tandas de anuncios distintos, el problema no son los anuncios. Cambia la oferta de entrada, el público o el proceso de llamada, una cosa cada vez y durante 2 semanas como mínimo.</p>`);
+}
 function metaRender() {
   if (!M.on) return;
   const at = M.at[qid('rep')] || 0, busy = NEED.some(k => M.busy[k]), rep = got('rep');
@@ -952,10 +1055,11 @@ function metaRender() {
   <div class="mhead"><div class="mseg" role="group" aria-label="Cómo se cuenta"><button data-mmode="activitat" aria-pressed="${M.mode === 'activitat'}">Lo que ha pasado en el periodo</button><button data-mmode="cohort" aria-pressed="${M.mode === 'cohort'}">Hasta dónde llegan los leads del periodo</button></div></div>
   <div class="mwrap">${!rep && !M.busy.rep && M.err.rep ? sec('rep', 'No se ha podido leer la agenda', () => '') : `
   ${sec('rep', `Resumen · ${esc(lab.toLowerCase())} <small>frente al periodo anterior</small>`, r => kpis(r) + syncNote(r))}
+  ${secN(['a30', 'a7', 'ayer'], 'Anuncios <small>desempeño y qué hacer con cada uno</small>', adsTable)}
+  <div class="mgrid3">${secN(['a30', 'a7'], '¿Funciona o hay que darle una vuelta?', vFunciona)}${secN(['a7'], '¿Subo el presupuesto?', vPresupuesto)}${secN(['hist'], '¿Hay que reformular?', vReformular)}</div>
   ${sec('leads', '', pend, ' mslim')}
   <div class="mgrid">${sec('rep', 'De lead a cliente', funnel)}${sec('rep', 'Leads cada día', r => evol(r) || '<p class="mnote">Sin evolución para este periodo.</p>')}</div>
   ${sec('rep', 'Por campaña', r => table(r, 'campanyes', 'Campanya', 'Campaña'))}
-  ${sec('rep', 'Por anuncio', r => table(r, 'anuncis', 'Anunci', 'Anuncio') + '<p class="mnote">Son los anuncios que tiene la agenda de Westlabs. Si en el Administrador de anuncios de Meta salen más anuncios o más gasto, a la agenda le faltan datos de Meta.</p>')}
   ${sec('rep', 'Rapidez de la primera llamada', speed)}`}
   </div></div>`;
 }
@@ -966,7 +1070,7 @@ function menuView() {
   const ags = S.agents.filter(a => a.kind !== 'orq' && !a.pending), nch = S.chats.filter(c => A(c.agent)).length;
   $('#view').innerHTML = `<div class="menu" style="--stars:${S.stars}"><div class="hubhead"><p class="kick">Westlabs · Marketing</p><h1>¿Qué quieres hacer?</h1><p>Crear contenido con los agentes o ver los números de Meta Ads.</p></div>
   <div class="mopts"><button class="mopt" data-go="agentes"><span class="art"><canvas id="orb" width="120" height="120"></canvas></span><h2>Agentes de marketing</h2><p>La bola reparte lo que necesitas entre ${ags.length} agentes: vídeo, publicidad, newsletter, portadas, vídeos animados y reels.</p><span class="nf"><span>${nch} ${nch === 1 ? 'chat' : 'chats'}${S.chats.length ? ' · último ' + esc(ago(Math.max(...S.chats.map(c => c.updated || 0)))) : ''}</span><b>Entrar</b></span></button>
-  <button class="mopt" data-go="meta"><span class="art">${META_ICON}</span><h2>Meta Ads</h2><p>Los KPIs de las campañas: leads, gasto, coste por lead, conversaciones, reuniones, propuestas y clientes, con los datos de la agenda de Westlabs.</p><span class="nf"><span>Hoy, 7 días, 30 días o por meses</span><b>Entrar</b></span></button></div></div>`;
+  <button class="mopt" data-go="meta"><span class="art">${META_ICON}</span><h2>Meta Ads</h2><p>Los KPIs de las campañas, los anuncios activos con su desempeño y qué cambiar, con los datos de la agenda de Westlabs.</p><span class="nf"><span>Hoy, 7 días, 30 días o por meses</span><b>Entrar</b></span></button></div></div>`;
   const cv = $('#orb'); if (cv) orbFrame(cv.getContext('2d'), cv.width, (performance.now() - hubT0) / 1000);
   if (!hubRAF && !RM.matches) hubRAF = requestAnimationFrame(hubLoop);
 }
@@ -978,8 +1082,9 @@ function metaView() {
 $('#view').addEventListener('click', e => {
   const go = e.target.closest('[data-go]'); if (go) { if (go.dataset.go === 'meta') metaView(); else home(); return; }
   if (!M.on) return;
-  const b = e.target.closest('[data-mper],[data-mref],[data-mask],[data-mmode]'); if (!b) return;
+  const b = e.target.closest('[data-mper],[data-mref],[data-mask],[data-mmode],[data-mall]'); if (!b) return;
   if (b.dataset.mask) metaAsk();
+  else if (b.dataset.mall) { M.adsAll = b.dataset.mall === '1'; metaRender(); }
   else if (b.dataset.mmode) { M.mode = b.dataset.mmode; try { localStorage.setItem('metaMode', M.mode); } catch { /* sin localStorage */ } metaRender(); metaRefresh(false); }
   else if (b.dataset.mper) { M.per = b.dataset.mper; try { localStorage.setItem('metaPer', M.per); } catch { /* sin localStorage */ } metaRender(); metaRefresh(false); }
   else metaRefresh(true);
@@ -1001,8 +1106,8 @@ async function desktopSetup() {
   if (inst) d.app?.dock?.setIcon?.(drawIcon()).catch(() => {});
   const help = installed => { $('#ovTitle').textContent = installed ? 'La app ya está instalada' : 'Cómo instalar la app en el ordenador';
     $('#ovBody').textContent = installed
-      ? 'Ya tienes "Orquestador de agentes de marketing" instalada en este ordenador.\n\nBúscala entre tus aplicaciones (en Mac, en Launchpad o en la carpeta Aplicaciones; en Windows, en el menú Inicio) y ábrela desde ahí.'
-      : '1. Abre la app de escritorio de Claude (Mac o Windows). Desde el navegador o el móvil no se puede instalar.\n2. Dentro de esa app, abre el enlace de este orquestador:\n   https://claude.ai/artifact/HTHXcgUsU2vGgZqfyhkVgT\n3. Pulsa "Instalar en el ordenador" arriba a la derecha, o en el menú del artefacto (los tres puntos) elige "Install as app".\n4. Confirma en el aviso de Claude. Se queda como una app más, con el icono de la bola.';
+      ? 'Ya tienes "Marketing Westlabs" instalada en este ordenador.\n\nBúscala entre tus aplicaciones (en Mac, en Launchpad o en la carpeta Aplicaciones; en Windows, en el menú Inicio) y ábrela desde ahí.'
+      : '1. Abre la app de escritorio de Claude (Mac o Windows). Desde el navegador o el móvil no se puede instalar.\n2. Dentro de esa app, abre el enlace de esta app:\n   https://claude.ai/artifact/HTHXcgUsU2vGgZqfyhkVgT\n3. Pulsa "Instalar en el ordenador" arriba a la derecha, o en el menú del artefacto (los tres puntos) elige "Install as app".\n4. Confirma en el aviso de Claude. Se queda como una app más, con el icono de la bola.';
     $('#ovBody').style.fontFamily = 'inherit'; $('#ov').hidden = false; $('#ovClose').focus(); };
   const offer = st => {
     b.hidden = false; b.disabled = false;
