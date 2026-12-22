@@ -31,11 +31,10 @@ Contexto para Claude Code. Este repo continúa una conversación con Alba (Westl
   - Vídeos (.mov, .mp4…): no se suben. El navegador lee su duración y tamaño y saca 4 fotogramas en JPEG, que van como imágenes en ese mensaje. Quedan en `c.vids` (pestaña Material) con el nombre del clip, igual que su transcripción. El habla sigue saliendo de la transcripción. Los .mov HEVC solo se abren si el navegador sabe decodificarlos; si no, sale un aviso.
   - Fotos HEIC o de más de 5 MB: pasan a JPEG. Si el navegador no abre la HEIC, carga `heic2any@0.0.4` de jsDelivr (o cdnjs) solo en ese momento.
   - Audios: se rechazan, hace falta la transcripción.
-- **Pestaña Meta Ads (`#meta`, `metaView`):** clara, como los chats (Alba no la quería oscura). Arriba hay dos pestañas, Agentes y Meta Ads. La de Meta lee la agenda de Westlabs con la capacidad `mcp` (conector `WESTLABS`, herramientas `informe_meta` y `leads_meta`, solo lectura) y sigue la guía de Meta Ads de Alba (`site/guia-meta.md`):
-  - Cada día: leads por atender, a llamar hoy y gasto de ayer.
-  - Cada semana: semana frente a la anterior, recorrido en 6 pasos con el primero que falla, respuestas del formulario y la decisión de cada anuncio (últimos 30 días) con las reglas de la guía.
-  - Cada mes: embudo, CAC frente al CAC máximo, campañas y motivos de pérdida, con "Mes pasado" y "Este mes".
-  - Lista de revisión, notas, objetivos (CPL objetivo, CAC máximo, día de la revisión semanal) y la "Lectura de Claude" se guardan en el documento `data/users/<uid>/meta` (y en `localStorage` si no hay `db`).
+- **Pestaña Meta Ads (`#meta`, `metaView`):** clara, como los chats (Alba no la quería oscura). Es solo para ver KPIs: Alba no quiere listas de revisión, notas ni lecturas de Claude. Lee la agenda de Westlabs con la capacidad `mcp` (conector `WESTLABS`, solo lectura):
+  - `informe_meta` del periodo elegido (Hoy, Ayer, 7 días, 30 días, Este mes, Mes pasado) comparado con el anterior: resumen de KPIs, embudo de lead a cliente, leads cada día, tablas por campaña y por anuncio, y rapidez de la primera llamada.
+  - `leads_meta` (`per_atendre`): leads por atender ahora y cuántos llevan más de 24 h.
+  - El periodo elegido se guarda en `localStorage` (`metaPer`).
   - Los datos del conector son reales: nunca los copies en la página ni en el repo.
 - **Chats:** se guardan con `db` en `data/users/<uid>`. Cada chat es un documento `c_…` y sus mensajes van en `data/users/<uid>/cmsgs/<chatId>`.
 

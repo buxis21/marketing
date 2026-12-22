@@ -45,3 +45,4 @@ Resumen de la sesión de Claude Code en la que se creó este orquestador, para s
 - Hecho (17 dic): los chats aceptan vídeos (.mov, .mp4) y fotos HEIC. De cada vídeo se envían duración, tamaño y 4 fotogramas; el agente de Vídeo dice qué se ve en cada clip y sigue pidiendo la transcripción para lo que se dice. Las HEIC y las fotos grandes pasan a JPEG en el navegador.
 - Hecho (22 dic): dos pestañas al entrar, Agentes y Meta Ads. La de Meta Ads lee la agenda de Westlabs por el conector y sigue la guía de Meta Ads de Alba para revisar cada día, cada semana y cada mes.
 - Hecho (22 dic): al entrar sale un menú para elegir entre Agentes y Meta Ads; Meta Ads pasa a fondo claro; el repo pasa a llamarse `marketing`.
+- Hecho (22 dic): Meta Ads pasa a ser solo un panel de KPIs de la agenda (por periodo y comparado con el anterior), sin listas de revisión, notas, objetivos ni lectura de Claude.
