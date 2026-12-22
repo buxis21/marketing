@@ -265,6 +265,7 @@ body.hubmode .brand{color:#fff}body.hubmode .crumb,body.hubmode .status{color:#9
 .mev{display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;min-width:0}.mev b{font-size:11px;color:var(--brand)}
 .mevb{flex:1;width:100%;max-width:34px;display:flex;align-items:flex-end;background:var(--soft);border-radius:6px;overflow:hidden}.mevb i{display:block;width:100%;background:linear-gradient(0deg,#1E355F,#6BC3E1);border-radius:6px 6px 0 0}
 .mev small{font-size:10px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.mtab td{white-space:nowrap}.mtab td:first-child{white-space:normal;min-width:180px}
 .mhead .mseg{margin:0;max-width:100%;overflow-x:auto}.mseg button{white-space:nowrap}.tablewrap{overflow-x:auto}
 /* menú de entrada */
 .menu{min-height:100%;display:flex;flex-direction:column;justify-content:center;padding:clamp(18px,3vw,40px) max(16px,3vw) 40px;background-image:var(--stars);background-size:360px 360px;image-rendering:pixelated}
@@ -827,8 +828,8 @@ addEventListener('hashchange', () => { if (!S.meta || S.busy) return; const h = 
 /* ---------- Meta Ads: KPIs de la agenda de Westlabs (conector WESTLABS) ---------- */
 const MS = 'WESTLABS', ART_URL = 'https://claude.ai/artifact/HTHXcgUsU2vGgZqfyhkVgT';
 const PERIODOS = [['avui', 'Hoy'], ['ahir', 'Ayer'], ['7', '7 días'], ['30', '30 días'], ['mes', 'Este mes'], ['mes_passat', 'Mes pasado']];
-const M = { on: false, per: '7', data: {}, at: {}, err: {}, busy: {} };
-try { const t = localStorage.getItem('metaPer'); if (PERIODOS.some(p => p[0] === t)) M.per = t; } catch { /* sin localStorage */ }
+const M = { on: false, per: '7', mode: 'activitat', data: {}, at: {}, err: {}, busy: {} };
+try { const t = localStorage.getItem('metaPer'); if (PERIODOS.some(p => p[0] === t)) M.per = t; const m = localStorage.getItem('metaMode'); if (m === 'cohort' || m === 'activitat') M.mode = m; } catch { /* sin localStorage */ }
 M.mcpP = use('mcp');
 const ETAPA = { 'Leads entrats': 'Leads', 'Contactats': 'Contactados', 'Hi hem parlat': 'Hemos hablado', 'Interessats': 'Interesados', 'Reunió agendada': 'Reunión agendada', 'Reunió feta': 'Reunión hecha', 'Al CRM': 'En el CRM', 'Proposta feta': 'Propuesta hecha', 'Proposta enviada': 'Propuesta enviada', 'Proposta acceptada': 'Propuesta aceptada', 'Client tancat': 'Cliente cerrado' };
 const num = s => { if (typeof s === 'number') return s; const m = String(s ?? '').replace(/\./g, '').replace(',', '.').match(/-?\d+(\.\d+)?/); return m ? +m[0] : NaN; };
@@ -840,7 +841,7 @@ const xf = (r, k) => r?.xifres?.[k];
 
 /* ---- lecturas del conector (solo lectura) ---- */
 const QUERIES = {
-  rep: () => ['informe_meta', { periode: M.per, comparar: true, seccions: ['campanyes', 'anuncis', 'velocitat', 'evolucio'] }],
+  rep: () => ['informe_meta', { periode: M.per, comparar: true, mode: M.mode, agrupar: 'dia', seccions: ['campanyes', 'anuncis', 'velocitat', 'evolucio'] }],
   leads: () => ['leads_meta', { filtre: 'per_atendre', limit: 30 }]
 };
 const NEED = ['rep', 'leads'];
@@ -899,7 +900,7 @@ function sec(k, title, body, cls = '') {
 }
 
 /* ---- piezas ---- */
-function cmp(a, b, low) { const x = num(a), y = num(b); if (!isFinite(x) || !isFinite(y) || x === y) return ''; return (x < y) === !!low ? 'up' : 'dn'; }
+function cmp(a, b, low) { const x = num(a), y = num(b); if (low === null || !isFinite(x) || !isFinite(y) || x === y) return ''; return (x < y) === !!low ? 'up' : 'dn'; }
 function kpi(rep, k, label, low, extra) {
   const v = xf(rep, k); if (v == null) return '';
   const now = cur(v), before = prv(v);
@@ -907,7 +908,7 @@ function kpi(rep, k, label, low, extra) {
 }
 function share(rep, k) { const a = num(cur(xf(rep, k))), L = num(cur(xf(rep, 'Leads entrats'))); return L && isFinite(a) ? pct(a / L * 100) + ' de los leads' : ''; }
 function kpis(rep) {
-  return `<div class="mkpis">${kpi(rep, 'Leads entrats', 'Leads')}${kpi(rep, 'Gastat a Meta', 'Gasto en Meta', true)}${kpi(rep, 'Cost per lead', 'Coste por lead', true)}${kpi(rep, 'Contactats', 'Contactados', false, share(rep, 'Contactats'))}${kpi(rep, 'Hi hem parlat', 'Hemos hablado', false, share(rep, 'Hi hem parlat'))}${kpi(rep, 'Fins al 1r contacte', 'Hasta el primer contacto', true)}${kpi(rep, 'Reunions agendades', 'Reuniones agendadas')}${kpi(rep, 'Reunions fetes', 'Reuniones hechas')}${kpi(rep, 'Propostes enviades', 'Propuestas enviadas')}${kpi(rep, 'Clients tancats', 'Clientes cerrados')}${kpi(rep, 'Cost per client', 'Coste por cliente', true)}${kpi(rep, 'De lead a client', 'De lead a cliente')}</div>`;
+  return `<div class="mkpis">${kpi(rep, 'Leads entrats', 'Leads')}${kpi(rep, 'Gastat a Meta', 'Gasto en Meta', null)}${kpi(rep, 'Cost per lead', 'Coste por lead', true)}${kpi(rep, 'Contactats', 'Contactados', false, share(rep, 'Contactats'))}${kpi(rep, 'Hi hem parlat', 'Hemos hablado', false, share(rep, 'Hi hem parlat'))}${kpi(rep, 'Fins al 1r contacte', 'Hasta el primer contacto', true)}${kpi(rep, 'Reunions agendades', 'Reuniones agendadas')}${kpi(rep, 'Reunions fetes', 'Reuniones hechas')}${kpi(rep, 'Propostes enviades', 'Propuestas enviadas')}${kpi(rep, 'Clients tancats', 'Clientes cerrados')}${kpi(rep, 'Cost per client', 'Coste por cliente', true)}${kpi(rep, 'De lead a client', 'De lead a cliente')}</div>`;
 }
 function ago2(s) { const m = String(s || '').match(/(\d{4})-(\d\d)-(\d\d) (\d\d):(\d\d)/); if (!m) return NaN; return (Date.now() - new Date(+m[1], m[2] - 1, +m[3], +m[4], +m[5])) / 36e5; }
 function pend(p) {
@@ -920,18 +921,26 @@ function funnel(rep) {
 }
 function evol(rep) {
   const p = rep?.evolucio?.punts || []; if (p.length < 2) return '';
-  const max = Math.max(1, ...p.map(x => +x.leads || 0));
-  return `<div class="mevo" style="--n:${p.length}">${p.map(x => `<div class="mev" title="${esc(x.label)}: ${+x.leads || 0} leads · ${esc(eur(+x.despesa))}"><b>${+x.leads || 0}</b><span class="mevb"><i style="height:${(+x.leads || 0) / max * 100}%"></i></span><small>${esc(x.label)}</small></div>`).join('')}</div>`;
+  const max = Math.max(1, ...p.map(x => +x.leads || 0)), step = Math.ceil(p.length / 10), few = p.length <= 14;
+  return `<div class="mevo" style="--n:${p.length}">${p.map((x, i) => `<div class="mev" title="${esc(x.label)}: ${+x.leads || 0} leads · ${esc(eur(+x.despesa))} de gasto"><b>${few ? +x.leads || 0 : ''}</b><span class="mevb"><i style="height:${(+x.leads || 0) / max * 100}%"></i></span><small>${i % step === 0 || i === p.length - 1 ? esc(x.label) : ''}</small></div>`).join('')}</div>`;
 }
 function table(rep, key, name, label) {
   const f = rep?.[key]?.files || []; if (!f.length) return '<p class="mnote">Sin datos en este periodo.</p>';
-  const rows = f.map(r => { const g = num(r.Gastat) || 0, L = +r.Leads || 0, P = +r.Parlat || 0; return { r, g, L, P }; }).sort((a, b) => b.g - a.g);
-  return `<div class="tablewrap"><table class="mtab"><thead><tr><th>${label}</th><th>Gasto</th><th>CTR</th><th>Leads</th><th>€ por lead</th><th>Hablados</th><th>€ por conversación</th><th>Reuniones</th><th>Propuestas</th><th>Clientes</th></tr></thead><tbody>${rows.map(({ r, g, L, P }) => `<tr><td>${esc(r[name] ?? '')}</td><td>${eur(g)}</td><td>${esc(r.CTR ?? '—')}</td><td>${L}</td><td>${L ? eur(g / L) : '—'}</td><td>${P}</td><td>${P ? eur(g / P) : '—'}</td><td>${+r.Reunions || 0}</td><td>${+r.Propostes || 0}</td><td>${+r.Tancats || 0}</td></tr>`).join('')}</tbody></table></div>`;
+  const rows = f.map(r => ({ r, g: num(r.Gastat) || 0, L: +r.Leads || 0, P: +r.Parlat || 0 })).sort((a, b) => b.g - a.g || b.L - a.L);
+  const v = x => x == null || x === '' ? '—' : esc(String(x));
+  return `<div class="tablewrap"><table class="mtab"><thead><tr><th>${label}</th><th>Gasto</th><th>Impresiones</th><th>Clics</th><th>CTR</th><th>Leads en Meta</th><th>Leads en la agenda</th><th>€ por lead</th><th>Hablados</th><th>€ por conversación</th><th>Reuniones</th><th>Propuestas</th><th>Aceptadas</th><th>Clientes</th></tr></thead><tbody>${rows.map(({ r, g, L, P }) => `<tr><td>${v(r[name])}</td><td>${v(r.Gastat)}</td><td>${v(r.Impressions)}</td><td>${v(r.Clics)}</td><td>${v(r.CTR)}</td><td>${v(r['Leads (Meta)'])}</td><td>${L}</td><td>${r['€ / lead'] ? v(r['€ / lead']) : L && g ? eur(g / L) : '—'}</td><td>${P}</td><td>${P && g ? eur(g / P) : '—'}</td><td>${+r.Reunions || 0}</td><td>${+r.Propostes || 0}</td><td>${+r.Acceptades || 0}</td><td>${+r.Tancats || 0}</td></tr>`).join('')}</tbody></table></div>`;
 }
+function syncNote(rep) {
+  const p = (rep?.evolucio?.punts || []).filter(x => /^\d{4}-\d\d-\d\d$/.test(x.clau || '')); if (!p.length) return '';
+  const last = [...p].reverse().find(x => +x.despesa > 0), end = p[p.length - 1];
+  if (!last) return '<p class="mnote">La agenda no tiene gasto de Meta en este periodo.</p>';
+  return last.clau < end.clau ? `<p class="mnote">La agenda tiene el gasto de Meta hasta el ${esc(last.label)}: lo de después aún no ha llegado.</p>` : '';
+}
+const VEL = t => String(t).replace(/^Menys de/i, 'Menos de').replace(/^Més de/i, 'Más de').replace(/dies$/, 'días').replace(/^Encara no$/i, 'Aún no').replace(/^1–3 días$/, '1 a 3 días');
 function speed(rep) {
   const f = rep?.velocitat?.files || []; if (!f.length) return '<p class="mnote">Sin datos en este periodo.</p>';
   const max = Math.max(1, ...f.map(r => num(r['% dels leads']) || 0));
-  return `<div class="mfun">${f.map(r => { const v = num(r['% dels leads']) || 0; return `<div class="mfr"><span>${esc(r['Fins al 1r contacte'] || '')}</span><div class="mbar"><i style="width:${v / max * 100}%"></i></div><b>${esc(String(r.Leads ?? ''))}</b><small>${esc(r['% dels leads'] || '')}${r['Hi hem parlat'] != null ? ' · ' + esc(String(r['Hi hem parlat'])) + ' hablado' : ''}</small></div>`; }).join('')}</div>`;
+  return `<div class="mfun">${f.map(r => { const v = num(r['% dels leads']) || 0; return `<div class="mfr"><span>${esc(VEL(r['Fins al 1r contacte'] || ''))}</span><div class="mbar"><i style="width:${v / max * 100}%"></i></div><b>${esc(String(r.Leads ?? ''))}</b><small>${esc(r['% dels leads'] || '')}${r['Hi hem parlat'] != null ? ' · ' + esc(String(r['Hi hem parlat'])) + ' hablado' : ''}</small></div>`; }).join('')}</div>`;
 }
 function metaRender() {
   if (!M.on) return;
@@ -940,12 +949,13 @@ function metaRender() {
   const lab = PERIODOS.find(p => p[0] === M.per)[1];
   $('#view').innerHTML = `<div class="mview"><div class="mtitle"><h1>Meta Ads</h1><p>Los números de las campañas, de cada lead hasta el cliente cerrado, con los datos de la agenda de Westlabs.</p></div>
   <div class="mhead"><div class="mseg" role="group" aria-label="Periodo">${PERIODOS.map(([v, t]) => `<button data-mper="${v}" aria-pressed="${v === M.per}">${t}</button>`).join('')}</div><span>${rep?.periode ? esc(rep.periode) + ' · ' : ''}${at ? 'actualizado ' + esc(ago(at)) : ''}${link ? ` · <a href="${esc(link)}" target="_blank" rel="noopener">Abrir los informes</a>` : ''}</span><button class="mbtn" data-mref="1" ${busy ? 'disabled' : ''}>${busy ? 'Actualizando…' : 'Actualizar'}</button></div>
+  <div class="mhead"><div class="mseg" role="group" aria-label="Cómo se cuenta"><button data-mmode="activitat" aria-pressed="${M.mode === 'activitat'}">Lo que ha pasado en el periodo</button><button data-mmode="cohort" aria-pressed="${M.mode === 'cohort'}">Hasta dónde llegan los leads del periodo</button></div></div>
   <div class="mwrap">${!rep && !M.busy.rep && M.err.rep ? sec('rep', 'No se ha podido leer la agenda', () => '') : `
-  ${sec('rep', `Resumen · ${esc(lab.toLowerCase())} <small>frente al periodo anterior</small>`, kpis)}
+  ${sec('rep', `Resumen · ${esc(lab.toLowerCase())} <small>frente al periodo anterior</small>`, r => kpis(r) + syncNote(r))}
   ${sec('leads', '', pend, ' mslim')}
   <div class="mgrid">${sec('rep', 'De lead a cliente', funnel)}${sec('rep', 'Leads cada día', r => evol(r) || '<p class="mnote">Sin evolución para este periodo.</p>')}</div>
   ${sec('rep', 'Por campaña', r => table(r, 'campanyes', 'Campanya', 'Campaña'))}
-  ${sec('rep', 'Por anuncio', r => table(r, 'anuncis', 'Anunci', 'Anuncio'))}
+  ${sec('rep', 'Por anuncio', r => table(r, 'anuncis', 'Anunci', 'Anuncio') + '<p class="mnote">Son los anuncios que tiene la agenda de Westlabs. Si en el Administrador de anuncios de Meta salen más anuncios o más gasto, a la agenda le faltan datos de Meta.</p>')}
   ${sec('rep', 'Rapidez de la primera llamada', speed)}`}
   </div></div>`;
 }
@@ -968,8 +978,9 @@ function metaView() {
 $('#view').addEventListener('click', e => {
   const go = e.target.closest('[data-go]'); if (go) { if (go.dataset.go === 'meta') metaView(); else home(); return; }
   if (!M.on) return;
-  const b = e.target.closest('[data-mper],[data-mref],[data-mask]'); if (!b) return;
+  const b = e.target.closest('[data-mper],[data-mref],[data-mask],[data-mmode]'); if (!b) return;
   if (b.dataset.mask) metaAsk();
+  else if (b.dataset.mmode) { M.mode = b.dataset.mmode; try { localStorage.setItem('metaMode', M.mode); } catch { /* sin localStorage */ } metaRender(); metaRefresh(false); }
   else if (b.dataset.mper) { M.per = b.dataset.mper; try { localStorage.setItem('metaPer', M.per); } catch { /* sin localStorage */ } metaRender(); metaRefresh(false); }
   else metaRefresh(true);
 });
