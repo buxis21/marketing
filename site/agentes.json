@@ -5,8 +5,8 @@
   {
    "id": "orq",
    "name": "Orquestador",
-   "repo": "orquestrador-agentes-marketing",
-   "url": "https://github.com/buxis21/orquestrador-agentes-marketing",
+   "repo": "marketing",
+   "url": "https://github.com/buxis21/marketing",
    "color": "#3aa7d6",
    "kind": "orq",
    "pending": false,

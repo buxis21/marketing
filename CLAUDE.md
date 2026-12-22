@@ -13,7 +13,8 @@ Contexto para Claude Code. Este repo continúa una conversación con Alba (Westl
 
 ## Cómo funciona
 
-- **Portada:** oscura, con la bola de píxeles en el centro (`orbFrame`, render por píxel con tramado). Las líneas (`drawWires`) van de la bola a las tarjetas de los agentes.
+- **Menú de entrada (`menuView`, `#inicio`):** oscuro, con dos tarjetas: Agentes de marketing (la bola) y Meta Ads. La marca de arriba a la izquierda vuelve al menú.
+- **Portada de agentes (`home`, `#agentes`):** oscura, con la bola de píxeles en el centro (`orbFrame`, render por píxel con tramado). Las líneas (`drawWires`) van de la bola a las tarjetas de los agentes.
 - **La bola es el orquestador (id `orq`).**
   - Responde con bloques ` ```encargo <id> `.
   - La página los convierte en tarjetas con el botón "Abrir en <agente>".
@@ -30,7 +31,7 @@ Contexto para Claude Code. Este repo continúa una conversación con Alba (Westl
   - Vídeos (.mov, .mp4…): no se suben. El navegador lee su duración y tamaño y saca 4 fotogramas en JPEG, que van como imágenes en ese mensaje. Quedan en `c.vids` (pestaña Material) con el nombre del clip, igual que su transcripción. El habla sigue saliendo de la transcripción. Los .mov HEVC solo se abren si el navegador sabe decodificarlos; si no, sale un aviso.
   - Fotos HEIC o de más de 5 MB: pasan a JPEG. Si el navegador no abre la HEIC, carga `heic2any@0.0.4` de jsDelivr (o cdnjs) solo en ese momento.
   - Audios: se rechazan, hace falta la transcripción.
-- **Pestaña Meta Ads (`#meta`, `metaView`):** arriba hay dos pestañas, Agentes y Meta Ads. La de Meta lee la agenda de Westlabs con la capacidad `mcp` (conector `WESTLABS`, herramientas `informe_meta` y `leads_meta`, solo lectura) y sigue la guía de Meta Ads de Alba (`site/guia-meta.md`):
+- **Pestaña Meta Ads (`#meta`, `metaView`):** clara, como los chats (Alba no la quería oscura). Arriba hay dos pestañas, Agentes y Meta Ads. La de Meta lee la agenda de Westlabs con la capacidad `mcp` (conector `WESTLABS`, herramientas `informe_meta` y `leads_meta`, solo lectura) y sigue la guía de Meta Ads de Alba (`site/guia-meta.md`):
   - Cada día: leads por atender, a llamar hoy y gasto de ayer.
   - Cada semana: semana frente a la anterior, recorrido en 6 pasos con el primero que falla, respuestas del formulario y la decisión de cada anuncio (últimos 30 días) con las reglas de la guía.
   - Cada mes: embudo, CAC frente al CAC máximo, campañas y motivos de pérdida, con "Mes pasado" y "Este mes".

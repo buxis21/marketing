@@ -137,7 +137,7 @@ def main():
         rules = open(os.path.join(HERE, "reglas", a["id"] + ".md"), encoding="utf8").read().strip()
         orq += ["", f"=== QUÉ HACE {a['name'].upper()} (id {a['id']}), SEGÚN SUS REGLAS ===", rules[:2500]]
     open(os.path.join(out, "orq.md"), "w", encoding="utf8").write("\n".join(orq) + "\n")
-    meta.insert(0, {"id": "orq", "name": "Orquestador", "repo": "orquestrador-agentes-marketing", "url": f"https://github.com/{OWNER}/orquestrador-agentes-marketing",
+    meta.insert(0, {"id": "orq", "name": "Orquestador", "repo": "marketing", "url": f"https://github.com/{OWNER}/marketing",
                     "color": "#3aa7d6", "kind": "orq", "pending": False, **own_commit(), "chars": len("\n".join(orq)),
                     "desc": "Cuéntale lo que necesitas: decide qué agentes lo hacen, en qué orden, y les prepara el encargo.",
                     "sugg": ["Quiero lanzar la formación de Claude en enero", "Tengo las transcripciones de un caso de éxito: sácale todo el partido", "Campaña de FUNDAE para diciembre"]})

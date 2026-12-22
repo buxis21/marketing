@@ -2,6 +2,7 @@
 
 Página (artefacto de Claude) para trabajar con los agentes de marketing de Westlabs. Está instalada como app de escritorio.
 
+- **Menú al entrar:** se elige entre Agentes de marketing y Meta Ads. Arriba quedan las dos pestañas para pasar de una a otra.
 - **Dos pestañas arriba:** Agentes (lo de siempre) y Meta Ads, que lee la agenda de Westlabs por su conector y guía la revisión de las campañas cada día, cada semana y cada mes (ver `site/guia-meta.md`).
 - **Portada:** fondo azul noche con una bola de píxeles en el centro (el orquestador). De ella salen líneas hacia las tarjetas de cada agente.
 - **Orquestador:** se abre al pulsar la bola. Recibe una petición, decide qué agentes la hacen y en qué orden, y prepara un encargo para cada uno. Con "Abrir en <agente>" se abre un chat de ese agente con el encargo escrito y el material adjunto.
