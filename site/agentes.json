@@ -1,6 +1,6 @@
 {
  "owner": "buxis21",
- "syncedAt": "2026-12-23T13:20:51+00:00",
+ "syncedAt": "2026-12-23T13:56:51+00:00",
  "agents": [
   {
    "id": "orq",
@@ -10,10 +10,10 @@
    "color": "#3aa7d6",
    "kind": "orq",
    "pending": false,
-   "commit": "738d12a",
-   "commitDate": "2026-12-22T14:11:02+00:00",
-   "commitMsg": "Marketing Westlabs: anuncios con desempeño y qué hacer en Meta Ads",
-   "chars": 17712,
+   "commit": "d3e1842",
+   "commitDate": "2026-12-23T13:21:50+00:00",
+   "commitMsg": "Añade el agente de Descripciones y el plan de agentes por fase del flujo",
+   "chars": 20485,
    "desc": "Cuéntale lo que necesitas: decide qué agentes lo hacen, en qué orden, y les prepara el encargo.",
    "sugg": [
     "Quiero lanzar la formación de Claude en enero",
@@ -176,6 +176,27 @@
     "SKILL.md"
    ],
    "chars": 12642
+  },
+  {
+   "id": "historias",
+   "name": "Historias",
+   "repo": null,
+   "color": "#cf4f4f",
+   "kind": "text",
+   "desc": "Historias de Instagram: una secuencia de 3 a 6 con lo que se ve, el texto en pantalla, el sticker y el cierre.",
+   "sugg": [
+    "Historias para anunciar la formación de Claude",
+    "Pasa este reel a historias",
+    "Secuencia con encuesta sobre qué IA usan en la empresa"
+   ],
+   "pending": false,
+   "skill": "historias",
+   "commit": "9fa6d4e",
+   "commitDate": "2026-12-23T13:56:51+00:00",
+   "files": [
+    "SKILL.md"
+   ],
+   "chars": 13534
   }
  ]
 }

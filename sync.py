@@ -43,6 +43,10 @@ AGENTS = [
      "desc": "El texto que va debajo de una pieza al publicarla: la descripción de Instagram, TikTok y LinkedIn a la vez, con las reglas de cada red.",
      "docs": ["SKILL.md"], "examples": [],
      "sugg": ["Descripciones para este vídeo (te pego la transcripción)", "El pie de Instagram y LinkedIn de este carrusel", "Pásame el texto de este reel a TikTok"]},
+    {"id": "historias", "name": "Historias", "repo": None, "skill": "historias", "color": "#cf4f4f", "kind": "text",
+     "desc": "Historias de Instagram: una secuencia de 3 a 6 con lo que se ve, el texto en pantalla, el sticker y el cierre.",
+     "docs": ["SKILL.md"], "examples": [],
+     "sugg": ["Historias para anunciar la formación de Claude", "Pasa este reel a historias", "Secuencia con encuesta sobre qué IA usan en la empresa"]},
 ]
 
 
