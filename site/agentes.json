@@ -1,6 +1,6 @@
 {
  "owner": "buxis21",
- "syncedAt": "2026-12-23T13:56:51+00:00",
+ "syncedAt": "2026-12-23T14:00:33+00:00",
  "agents": [
   {
    "id": "orq",
@@ -10,10 +10,10 @@
    "color": "#3aa7d6",
    "kind": "orq",
    "pending": false,
-   "commit": "d3e1842",
-   "commitDate": "2026-12-23T13:21:50+00:00",
-   "commitMsg": "Añade el agente de Descripciones y el plan de agentes por fase del flujo",
-   "chars": 20485,
+   "commit": "be66c81",
+   "commitDate": "2026-12-23T13:57:12+00:00",
+   "commitMsg": "Añade el agente de Historias de Instagram con la skill historias",
+   "chars": 23630,
    "desc": "Cuéntale lo que necesitas: decide qué agentes lo hacen, en qué orden, y les prepara el encargo.",
    "sugg": [
     "Quiero lanzar la formación de Claude en enero",
@@ -197,6 +197,27 @@
     "SKILL.md"
    ],
    "chars": 13534
+  },
+  {
+   "id": "guion",
+   "name": "Guiones de vídeo",
+   "repo": null,
+   "color": "#3aa0a8",
+   "kind": "text",
+   "desc": "Lo que se dice a cámara en un vídeo informativo, a la medida del tiempo: corto (30-60 s), medio (1-3 min) o largo (5-15 min).",
+   "sugg": [
+    "Guion de 8 minutos para YouTube sobre el crédito FUNDAE",
+    "Vídeo de 2 minutos para LinkedIn explicando este caso",
+    "Versión de 45 segundos de este guion"
+   ],
+   "pending": false,
+   "skill": "guion-video",
+   "commit": "1624e88",
+   "commitDate": "2026-12-23T14:00:33+00:00",
+   "files": [
+    "SKILL.md"
+   ],
+   "chars": 15969
   }
  ]
 }

@@ -47,6 +47,10 @@ AGENTS = [
      "desc": "Historias de Instagram: una secuencia de 3 a 6 con lo que se ve, el texto en pantalla, el sticker y el cierre.",
      "docs": ["SKILL.md"], "examples": [],
      "sugg": ["Historias para anunciar la formación de Claude", "Pasa este reel a historias", "Secuencia con encuesta sobre qué IA usan en la empresa"]},
+    {"id": "guion", "name": "Guiones de vídeo", "repo": None, "skill": "guion-video", "color": "#3aa0a8", "kind": "text",
+     "desc": "Lo que se dice a cámara en un vídeo informativo, a la medida del tiempo: corto (30-60 s), medio (1-3 min) o largo (5-15 min).",
+     "docs": ["SKILL.md"], "examples": [],
+     "sugg": ["Guion de 8 minutos para YouTube sobre el crédito FUNDAE", "Vídeo de 2 minutos para LinkedIn explicando este caso", "Versión de 45 segundos de este guion"]},
 ]
 
 

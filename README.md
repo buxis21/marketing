@@ -15,6 +15,7 @@ Página (artefacto de Claude) para trabajar con los agentes de marketing de West
   - Reels de Instagram: sale de la skill `reels-instagram-westlabs` (sus textos están en `skills/reels-instagram-westlabs/`).
   - Descripciones: sale de la skill `descripciones` (`skills/descripciones/`). El texto que va debajo de una pieza al publicarla, para Instagram, TikTok y LinkedIn a la vez.
   - Historias: sale de la skill `historias` (`skills/historias/`). Secuencias de historias de Instagram con texto en pantalla, sticker y cierre.
+  - Guiones de vídeo: sale de la skill `guion-video` (`skills/guion-video/`). El guion hablado de vídeos informativos, corto, medio o largo.
 
 Contexto completo de cómo se hizo: `docs/conversacion.md`. Notas para Claude Code: `CLAUDE.md`.
 

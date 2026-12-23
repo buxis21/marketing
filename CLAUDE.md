@@ -28,6 +28,7 @@ Contexto para Claude Code. Este repo continúa una conversación con Alba (Westl
   - `reels` → skill `reels-instagram-westlabs` (copy de reels orgánicos a cámara). Sus textos están en `skills/reels-instagram-westlabs/` con el correo de la ruta del Drive cambiado por `<compte>`; el comprobador `comprova_copy.py` no se sube. El agente escribe el copy y deja el "Encargo para guardar el copy" para la skill en el ordenador de Alba, que lo guarda en `copys/`, pasa el comprobador y apunta el seguimiento.
   - `descripciones` → skill `descripciones` (está en `skills/descripciones/`, es de este repo). Escribe lo que va debajo de una pieza al publicarla: Instagram, TikTok y LinkedIn a la vez, con las reglas de cada red. No hace guiones ni anuncios. Es el primer agente del plan por fases (abajo).
   - `historias` → skill `historias` (`skills/historias/`, de este repo). Secuencias de 3 a 6 historias de Instagram: lo que se ve, el texto en pantalla, lo que se dice, el sticker y el cierre. No monta ni publica.
+  - `guion` → skill `guion-video` (`skills/guion-video/`, de este repo). El guion hablado de vídeos informativos a cámara en tres variantes por duración: corto (30-60 s), medio (1-3 min) y largo (5-15 min). Sale de `reels-instagram-westlabs` (ganchos, ritmo, voz) y de `guiones-youtube` (estructura del largo: gancho, promesa y retención, cuerpo, payoff, cierre). El reel orgánico de Instagram desde cero sigue siendo de `reels`.
   - Con un número impar de agentes, el último sale centrado debajo de la bola (`.node.C`).
 - **Adjuntos (`addFiles`):**
   - Vídeos (.mov, .mp4…): no se suben. El navegador lee su duración y tamaño y saca 4 fotogramas en JPEG, que van como imágenes en ese mensaje. Quedan en `c.vids` (pestaña Material) con el nombre del clip, igual que su transcripción. El habla sigue saliendo de la transcripción. Los .mov HEVC solo se abren si el navegador sabe decodificarlos; si no, sale un aviso.
@@ -48,7 +49,7 @@ Contexto para Claude Code. Este repo continúa una conversación con Alba (Westl
 Alba aceptó pensar los agentes por fase del flujo, no por red social: una idea entra, pasa de agente en agente y cada red es solo un formato de salida. La voz, la marca, el público y los productos van en `reglas/comun.md` una sola vez; las skills solo dicen qué hace cada formato, y se nombran por lo que producen (`guion-video`, `historias`, `descripciones`, `portada`, `reel-montaje`), con la red como parámetro.
 
 1. **Idea y planificación:** Ideas/calendario (qué piezas sacar esta semana y en qué redes) y Reutilización (trocear una pieza hecha en reels, historias y post). Pendientes.
-2. **Guion y texto:** Guiones de vídeo (una skill con variantes por duración, a partir de `reels-instagram-westlabs` y `guiones-youtube`), **Historias de Instagram (hecho)** y **Descripciones (hecho)**.
+2. **Guion y texto:** **Guiones de vídeo (hecho)**, **Historias de Instagram (hecho)** y **Descripciones (hecho)**.
 3. **Producción:** Vídeo animado (`animados`, ya), Edición de reels con fotos y vídeos (la página solo planifica y entrega el encargo; el montaje es local), Portadas (`portadas`, ya), Carruseles e infografías (`carrusel-instagram-westlabs`, `infografias-westlabs`).
 4. **Distribución:** Publicidad y Newsletter (ya). Opcional: Revisión de marca, que repasa cualquier texto antes de publicar (voz, plural, sin hype, CTA).
 
