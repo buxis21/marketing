@@ -26,6 +26,7 @@ Contexto para Claude Code. Este repo continúa una conversación con Alba (Westl
   - `portadas` → skill `carrusel-instagram-westlabs` (no es un repo): prepara el guion del carrusel y el "Encargo para montar el carrusel", que se hace en una conversación de Claude con la skill. `sync.py` lee su `SKILL.md` de las skills sincronizadas en `~/.claude/plugins`, de `skills/<nombre>` o de `SKILLS_DIR`; si no la encuentra, deja el agente como estaba.
   - `animados` → skill `videos-westlabs` (vídeos animados de noticias de IA con West y voz de ElevenLabs). Sus textos (`SKILL.md`, `references/guion.md`, `copy.md`, `marca.md` y el copy de ejemplo) están en `skills/videos-westlabs/`; los scripts, la voz y las imágenes de la skill no se suben. El agente hace la idea, el guion y el copy, y deja el "Encargo para montar el vídeo" para una conversación de Claude en el ordenador de Alba con la skill.
   - `reels` → skill `reels-instagram-westlabs` (copy de reels orgánicos a cámara). Sus textos están en `skills/reels-instagram-westlabs/` con el correo de la ruta del Drive cambiado por `<compte>`; el comprobador `comprova_copy.py` no se sube. El agente escribe el copy y deja el "Encargo para guardar el copy" para la skill en el ordenador de Alba, que lo guarda en `copys/`, pasa el comprobador y apunta el seguimiento.
+  - `descripciones` → skill `descripciones` (está en `skills/descripciones/`, es de este repo). Escribe lo que va debajo de una pieza al publicarla: Instagram, TikTok y LinkedIn a la vez, con las reglas de cada red. No hace guiones ni anuncios. Es el primer agente del plan por fases (abajo).
   - Con un número impar de agentes, el último sale centrado debajo de la bola (`.node.C`).
 - **Adjuntos (`addFiles`):**
   - Vídeos (.mov, .mp4…): no se suben. El navegador lee su duración y tamaño y saca 4 fotogramas en JPEG, que van como imágenes en ese mensaje. Quedan en `c.vids` (pestaña Material) con el nombre del clip, igual que su transcripción. El habla sigue saliendo de la transcripción. Los .mov HEVC solo se abren si el navegador sabe decodificarlos; si no, sale un aviso.
@@ -40,6 +41,17 @@ Contexto para Claude Code. Este repo continúa una conversación con Alba (Westl
   - El periodo elegido se guarda en `localStorage` (`metaPer`).
   - Los datos del conector son reales: nunca los copies en la página ni en el repo.
 - **Chats:** se guardan con `db` en `data/users/<uid>`. Cada chat es un documento `c_…` y sus mensajes van en `data/users/<uid>/cmsgs/<chatId>`.
+
+## Plan por fases del flujo de contenido (23 dic)
+
+Alba aceptó pensar los agentes por fase del flujo, no por red social: una idea entra, pasa de agente en agente y cada red es solo un formato de salida. La voz, la marca, el público y los productos van en `reglas/comun.md` una sola vez; las skills solo dicen qué hace cada formato, y se nombran por lo que producen (`guion-video`, `historias`, `descripciones`, `portada`, `reel-montaje`), con la red como parámetro.
+
+1. **Idea y planificación:** Ideas/calendario (qué piezas sacar esta semana y en qué redes) y Reutilización (trocear una pieza hecha en reels, historias y post). Pendientes.
+2. **Guion y texto:** Guiones de vídeo (una skill con variantes por duración, a partir de `reels-instagram-westlabs` y `guiones-youtube`), Historias de Instagram (3 a 6 historias con texto, sticker y CTA) y **Descripciones (hecho)**.
+3. **Producción:** Vídeo animado (`animados`, ya), Edición de reels con fotos y vídeos (la página solo planifica y entrega el encargo; el montaje es local), Portadas (`portadas`, ya), Carruseles e infografías (`carrusel-instagram-westlabs`, `infografias-westlabs`).
+4. **Distribución:** Publicidad y Newsletter (ya). Opcional: Revisión de marca, que repasa cualquier texto antes de publicar (voz, plural, sin hype, CTA).
+
+Orden para montarlo: primero Descripciones e Historias (solo texto, funcionan del todo en el artefacto), luego Portadas, y los dos de vídeo quedan como planificadores que generan encargo.
 
 ## Actualizar las reglas de los agentes
 

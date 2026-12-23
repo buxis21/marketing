@@ -1,6 +1,6 @@
 {
  "owner": "buxis21",
- "syncedAt": "2026-12-17T16:05:50+00:00",
+ "syncedAt": "2026-12-23T13:20:51+00:00",
  "agents": [
   {
    "id": "orq",
@@ -10,10 +10,10 @@
    "color": "#3aa7d6",
    "kind": "orq",
    "pending": false,
-   "commit": "4845f31",
-   "commitDate": "2026-12-16T13:23:00+00:00",
-   "commitMsg": "Añade el agente de Reels de Instagram con la skill reels-instagram-westlabs",
-   "chars": 14862,
+   "commit": "738d12a",
+   "commitDate": "2026-12-22T14:11:02+00:00",
+   "commitMsg": "Marketing Westlabs: anuncios con desempeño y qué hacer en Meta Ads",
+   "chars": 17712,
    "desc": "Cuéntale lo que necesitas: decide qué agentes lo hacen, en qué orden, y les prepara el encargo.",
    "sugg": [
     "Quiero lanzar la formación de Claude en enero",
@@ -39,7 +39,7 @@
    "commitDate": "2026-12-04T19:02:01+00:00",
    "commitMsg": "Reel v4: cierre con fundido suave después de la última frase",
    "files": [],
-   "chars": 4052
+   "chars": 4938
   },
   {
    "id": "publi",
@@ -64,7 +64,7 @@
     "guiones/tiktok-formacion-ia-equipos.md",
     "guiones/tiktok-normativa-ia-fundae.md"
    ],
-   "chars": 17512
+   "chars": 18398
   },
   {
    "id": "newsletter",
@@ -86,7 +86,7 @@
     "CLAUDE.md",
     "plantillas/venta-formacion/README.md"
    ],
-   "chars": 12306
+   "chars": 13192
   },
   {
    "id": "portadas",
@@ -107,7 +107,7 @@
    "files": [
     "SKILL.md"
    ],
-   "chars": 9083
+   "chars": 9969
   },
   {
    "id": "animados",
@@ -132,7 +132,7 @@
     "references/marca.md",
     "examples/muse/copy.md"
    ],
-   "chars": 24773
+   "chars": 25659
   },
   {
    "id": "reels",
@@ -154,7 +154,28 @@
     "SKILL.md",
     "references/ganxos.md"
    ],
-   "chars": 21102
+   "chars": 21988
+  },
+  {
+   "id": "descripciones",
+   "name": "Descripciones",
+   "repo": null,
+   "color": "#4f6fd8",
+   "kind": "text",
+   "desc": "El texto que va debajo de una pieza al publicarla: la descripción de Instagram, TikTok y LinkedIn a la vez, con las reglas de cada red.",
+   "sugg": [
+    "Descripciones para este vídeo (te pego la transcripción)",
+    "El pie de Instagram y LinkedIn de este carrusel",
+    "Pásame el texto de este reel a TikTok"
+   ],
+   "pending": false,
+   "skill": "descripciones",
+   "commit": "dcb64d7",
+   "commitDate": "2026-12-23T13:20:51+00:00",
+   "files": [
+    "SKILL.md"
+   ],
+   "chars": 12642
   }
  ]
 }

@@ -39,6 +39,10 @@ AGENTS = [
      "desc": "Reels a cámara: el texto para decir, los rótulos, la portada y las descripciones de Instagram y LinkedIn.",
      "docs": ["SKILL.md", "references/ganxos.md"], "examples": [],
      "sugg": ["Fes-me el copy d'un reel sobre la shadow AI", "Idees de reels per a aquesta setmana", "Escurça'm aquest reel a 30 segons"]},
+    {"id": "descripciones", "name": "Descripciones", "repo": None, "skill": "descripciones", "color": "#4f6fd8", "kind": "text",
+     "desc": "El texto que va debajo de una pieza al publicarla: la descripción de Instagram, TikTok y LinkedIn a la vez, con las reglas de cada red.",
+     "docs": ["SKILL.md"], "examples": [],
+     "sugg": ["Descripciones para este vídeo (te pego la transcripción)", "El pie de Instagram y LinkedIn de este carrusel", "Pásame el texto de este reel a TikTok"]},
 ]
 
 
