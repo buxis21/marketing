@@ -285,6 +285,7 @@ body.hubmode .brand{color:#fff}body.hubmode .crumb,body.hubmode .status{color:#9
 .mopt p{margin:0;font-size:13px;color:#b3c2de;line-height:1.5}
 .mopt .nf{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:#93a6c9;border-top:1px solid rgba(150,190,255,.14);padding-top:10px}
 .mopt .nf b{color:#07102a;background:#6BC3E1;border-radius:99px;padding:3px 10px;font-weight:600;white-space:nowrap}
+.mopts.solo{grid-template-columns:minmax(0,380px)}
 @media(max-width:700px){.mopts{grid-template-columns:minmax(0,1fr)}.mopt .art{height:120px}.mopt .art canvas{width:120px;height:120px}.mopt .art svg{width:110px}}
 /* encargos del orquestador */
 .enc{margin-top:12px;border:1px solid var(--line);border-left:3px solid var(--ac);border-radius:12px;background:var(--soft);padding:12px 14px}
@@ -303,7 +304,7 @@ body.hubmode .brand{color:#fff}body.hubmode .crumb,body.hubmode .status{color:#9
 <div class="app">
   <header class="bar">
     <div class="brand" id="home" role="link" tabindex="0"><i></i>Westlabs <small>Marketing</small></div>
-    <nav class="tabs" id="tabs" role="tablist" aria-label="Secciones"><button role="tab" data-tab="agentes" aria-selected="true">Agentes</button><button role="tab" data-tab="meta" aria-selected="false">Meta Ads</button></nav>
+    <nav class="tabs" id="tabs" role="tablist" aria-label="Secciones"><button role="tab" data-tab="agentes" aria-selected="true">Agentes</button><button role="tab" data-tab="meta" aria-selected="false" hidden>Meta Ads</button></nav>
     <span class="crumb" id="crumb"></span>
     <div class="status" id="status"><b></b>Conectando…</div>
     <button class="instbtn" id="instBtn" type="button" hidden></button>
@@ -851,7 +852,7 @@ addEventListener('hashchange', () => { if (!S.meta || S.busy) return; const h = 
 /* ---------- Meta Ads: KPIs de la agenda de Westlabs (conector WESTLABS) ---------- */
 const MS = 'WESTLABS', ART_URL = 'https://claude.ai/artifact/HTHXcgUsU2vGgZqfyhkVgT';
 const PERIODOS = [['mes', 'Este mes'], ['mes_passat', 'Mes pasado'], ['any', 'Este año']];
-const M = { on: false, per: 'mes', who: '', open: '', adsAll: false, data: {}, at: {}, err: {}, busy: {} };
+const M = { on: false, own: null, per: 'mes', who: '', open: '', adsAll: false, data: {}, at: {}, err: {}, busy: {} };
 M.mcpP = use('mcp');
 const num = s => { if (typeof s === 'number') return s; const m = String(s ?? '').replace(/\./g, '').replace(',', '.').match(/-?\d+(\.\d+)?/); return m ? +m[0] : NaN; };
 const cur = s => String(s ?? '').replace(/\s*\(abans[^)]*\)\s*$/, '').trim();
@@ -1123,7 +1124,7 @@ function speed() {
   <div class="spb"><h4>Cuánto se tarda en llamar</h4>${strip(s)}<ul>${s.b.map(x => `<li><i class="${x.k}"></i><span>${x.t}</span><b>${x.n}</b><small>${pct(x.p)}</small><small>${x.k !== 'nd' && x.n ? `se habla con el ${pct(x.h)}` : ''}</small></li>`).join('')}</ul></div></div>${comp}${who ? '<p class="mnote">Cuenta los leads que lleva esta persona. Los que aún no tienen responsable solo salen en Todo el equipo.</p>' : ''}`;
 }
 function metaRender() {
-  if (!M.on) return;
+  if (!M.on || M.own !== true) return;
   const rep = got('rep'), at = M.at[qid('rep')] || 0, busy = Object.values(M.busy).some(Boolean), lab = PERIODOS.find(p => p[0] === M.per)[1];
   const act = document.activeElement, foc = act?.closest?.('#view') && ['mper', 'mopen', 'mwho', 'mall', 'mref'].find(k => act.dataset[k] != null), fv = foc && act.dataset[foc], reg = foc === 'mwho' && act.classList.contains('cr');
   const ready = got('a30') && got('a7') && !campKeys().some(n => !got('c:' + n) && !M.err['c:' + n]) && (got('ayer') || M.err.ayer), e = M.err.a30 || M.err.a7;
@@ -1139,16 +1140,23 @@ function menuView() {
   M.on = false; setTab(''); S.agent = null; S.cur = null; S.planOpen = false; $('#crumb').textContent = ''; document.body.classList.add('hubmode'); hubRO?.disconnect();
   if (location.hash !== '#inicio') history.replaceState(null, '', '#inicio');
   const ags = S.agents.filter(a => a.kind !== 'orq' && !a.pending), nch = S.chats.filter(c => A(c.agent)).length;
-  $('#view').innerHTML = `<div class="menu" style="--stars:${S.stars}"><div class="hubhead"><p class="kick">Westlabs · Marketing</p><h1>¿Qué quieres hacer?</h1><p>Crear contenido con los agentes o ver los números de Meta Ads.</p></div>
-  <div class="mopts"><button class="mopt" data-go="agentes"><span class="art"><canvas id="orb" width="120" height="120"></canvas></span><h2>Agentes de marketing</h2><p>La bola reparte lo que necesitas entre ${ags.length} agentes: vídeo, publicidad, newsletter, portadas, vídeos animados y reels.</p><span class="nf"><span>${nch} ${nch === 1 ? 'chat' : 'chats'}${S.chats.length ? ' · último ' + esc(ago(Math.max(...S.chats.map(c => c.updated || 0)))) : ''}</span><b>Entrar</b></span></button>
-  <button class="mopt" data-go="meta"><span class="art">${META_ICON}</span><h2>Meta Ads</h2><p>Los números del mes, el estado de cada campaña con qué hacer y la rapidez de la primera llamada por comercial.</p><span class="nf"><span>Este mes, mes pasado o este año</span><b>Entrar</b></span></button></div></div>`;
+  $('#view').innerHTML = `<div class="menu" style="--stars:${S.stars}"><div class="hubhead"><p class="kick">Westlabs · Marketing</p><h1>¿Qué quieres hacer?</h1><p>Crear contenido con los agentes${M.own ? ' o ver los números de Meta Ads' : ''}.</p></div>
+  <div class="mopts${M.own ? '' : ' solo'}"><button class="mopt" data-go="agentes"><span class="art"><canvas id="orb" width="120" height="120"></canvas></span><h2>Agentes de marketing</h2><p>La bola reparte lo que necesitas entre ${ags.length} agentes: vídeo, publicidad, newsletter, portadas, vídeos animados y reels.</p><span class="nf"><span>${nch} ${nch === 1 ? 'chat' : 'chats'}${S.chats.length ? ' · último ' + esc(ago(Math.max(...S.chats.map(c => c.updated || 0)))) : ''}</span><b>Entrar</b></span></button>
+  ${M.own ? `<button class="mopt" data-go="meta"><span class="art">${META_ICON}</span><h2>Meta Ads</h2><p>Los números del mes, el estado de cada campaña con qué hacer y la rapidez de la primera llamada por comercial.</p><span class="nf"><span>Este mes, mes pasado o este año</span><b>Entrar</b></span></button>` : ''}</div></div>`;
   const cv = $('#orb'); if (cv) orbFrame(cv.getContext('2d'), cv.width, (performance.now() - hubT0) / 1000);
   if (!hubRAF && !RM.matches) hubRAF = requestAnimationFrame(hubLoop);
 }
 function metaView() {
   S.agent = null; S.cur = null; S.planOpen = false; M.on = true; setTab('meta'); $('#crumb').textContent = '/ Meta Ads'; document.body.classList.remove('hubmode'); hubRO?.disconnect();
   if (location.hash !== '#meta') history.replaceState(null, '', '#meta');
+  if (M.own !== true) { $('#view').innerHTML = `<div class="loading">${M.own === false ? 'Esta sección es privada. Solo puede abrirla quien administra la app.' : 'Comprobando tu acceso…'}</div>`; return; }
   metaRender(); metaRefresh(false);
+}
+/* Meta Ads es privada: solo la ve la cuenta propietaria del artefacto. M.own es null hasta saberlo. */
+async function metaAccess() {
+  M.own = !!(await use('user').then(u => u?.isOwner()).catch(() => false));
+  $('#tabs [data-tab=meta]').hidden = !M.own;
+  if (M.on) metaView(); else if (M.own && $('.menu') && !S.busy) menuView();
 }
 $('#view').addEventListener('click', e => {
   const go = e.target.closest('[data-go]'); if (go) { if (go.dataset.go === 'meta') metaView(); else home(); return; }
@@ -1195,6 +1203,7 @@ async function desktopSetup() {
 desktopSetup();
 
 /* ---------- boot ---------- */
+metaAccess();
 (async () => {
   try {
     const [m, ex] = await Promise.all([fetch('agentes.json').then(r => { if (!r.ok) throw new Error(); return r.json(); }), fetch('ejemplos/igan.json').then(r => r.ok ? r.json() : null).catch(() => null)]);
