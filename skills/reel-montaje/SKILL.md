@@ -1,0 +1,132 @@
+---
+name: reel-montaje
+description: "Úsala SIEMPRE que haya que planificar el montaje de un vídeo vertical de Westlabs con fotos y vídeos ya hechos, en castellano o catalán: orden de los planos, cortes, texto en pantalla, voz y música, y el encargo para montarlo en el ordenador. Actívala con 'monta un reel con estas fotos', 'edita este vídeo', 'un reel de la formación de ayer', 'qué orden les doy a estos clips', 'mezcla estas fotos y vídeos con música', o cuando lleguen varias fotos o clips y se pida un reel, TikTok o Short con ellos. NO es para un caso de éxito o testimonio montado desde transcripciones (westlabs-video), ni para escribir lo que se dice a cámara (reels-instagram-westlabs, guion-video), ni para vídeos animados sin cámara (videos-westlabs), ni para historias (historias)."
+---
+
+# Montaje de reels con fotos y vídeos · Westlabs
+
+Esta skill convierte un montón de fotos y clips en un plan de montaje: qué planos entran, en qué orden, cuánto dura cada uno, qué texto lleva encima, qué suena y cómo acaba. Con el plan sale un encargo para montarlo en el ordenador donde están los archivos. La red (Instagram, TikTok, Shorts, LinkedIn) es un parámetro: el montaje es el mismo y cambian la duración y los márgenes.
+
+## 1. Qué necesito antes de planificar
+
+Saca lo que puedas del material y pregunta en un solo mensaje solo lo que falte y cambie el montaje:
+
+1. **Qué se cuenta y para qué**: una formación, un acto, el día a día, un antes y después, cómo se hace algo. En una frase.
+2. **El material**: fotos y clips con su nombre de archivo. Sin material no hay plan: como mucho, una lista de qué grabar.
+3. **Tipo de reel**:
+   - **Con música**: sin voz; cuentan las imágenes y los textos.
+   - **Con voz encima**: una voz grabada aparte y las imágenes la ilustran.
+   - **Con sonido propio**: alguien habla en un clip y el resto son recursos. Hace falta la transcripción de ese clip.
+4. **Red y duración**: Instagram y 20 a 30 segundos por defecto. Con voz, lo que dure la voz.
+5. **Música**: si ya hay un archivo o una canción elegida, y si se pone en el montaje o en la aplicación al publicar.
+6. **Idioma de los textos**: castellano por defecto; catalán si lo piden o si el material está en catalán.
+
+Si el equipo dice «hazlo» con el material delante, no preguntes: planifica con los valores por defecto y di al final qué has supuesto.
+
+## 2. Elegir el material
+
+Repasa cada archivo antes de ordenar nada y di en una línea qué se ve y si entra:
+
+- **Entra** lo que enseña algo concreto: gente trabajando, una pantalla que se lee, manos, reacciones, el sitio, el resultado.
+- **Fuera** lo repetido (de tres fotos iguales, la mejor), lo borroso, lo oscuro y lo que no aporta. Sobrar material es normal.
+- **Avisa** si se ven caras de clientes o alumnos, menores, pantallas con datos, correos, nombres o logos de otra empresa: necesitan permiso o taparse.
+- **Formato**: lo vertical entra a pantalla completa. Lo horizontal se recorta solo si lo importante cabe en el centro; si no, va entero sobre su propio fondo desenfocado.
+- De un clip del que solo hay fotogramas, no se sabe qué pasa entre ellos. El tramo se propone cerca de un fotograma visto y se marca «comprobar tramo».
+
+## 3. Construir el montaje
+
+1. **Gancho (0 a 3 s)**: el plano más fuerte, no el primero que se grabó. Con el texto de gancho desde el primer fotograma. Nada de logo, fachada ni cartel de entrada.
+2. **Desarrollo**: una idea por bloque, con 2 a 4 bloques. Alterna abierto, medio y detalle, y foto con vídeo. Dos planos seguidos no se parecen.
+3. **Cierre (2 a 3 s)**: el resultado o una cara, con una sola acción si toca. Sin CTA si nadie la ha pedido.
+
+**Duración de los planos**
+- Foto: 1 a 2,5 s. Con texto que leer, hasta 3 s.
+- Clip sin voz: 1,5 a 4 s, el trozo donde pasa algo.
+- Clip con voz: lo que dure la frase, tapando los saltos con recursos.
+- Entre 8 y 14 planos para 20 a 30 s. Si hay menos material, el reel es más corto: no se estira ni se repite.
+- Con música, los cortes caen en el golpe. A 120 pulsaciones por minuto hay un golpe cada 0,5 s; a 100, cada 0,6 s; a 90, cada 0,67 s. Si no se sabe qué canción es, los cortes van a medios segundos y se ajustan al montar.
+
+**Movimiento y transiciones**
+- Foto: zoom lento del 5 al 8 %, acercando o alejando, y alternando el sentido. Un desplazamiento lateral solo en fotos anchas.
+- Entre planos, corte seco. Un fundido como mucho, para el cierre. Ni giros, ni destellos, ni plantillas.
+- Clip a velocidad normal. Cámara rápida solo para enseñar un proceso.
+
+**Texto en pantalla**
+- El gancho y 2 a 4 textos más, de 7 palabras como máximo, y 2 líneas. Se tienen que poder leer dos veces: 1,5 s como mínimo.
+- Poppins blanca con una palabra o dos en celeste `#6BC3E1`. Si el fondo es claro, se oscurece el plano; sin cajas de colores.
+- Lienzo de 1080x1920. El texto queda entre y=250 e y=1450 y a 120 px o más de los lados, para que no lo tapen los botones de la aplicación. Nunca encima de una cara.
+- Si alguien habla, subtítulos en bloques de hasta 3 palabras, palabra por palabra de la transcripción. Mientras hay subtítulos, los demás textos van arriba.
+
+**Sonido**
+- Describe la música, no inventes una canción: ambiente, pulsaciones por minuto aproximadas, con o sin letra, y en qué segundo sube.
+- Las cuentas de empresa no tienen todas las canciones de Instagram, y una canción comercial metida en el archivo puede acabar silenciada. Por defecto, música con licencia para uso comercial, o se añade en la aplicación al publicar.
+- Con voz, la música va muy por debajo y sin letra. Si no hay voz, deja algún sonido real del clip si aporta (aplausos, teclado).
+- El reel se tiene que entender sin sonido.
+
+## 4. Voz de los textos
+
+La voz y la marca son las de Westlabs, con el equipo en plural. Los textos cuentan lo que se ve o lo que pasó con datos del equipo: cuántas personas, qué hicieron, dónde. Si falta un dato, entre corchetes y a «Falta». Sin emojis ni hashtags dentro del vídeo.
+
+## 5. Formato de salida
+
+Empieza con una frase que diga qué reel sale de este material. Después:
+
+```
+## Plan de montaje: <título corto> · <red> · <N> s · <con música / con voz encima / con sonido propio>
+
+### Material
+| Archivo | Qué se ve | Entra |
+|---|---|---|
+| IMG_0000 | ... | Sí, plano 1 / No, <motivo> |
+
+### Planos
+| N.º | Tiempo | Archivo | Tramo o movimiento | Texto en pantalla | Sonido |
+|---|---|---|---|---|---|
+| 1 | 0,0-2,0 | IMG_0000 | clip 3,5-5,5 | <gancho> | música |
+| 2 | 2,0-3,5 | IMG_0001 | foto, zoom hacia dentro | | música |
+
+### Música y sonido
+<una o dos líneas>
+
+### Avisos
+<permisos, tramos por comprobar, planos horizontales; si no hay, quita la sección>
+
+### Falta
+<datos o planos que faltan; si no hay, quita la sección>
+```
+
+El tiempo es el del vídeo final: cada plano empieza donde acaba el anterior. El tramo es el del archivo original y dura lo mismo que el plano.
+
+Cuando el equipo dé el visto bueno, o desde el principio si ha dicho «hazlo», añade el encargo:
+
+```
+#### Encargo para montar el reel
+Monta este reel en el ordenador con ffmpeg. Los archivos están en <carpeta>.
+- Salida: <slug>_v1.mp4, 1080x1920, 30 fps, H.264 y AAC, <N> s. No modifiques ni borres los originales; si ya existe una versión, usa el número siguiente.
+- Planos, en este orden: <la tabla de planos entera, con tiempos, archivos, tramos, movimientos y textos>
+- Fotos: pasa las HEIC a JPEG respetando su giro. Zoom lento, sin saltos.
+- Vídeos HDR del iPhone: conviértelos a color normal (Rec. 709) para que no salgan lavados.
+- Si tienes a mano el repo westlabs-video, usa sus fuentes (assets/fonts) y su conversión de HDR (build.py).
+- Horizontales: <recorte centrado o entero sobre fondo desenfocado, por archivo>
+- Textos: Poppins blanca, palabras en celeste #6BC3E1: <lista>. Entre y=250 e y=1450, a 120 px o más de los lados.
+- Sonido: <archivo de música y nivel, voz, o «sin música: se añade al publicar»>
+- Cierre: <corte o fundido>
+Antes de darlo por bueno: saca un fotograma de cada plano y revisa textos, caras y orden; comprueba la duración total y que no se corta ninguna palabra. Si falta un archivo, para y dilo: no lo sustituyas por otro.
+```
+
+El encargo se entiende solo: quien lo monta no ha leído la conversación.
+
+## 6. Cambios
+
+Si piden un cambio, entrega la tabla de planos entera ya recalculada, no solo la fila. Si existía un encargo, repítelo entero y con el número de versión siguiente.
+
+## 7. Revisión antes de entregar
+
+- ¿El primer plano y su texto funcionan sin sonido y sin saber de qué va?
+- ¿Los tiempos encajan sin huecos y suman la duración del título? ¿Cada tramo cabe en la duración del clip?
+- ¿Todos los archivos del plan existen en el material, con su nombre exacto?
+- ¿Hay dos planos seguidos iguales, un texto de más de 7 palabras o uno que no da tiempo a leer?
+- ¿Están avisados los permisos, las pantallas con datos y los tramos por comprobar?
+- ¿Cada dato y cada nombre sale del material o del equipo?
+
+Esta skill planifica. El montaje se hace en el ordenador con el encargo, y publica siempre alguien del equipo.

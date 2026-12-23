@@ -22,6 +22,7 @@ Contexto para Claude Code. Este repo continúa una conversación con Alba (Westl
 - **Agentes:**
   - `ideas` → skill `ideas` (`skills/ideas/`, de este repo). Qué publicar esta semana y en qué red a partir de un tema, o cómo trocear una pieza hecha (cubre Ideas/calendario y Reutilización del plan). No escribe textos: acaba con «Para encargar», una línea por pieza, que Alba pega en el orquestador o envía con «Enviar a…». Es el primero de la lista para que salga arriba.
   - `video` → `buxis21/westlabs-video`: plano del reel y encargo para `build.py`.
+  - `montaje` → skill `reel-montaje` (`skills/reel-montaje/`, de este repo). Planifica un reel con fotos y vídeos ya hechos: qué material entra, orden y duración de los planos, textos, música y cierre, y deja el «Encargo para montar el reel», que se monta con ffmpeg en el ordenador donde están los archivos. Los casos de éxito con transcripción siguen siendo de `video`.
   - `publi` → `buxis21/publi-westlabs`.
   - `newsletter` → `buxis21/newsletter`.
   - `portadas` → skill `carrusel-instagram-westlabs` (no es un repo): prepara el guion del carrusel y el "Encargo para montar el carrusel", que se hace en una conversación de Claude con la skill. `sync.py` lee su `SKILL.md` de las skills sincronizadas en `~/.claude/plugins`, de `skills/<nombre>` o de `SKILLS_DIR`; si no la encuentra, deja el agente como estaba.
@@ -36,6 +37,7 @@ Contexto para Claude Code. Este repo continúa una conversación con Alba (Westl
   - Vídeos (.mov, .mp4…): no se suben. El navegador lee su duración y tamaño y saca 4 fotogramas en JPEG, que van como imágenes en ese mensaje. Quedan en `c.vids` (pestaña Material) con el nombre del clip, igual que su transcripción. El habla sigue saliendo de la transcripción. Los .mov HEVC solo se abren si el navegador sabe decodificarlos; si no, sale un aviso.
   - Fotos HEIC o de más de 5 MB: pasan a JPEG. Si el navegador no abre la HEIC, carga `heic2any@0.0.4` de jsDelivr (o cdnjs) solo en ese momento.
   - Audios: se rechazan, hace falta la transcripción.
+  - Nombres: cada foto deja en el chat su nombre y su tamaño (`photoInfo`), y el mensaje dice en qué orden van las imágenes y de qué archivo sale cada una (`imgOrder`). Sin eso los agentes veían las fotos pero no sabían cómo se llamaban.
 - **Pestaña Meta Ads (`#meta`, `metaView`):** clara, como los chats (Alba no la quería oscura). Es solo para ver KPIs: Alba no quiere listas de revisión, notas ni lecturas de Claude. Lee la agenda de Westlabs con la capacidad `mcp` (conector `WESTLABS`, solo lectura):
   - `informe_meta` del periodo elegido (Hoy, Ayer, 7 días, 30 días, Este mes, Mes pasado) comparado con el anterior: resumen de KPIs, embudo de lead a cliente, leads cada día, tablas por campaña y por anuncio, y rapidez de la primera llamada.
   - **Anuncios** (`adsTable`, `adsModel`): anuncios de los últimos 30 días (modo `cohort`) con estado (Activo si gastó ayer según `informe_meta` `ahir`; si la agenda aún no tiene el gasto de ayer, si gastó en 7 días), columna Desempeño y una línea "Qué hacer" por anuncio, con las reglas de la guía de Meta Ads de Alba: 3 veces el CPL medio sin leads, apagar; más de 10 leads, coste por conversación frente a la media (50 % peor, flojo); más de 25 leads, coste por propuesta; sin gasto en 7 días, sin entrega; más de la mitad del gasto y coste por conversación igual o mejor que la media, ganador; CTR por debajo del 1 % con 1.000 impresiones, no engancha; si no, pocos datos.
@@ -52,7 +54,7 @@ Alba aceptó pensar los agentes por fase del flujo, no por red social: una idea 
 
 1. **Idea y planificación:** **Ideas y calendario (hecho)**, que cubre también Reutilización (trocear una pieza hecha) como segundo modo de la misma skill.
 2. **Guion y texto:** **Guiones de vídeo (hecho)**, **Historias de Instagram (hecho)** y **Descripciones (hecho)**.
-3. **Producción:** Vídeo animado (`animados`, ya), Edición de reels con fotos y vídeos (la página solo planifica y entrega el encargo; el montaje es local), Portadas (`portadas`, ya), Carruseles e infografías (`carrusel-instagram-westlabs`, `infografias-westlabs`).
+3. **Producción:** Vídeo animado (`animados`, ya), **Edición de reels con fotos y vídeos (hecho**, agente `montaje`; la página solo planifica y entrega el encargo; el montaje es local), Portadas (`portadas`, ya), Carruseles e infografías (`carrusel-instagram-westlabs`, `infografias-westlabs`).
 4. **Distribución:** Publicidad y Newsletter (ya). Opcional: Revisión de marca, que repasa cualquier texto antes de publicar (voz, plural, sin hype, CTA).
 
 Orden para montarlo: primero Descripciones e Historias (solo texto, funcionan del todo en el artefacto), luego Portadas, y los dos de vídeo quedan como planificadores que generan encargo.

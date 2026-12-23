@@ -8,6 +8,7 @@ Página (artefacto de Claude) para trabajar con los agentes de marketing de West
 - **Orquestador:** se abre al pulsar la bola. Recibe una petición, decide qué agentes la hacen y en qué orden, y prepara un encargo para cada uno. Con "Abrir en <agente>" se abre un chat de ese agente con el encargo escrito y el material adjunto.
 - **Agentes:** cada uno tiene sus chats, admite archivos adjuntos y sigue siempre las reglas de su repositorio:
   - Vídeo (`westlabs-video`): plano del reel y encargo para `build.py`.
+  - Edición de reels: sale de la skill `reel-montaje` (`skills/reel-montaje/`). El plan de montaje de un reel con fotos y vídeos ya hechos, y el encargo para montarlo en el ordenador.
   - Publicidad (`publi-westlabs`).
   - Newsletter (`newsletter`).
   - Portadas de Instagram: sale de la skill `carrusel-instagram-westlabs`.

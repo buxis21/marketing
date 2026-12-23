@@ -67,6 +67,7 @@ Nombra siempre quién la hace, con estos nombres:
 | Guion de vídeo informativo corto, medio o largo; versión corta de uno largo | Guiones de vídeo (`guion-video`) |
 | Vídeo animado de una noticia de IA | Vídeos animados (`videos-westlabs`) |
 | Montaje de un reel con clips grabados (casos de éxito) | Vídeo (`westlabs-video`) |
+| Reel con fotos y vídeos ya hechos (una formación, un acto, el día a día) | Edición de reels (`reel-montaje`) |
 | Carrusel o portada de Instagram | Portadas de Instagram (`carrusel-instagram-westlabs`) |
 | Infografía o carrusel para LinkedIn | `infografias-westlabs` |
 | Post de texto de LinkedIn | `posts-linkedin` |

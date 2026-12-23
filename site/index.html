@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Marketing Westlabs</title>
-<meta name="claude:search" content="Panel de marketing de Westlabs con dos pestañas. Agentes: portada azul noche con una bola de píxeles que gira y reparte las peticiones entre agentes de ideas y calendario, vídeo, publicidad, newsletter, portadas, vídeos animados, reels, descripciones, historias y guiones de vídeo, cada uno con sus chats y archivos adjuntos. Meta Ads: revisión de las campañas cada día, cada semana y cada mes, con leads por llamar, embudo, decisión por anuncio, lista de revisión y lectura de Claude según la guía.">
+<meta name="claude:search" content="Panel de marketing de Westlabs con dos pestañas. Agentes: portada azul noche con una bola de píxeles que gira y reparte las peticiones entre agentes de ideas y calendario, vídeo, edición de reels, publicidad, newsletter, portadas, vídeos animados, reels, descripciones, historias y guiones de vídeo, cada uno con sus chats y archivos adjuntos. Meta Ads: revisión de las campañas cada día, cada semana y cada mes, con leads por llamar, embudo, decisión por anuncio, lista de revisión y lectura de Claude según la guía.">
 <script type="application/json" id="claude-artifacts-manifest">{"permissions": []}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -347,6 +347,7 @@ function status(cls, t) { const s = $('#status'); s.className = 'status ' + cls;
 /* ---------- pixel art ---------- */
 const PIX = {
   video: ['............', '.##########.', '.#........#.', '.#..##....#.', '.#..###...#.', '.#..####..#.', '.#..####..#.', '.#..###...#.', '.#..##....#.', '.#........#.', '.##########.', '............'],
+  montaje: ['............', '.######.....', '.######.....', '............', '....#######.', '....#######.', '............', '.####.......', '.####..####.', '.......####.', '............', '............'],
   publi: ['............', '.........#..', '.......###..', '.##..#####..', '.#########..', '.#########.#', '.#########..', '.##..#####.#', '..#....###..', '..#......#..', '..##........', '............'],
   newsletter: ['............', '............', '.##########.', '.##......##.', '.#.#....#.#.', '.#..#..#..#.', '.#...##...#.', '.#........#.', '.#........#.', '.##########.', '............', '............'],
   animados: ['............', '.........#..', '........###.', '..#......#..', '..##........', '..###.......', '..####......', '..#####.....', '..####......', '..###.......', '..##........', '..#.........'],
@@ -666,7 +667,7 @@ async function send(txt) {
   if (S.busy || (!text && !S.pend.length)) return;
   if (!S.sample) { $('#hint').innerHTML = '<span class="err">Esta vista no puede hablar con Claude: ábrela en claude.ai con tu cuenta.</span>'; return; }
   const a = S.agent, c = await ensureChat();
-  const imgs = S.pend.flatMap(f => f.kind === 'img' ? [f.blob] : f.kind === 'vid' ? f.frames : []), txts = S.pend.filter(f => f.text), hasVid = S.pend.some(f => f.kind === 'vid');
+  const imgs = S.pend.flatMap(f => f.kind === 'img' ? [f.blob] : f.kind === 'vid' ? f.frames : []), txts = S.pend.filter(f => f.text), hasVid = S.pend.some(f => f.kind === 'vid'), order = imgOrder(S.pend);
   const um = { id: uid('m_'), role: 'user', text: text || 'Te adjunto material.', files: S.pend.map(f => f.label), ts: Date.now() };
   if (txts.length) um.ctx = txts.map(f => `ARCHIVO ${f.name}:\n${f.text}`).join('\n\n').slice(0, 40000);
   S.msgs.push(um); saveMsg(c, um); S.pend = [];
@@ -684,7 +685,7 @@ async function send(txt) {
     while (hist.length && hist[0].role !== 'user') hist.shift();
     const merged = []; hist.forEach(m => { const l = merged[merged.length - 1]; if (l && l.role === m.role) l.content += '\n\n' + m.content; else merged.push({ ...m }); });
     if (merged.length && merged[merged.length - 1].role === 'user') merged.push({ role: 'assistant', content: '(sin respuesta)' });
-    const last = `${sys}\n\n${mat}${docs ? '\n=== DOCUMENTOS ADJUNTOS EN ESTE CHAT ===\n' + docs : ''}\n\n=== MENSAJE DE ALBA ===\n${um.text}${imgs.length ? `\n(Adjunta ${imgs.length} imagen/es${hasVid ? ', con fotogramas de vídeo' : ''}.)` : ''}`;
+    const last = `${sys}\n\n${mat}${docs ? '\n=== DOCUMENTOS ADJUNTOS EN ESTE CHAT ===\n' + docs : ''}\n\n=== MENSAJE DE ALBA ===\n${um.text}${imgs.length ? `\n(Adjunta ${imgs.length} imagen/es${hasVid ? ', con fotogramas de vídeo' : ''}. Por orden: ${order}.)` : ''}`;
     const opts = { modelTier: 'complex', cache: false, signal: S.ctrl.signal, onText: ({ text: t }) => { const el = $('#liveBody'); if (!el) return; const i = a.kind === 'video' ? t.indexOf('```json') : -1; el.innerHTML = md(i < 0 ? t : t.slice(0, i)) + '<span class="typing"></span>' + (i < 0 ? '' : '<div class="planchip">Preparando el plano…</div>'); $('#msgs').scrollTop = 1e9; } };
     if (imgs.length && S.imgs) opts.images = imgs;
     res = await S.sample([...merged, { role: 'user', content: last }], opts);
@@ -736,6 +737,15 @@ async function imgBlob(f) {
   }
   try { return await toJpeg(d.src, d.w, d.h, 1600); } finally { d.close(); }
 }
+/* Nombre y tamaño de la foto: así el agente la puede citar también en los mensajes siguientes. */
+async function photoInfo(n, blob) {
+  try { const d = await decodeImg(blob), t = `Foto ${n}: ${d.w}x${d.h} ${d.h > d.w ? 'vertical' : d.h < d.w ? 'horizontal' : 'cuadrada'}.`; d.close(); return t; } catch { return `Foto ${n}.`; }
+}
+/* En qué orden van las imágenes del mensaje, con el archivo del que sale cada una. */
+function imgOrder(pend) {
+  let k = 0;
+  return pend.flatMap(f => { const c = f.kind === 'img' ? 1 : f.kind === 'vid' ? f.frames.length : 0; if (!c) return []; const a = k + 1; k += c; return [f.kind === 'img' ? `${a}: ${f.name}` : `${a}${c > 1 ? '-' + k : ''}: fotogramas de ${f.name}`]; }).join('; ');
+}
 /* Lee la duración y el tamaño del vídeo y saca unos fotogramas repartidos. El archivo no sale del ordenador. */
 async function videoFrames(f, want) {
   const u = URL.createObjectURL(f), v = document.createElement('video');
@@ -771,7 +781,7 @@ async function addFiles(list) {
       if (!S.imgs) { bad.push('Esta vista no puede enviar imágenes a Claude.'); continue; }
       if (imgRoom() < 1) { bad.push(`${n}: ya hay muchas imágenes en este mensaje.`); continue; }
       say(`Preparando ${n}…`);
-      try { S.pend.push({ kind: 'img', name: n, label: n, blob: await imgBlob(f) }); }
+      try { const blob = await imgBlob(f); S.pend.push({ kind: 'img', name: n, label: n, blob, text: await photoInfo(n, blob) }); }
       catch { bad.push(HEIC.test(n) || /hei[cf]/i.test(f.type) ? `${n}: no he podido convertir la foto HEIC (hace falta conexión). Exporta una copia en JPEG.` : `${n}: no he podido leer la imagen.`); }
       continue;
     }
