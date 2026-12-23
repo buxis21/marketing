@@ -1,6 +1,6 @@
 {
  "owner": "buxis21",
- "syncedAt": "2026-12-23T14:54:47+00:00",
+ "syncedAt": "2026-12-23T15:28:37+00:00",
  "agents": [
   {
    "id": "orq",
@@ -10,9 +10,9 @@
    "color": "#3aa7d6",
    "kind": "orq",
    "pending": false,
-   "commit": "66c69d4",
-   "commitDate": "2026-12-23T14:48:03+00:00",
-   "commitMsg": "Añade el agente de Ideas y calendario con la skill ideas",
+   "commit": "8bae4dc",
+   "commitDate": "2026-12-23T14:54:53+00:00",
+   "commitMsg": "Añade el agente de Edición de reels con la skill reel-montaje",
    "chars": 29398,
    "desc": "Cuéntale lo que necesitas: decide qué agentes lo hacen, en qué orden, y les prepara el encargo.",
    "sugg": [
@@ -76,12 +76,12 @@
    ],
    "pending": false,
    "skill": "reel-montaje",
-   "commit": "6baa0ff",
-   "commitDate": "2026-12-23T14:54:02+00:00",
+   "commit": "931f5fa",
+   "commitDate": "2026-12-23T15:28:37+00:00",
    "files": [
     "SKILL.md"
    ],
-   "chars": 13520
+   "chars": 15908
   },
   {
    "id": "publi",

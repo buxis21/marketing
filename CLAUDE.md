@@ -7,7 +7,7 @@ Contexto para Claude Code. Este repo continúa una conversación con Alba (Westl
 - Una página (artefacto de Claude) que Alba tiene instalada como app de escritorio. Se llama "Marketing Westlabs" (título del artefacto y `<title>`). Artefacto: https://claude.ai/artifact/HTHXcgUsU2vGgZqfyhkVgT (slug `853dbe02-a87d-4bbb-b9a6-e4bf65aa7298`).
 - Para publicar, usa las herramientas de artefactos de Claude (`publish_files` con `slug`) y sube los archivos de `site/`. Primero llama a `list_files`.
 - No crees un artefacto nuevo: la app instalada es esta.
-- Capacidades declaradas: `db`, `user`, `sample` (con imágenes), `ui` (claims: all) y `desktop`.
+- Capacidades declaradas: `db`, `user`, `sample` (con imágenes), `ui` (claims: all), `desktop` y `mcp` (conectores `WESTLABS` y `Metricool Social Media Management`, solo herramientas de lectura). Se cambian con `declare_capabilities`, pasando siempre la declaración entera, antes de publicar el código que las usa.
 - Arriba a la derecha sale el botón "Instalar en el ordenador" (o "Abrir la app" si ya está instalada), solo donde Claude ofrece instalar (`desktop.install.state()`); dentro de la propia app no sale. Alba lo pidió de vuelta el 10 de diciembre.
 - Dentro de la app, `desktopSetup()` pone el icono, que es la bola, y llama a `setOptions` siempre con las mismas opciones. Si cambian, la ventana se recarga sin parar.
 
@@ -23,6 +23,8 @@ Contexto para Claude Code. Este repo continúa una conversación con Alba (Westl
   - `ideas` → skill `ideas` (`skills/ideas/`, de este repo). Qué publicar esta semana y en qué red a partir de un tema, o cómo trocear una pieza hecha (cubre Ideas/calendario y Reutilización del plan). No escribe textos: acaba con «Para encargar», una línea por pieza, que Alba pega en el orquestador o envía con «Enviar a…». Es el primero de la lista para que salga arriba.
   - `video` → `buxis21/westlabs-video`: plano del reel y encargo para `build.py`.
   - `montaje` → skill `reel-montaje` (`skills/reel-montaje/`, de este repo). Planifica un reel con fotos y vídeos ya hechos: qué material entra, orden y duración de los planos, textos, música y cierre, y deja el «Encargo para montar el reel», que se monta con ffmpeg en el ordenador donde están los archivos. Los casos de éxito con transcripción siguen siendo de `video`.
+    - Antes de cada respuesta, la página lee los reels publicados en Metricool (`mtrLoad`, `mtrText`; conector `Metricool Social Media Management`, solo `getAnalyticsDataByMetrics` y `getBestTimeToPostByNetwork`, capacidad `mcp`) y se los pasa al agente con las medias ya calculadas. De ahí salen los arranques y la hora sugerida. Si Metricool falla o tarda más de 15 s, el agente responde sin datos y lo dice. No publica ni programa nada.
+    - Métricas: IGRE02 fecha, IGRE03 texto, IGRE06 enlace, IGRE11 alcance, IGRE23 visualizaciones, IGRE24 visionado medio (se lee como segundos), IGRE28 % que pasa de 3 s, IGRE12 guardados, IGRE21 compartidos. IGRE26 (duración) e IGRE27 (retención) llegan vacías. Todo llega como texto.
   - `publi` → `buxis21/publi-westlabs`.
   - `newsletter` → `buxis21/newsletter`.
   - `portadas` → skill `carrusel-instagram-westlabs` (no es un repo): prepara el guion del carrusel y el "Encargo para montar el carrusel", que se hace en una conversación de Claude con la skill. `sync.py` lee su `SKILL.md` de las skills sincronizadas en `~/.claude/plugins`, de `skills/<nombre>` o de `SKILLS_DIR`; si no la encuentra, deja el agente como estaba.
