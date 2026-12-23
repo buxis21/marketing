@@ -1,6 +1,6 @@
 {
  "owner": "buxis21",
- "syncedAt": "2026-12-23T14:00:33+00:00",
+ "syncedAt": "2026-12-23T14:47:31+00:00",
  "agents": [
   {
    "id": "orq",
@@ -10,16 +10,37 @@
    "color": "#3aa7d6",
    "kind": "orq",
    "pending": false,
-   "commit": "be66c81",
-   "commitDate": "2026-12-23T13:57:12+00:00",
-   "commitMsg": "Añade el agente de Historias de Instagram con la skill historias",
-   "chars": 23630,
+   "commit": "a0650ce",
+   "commitDate": "2026-12-23T14:00:53+00:00",
+   "commitMsg": "Añade el agente de Guiones de vídeo con la skill guion-video",
+   "chars": 26306,
    "desc": "Cuéntale lo que necesitas: decide qué agentes lo hacen, en qué orden, y les prepara el encargo.",
    "sugg": [
     "Quiero lanzar la formación de Claude en enero",
     "Tengo las transcripciones de un caso de éxito: sácale todo el partido",
     "Campaña de FUNDAE para diciembre"
    ]
+  },
+  {
+   "id": "ideas",
+   "name": "Ideas y calendario",
+   "repo": null,
+   "color": "#7fb3ff",
+   "kind": "text",
+   "desc": "Qué publicar esta semana y en qué red a partir de un tema, o cómo trocear una pieza hecha. Da trabajo a los demás agentes.",
+   "sugg": [
+    "Qué publicamos esta semana sobre la formación de Claude",
+    "Saca partido a este vídeo de formación (te pego la transcripción)",
+    "Calendario de enero con el crédito FUNDAE"
+   ],
+   "pending": false,
+   "skill": "ideas",
+   "commit": "b77a7b5",
+   "commitDate": "2026-12-23T14:47:31+00:00",
+   "files": [
+    "SKILL.md"
+   ],
+   "chars": 13253
   },
   {
    "id": "video",

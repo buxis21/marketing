@@ -16,6 +16,7 @@ Página (artefacto de Claude) para trabajar con los agentes de marketing de West
   - Descripciones: sale de la skill `descripciones` (`skills/descripciones/`). El texto que va debajo de una pieza al publicarla, para Instagram, TikTok y LinkedIn a la vez.
   - Historias: sale de la skill `historias` (`skills/historias/`). Secuencias de historias de Instagram con texto en pantalla, sticker y cierre.
   - Guiones de vídeo: sale de la skill `guion-video` (`skills/guion-video/`). El guion hablado de vídeos informativos, corto, medio o largo.
+  - Ideas y calendario: sale de la skill `ideas` (`skills/ideas/`). El plan de la semana a partir de un tema, o cómo trocear una pieza hecha. Da trabajo a los demás.
 
 Contexto completo de cómo se hizo: `docs/conversacion.md`. Notas para Claude Code: `CLAUDE.md`.
 

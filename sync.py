@@ -15,6 +15,10 @@ import glob, hashlib, json, os, subprocess, sys, datetime
 HERE = os.path.dirname(os.path.abspath(__file__))
 OWNER = "buxis21"
 AGENTS = [
+    {"id": "ideas", "name": "Ideas y calendario", "repo": None, "skill": "ideas", "color": "#7fb3ff", "kind": "text",
+     "desc": "Qué publicar esta semana y en qué red a partir de un tema, o cómo trocear una pieza hecha. Da trabajo a los demás agentes.",
+     "docs": ["SKILL.md"], "examples": [],
+     "sugg": ["Qué publicamos esta semana sobre la formación de Claude", "Saca partido a este vídeo de formación (te pego la transcripción)", "Calendario de enero con el crédito FUNDAE"]},
     {"id": "video", "name": "Vídeo", "repo": "westlabs-video", "color": "#2b8fc7", "kind": "video",
      "desc": "Monta reels de casos de éxito a partir de las transcripciones de los clips.",
      "docs": [], "examples": [],

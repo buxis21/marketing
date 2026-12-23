@@ -20,6 +20,7 @@ Contexto para Claude Code. Este repo continúa una conversación con Alba (Westl
   - La página los convierte en tarjetas con el botón "Abrir en <agente>".
   - Ese botón abre un chat del agente con el encargo escrito y el material adjunto.
 - **Agentes:**
+  - `ideas` → skill `ideas` (`skills/ideas/`, de este repo). Qué publicar esta semana y en qué red a partir de un tema, o cómo trocear una pieza hecha (cubre Ideas/calendario y Reutilización del plan). No escribe textos: acaba con «Para encargar», una línea por pieza, que Alba pega en el orquestador o envía con «Enviar a…». Es el primero de la lista para que salga arriba.
   - `video` → `buxis21/westlabs-video`: plano del reel y encargo para `build.py`.
   - `publi` → `buxis21/publi-westlabs`.
   - `newsletter` → `buxis21/newsletter`.
@@ -29,6 +30,7 @@ Contexto para Claude Code. Este repo continúa una conversación con Alba (Westl
   - `descripciones` → skill `descripciones` (está en `skills/descripciones/`, es de este repo). Escribe lo que va debajo de una pieza al publicarla: Instagram, TikTok y LinkedIn a la vez, con las reglas de cada red. No hace guiones ni anuncios. Es el primer agente del plan por fases (abajo).
   - `historias` → skill `historias` (`skills/historias/`, de este repo). Secuencias de 3 a 6 historias de Instagram: lo que se ve, el texto en pantalla, lo que se dice, el sticker y el cierre. No monta ni publica.
   - `guion` → skill `guion-video` (`skills/guion-video/`, de este repo). El guion hablado de vídeos informativos a cámara en tres variantes por duración: corto (30-60 s), medio (1-3 min) y largo (5-15 min). Sale de `reels-instagram-westlabs` (ganchos, ritmo, voz) y de `guiones-youtube` (estructura del largo: gancho, promesa y retención, cuerpo, payoff, cierre). El reel orgánico de Instagram desde cero sigue siendo de `reels`.
+  - El selector «Enviar a…» de cada respuesta incluye también al Orquestador (antes lo excluía), para pasarle un plan de Ideas y que lo convierta en encargos.
   - Con un número impar de agentes, el último sale centrado debajo de la bola (`.node.C`).
 - **Adjuntos (`addFiles`):**
   - Vídeos (.mov, .mp4…): no se suben. El navegador lee su duración y tamaño y saca 4 fotogramas en JPEG, que van como imágenes en ese mensaje. Quedan en `c.vids` (pestaña Material) con el nombre del clip, igual que su transcripción. El habla sigue saliendo de la transcripción. Los .mov HEVC solo se abren si el navegador sabe decodificarlos; si no, sale un aviso.
@@ -48,7 +50,7 @@ Contexto para Claude Code. Este repo continúa una conversación con Alba (Westl
 
 Alba aceptó pensar los agentes por fase del flujo, no por red social: una idea entra, pasa de agente en agente y cada red es solo un formato de salida. La voz, la marca, el público y los productos van en `reglas/comun.md` una sola vez; las skills solo dicen qué hace cada formato, y se nombran por lo que producen (`guion-video`, `historias`, `descripciones`, `portada`, `reel-montaje`), con la red como parámetro.
 
-1. **Idea y planificación:** Ideas/calendario (qué piezas sacar esta semana y en qué redes) y Reutilización (trocear una pieza hecha en reels, historias y post). Pendientes.
+1. **Idea y planificación:** **Ideas y calendario (hecho)**, que cubre también Reutilización (trocear una pieza hecha) como segundo modo de la misma skill.
 2. **Guion y texto:** **Guiones de vídeo (hecho)**, **Historias de Instagram (hecho)** y **Descripciones (hecho)**.
 3. **Producción:** Vídeo animado (`animados`, ya), Edición de reels con fotos y vídeos (la página solo planifica y entrega el encargo; el montaje es local), Portadas (`portadas`, ya), Carruseles e infografías (`carrusel-instagram-westlabs`, `infografias-westlabs`).
 4. **Distribución:** Publicidad y Newsletter (ya). Opcional: Revisión de marca, que repasa cualquier texto antes de publicar (voz, plural, sin hype, CTA).

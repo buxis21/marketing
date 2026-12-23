@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Marketing Westlabs</title>
-<meta name="claude:search" content="Panel de marketing de Westlabs con dos pestañas. Agentes: portada azul noche con una bola de píxeles que gira y reparte las peticiones entre agentes de vídeo, publicidad, newsletter, portadas, vídeos animados, reels, descripciones, historias y guiones de vídeo, cada uno con sus chats y archivos adjuntos. Meta Ads: revisión de las campañas cada día, cada semana y cada mes, con leads por llamar, embudo, decisión por anuncio, lista de revisión y lectura de Claude según la guía.">
+<meta name="claude:search" content="Panel de marketing de Westlabs con dos pestañas. Agentes: portada azul noche con una bola de píxeles que gira y reparte las peticiones entre agentes de ideas y calendario, vídeo, publicidad, newsletter, portadas, vídeos animados, reels, descripciones, historias y guiones de vídeo, cada uno con sus chats y archivos adjuntos. Meta Ads: revisión de las campañas cada día, cada semana y cada mes, con leads por llamar, embudo, decisión por anuncio, lista de revisión y lectura de Claude según la guía.">
 <script type="application/json" id="claude-artifacts-manifest">{"permissions": []}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -354,6 +354,7 @@ const PIX = {
   descripciones: ['............', '............', '.##########.', '.#........#.', '.#.######.#.', '.#........#.', '.#.######.#.', '.#........#.', '.#.####...#.', '.#........#.', '.##########.', '............'],
   historias: ['............', '....####....', '...#....#...', '..#......#..', '..#......#..', '...#....#...', '....####....', '............', '..########..', '..#......#..', '..########..', '............'],
   guion: ['............', '.##########.', '.#.#.#.#.#.#', '.##########.', '.#........#.', '.#.######.#.', '.#........#.', '.#.####...#.', '.#........#.', '.##########.', '............', '............'],
+  ideas: ['............', '....####....', '...#....#...', '..#......#..', '..#......#..', '..#......#..', '...#....#...', '....#..#....', '....####....', '....#..#....', '....####....', '............'],
   portadas: ['............', '.##########.', '.#........#.', '.#.....##.#.', '.#.....##.#.', '.#........#.', '.#...#....#.', '.#..###..#.#', '.#.#####.###', '.##########.', '............', '............'],
 };
 function pix(id, size = 22) {
@@ -595,7 +596,7 @@ function renderAgent() {
 }
 function msgHtml(m, i) {
   if (m.role === 'user') return `<div class="m user"><div class="bub">${md(m.text)}</div>${(m.files || []).length ? '<div class="files">' + m.files.map(f => `<span class="chip">${esc(f)}</span>`).join('') + '</div>' : ''}</div>`;
-  const others = S.agents.filter(x => !x.pending && x.id !== S.agent.id && x.kind !== 'orq');
+  const others = S.agents.filter(x => !x.pending && x.id !== S.agent.id);
   const E = S.agent.kind === 'orq' ? encs(m.text) : null;
   return `<div class="m asst">${tile(S.agent)}<div>${E ? md(E.body) + E.list.map((e, k) => encHtml(e, k, i)).join('') + (E.post ? '<div style="margin-top:12px">' + md(E.post) + '</div>' : '') : md(m.text)}${m.planNote === 'bad' ? '<div class="planchip bad">El plan no se ha podido leer: pídele que lo repita.</div>' : m.hasPlan ? `<div class="planchip">Plano del montaje actualizado</div>` : ''}${m.err ? '<p class="note">Se ha cortado antes de terminar.</p>' : ''}<div class="acts"><button data-copy="${i}">Copiar</button>${m.hasPlan ? '<button data-plan="1">Ver plano</button>' : ''}<select data-fwd="${i}" aria-label="Enviar a otro agente"><option value="">Enviar a…</option>${others.map(o => `<option value="${esc(o.id)}">${esc(o.name)}</option>`).join('')}</select></div></div></div>`;
 }
