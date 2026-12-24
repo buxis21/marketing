@@ -254,19 +254,22 @@ min-height:100%;background:var(--pg);color:var(--ink);font:400 12.5px/1.45 "Inte
 .mnote{margin:8px 0 0;color:var(--mute);font-size:12px}.mbad{margin:6px 0 10px;color:var(--badc)}
 .mseg{display:inline-flex;gap:4px;padding:3px;border-radius:10px;background:var(--soft);max-width:100%;overflow-x:auto}.mseg button{padding:3px 9px;border-radius:8px;color:var(--mute);font-weight:500;font-size:12px;white-space:nowrap}.mseg button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .sech{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:28px 0 10px}.sech h2{font-size:15px}.sech>span{font-size:12px;color:var(--mute)}.sech .w{color:var(--badc)}.sech .pps{margin-left:auto}
-.ks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.ks.t3{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:10px}
+.ks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.ks.t3{grid-template-columns:repeat(3,minmax(0,1fr));margin:8px 0 10px}
 .k{display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}.k .l,.k em{font-style:normal;font-size:11.5px;color:var(--mute)}
+.k.hot{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}.k.kred .kbig{color:var(--badc)}
 .kbig{font-size:20px;line-height:1.45;margin-top:2px;font-variant-numeric:tabular-nums}
 .kd{margin-top:auto;padding-top:6px;font-size:11.5px;color:var(--mute)}.kd i{font-style:normal;color:var(--mute)}.kd.up{color:var(--good)}.kd.dn{color:var(--badc)}
 .goal{position:relative;display:block;height:6px;border-radius:99px;background:var(--soft);margin:5px 0 4px}.goal i{display:block;height:100%;border-radius:99px;background:var(--acc)}.goal.good i{background:light-dark(#7CC7A0,#4E9C74)}.goal u{position:absolute;top:-2px;width:1.5px;height:10px;background:var(--mute)}
 .spa{margin:0 0 10px;padding:9px 14px;border-radius:12px;background:var(--soft)}
-.mcamps{display:grid;gap:6px;margin-bottom:8px}.mview .lnk{color:var(--mute);font-size:12.5px;padding:4px 0}.mview .lnk:hover{color:var(--ink)}
+.mcamps{display:grid;gap:4px;margin-bottom:8px}.mview .lnk{color:var(--mute);font-size:12.5px;padding:4px 0}.mview .lnk:hover{color:var(--ink)}
 .camp{--c:var(--midc);--cb:var(--midb);--t:light-dark(#E9A66B,#B9763A);background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:inset 2px 0 0 var(--t);min-width:0}.camp:hover,.camp.open{border-color:var(--acc2)}.camp.good{--c:var(--good);--cb:var(--goodb);--t:light-dark(#7CC7A0,#4E9C74)}.camp.bad{--c:var(--badc);--cb:var(--badb);--t:var(--acc)}
-.chd{display:grid;grid-template-columns:124px minmax(0,1.6fr) minmax(0,2fr);gap:8px 14px;align-items:center;padding:8px 12px}
-.cst{display:block;width:100%;padding:7px 6px;border-radius:10px;background:var(--cb);color:var(--c);text-align:center;line-height:1.35}.pill{display:block;font-size:12.5px;font-weight:500}.cgo{display:block;font-size:11px;opacity:.85}.cgo i{display:inline-block;margin-left:4px;font-style:normal;transition:transform .15s}.open .cgo i{transform:rotate(90deg)}.cst:hover .cgo{text-decoration:underline}
-.cname{display:flex;flex-direction:column;gap:1px;min-width:0}.cname>b{font-size:13px;overflow-wrap:anywhere}.cname small,.cdo{font-size:12px;color:var(--mute)}.cdo b{color:var(--ink)}
+.chd{display:grid;grid-template-columns:104px minmax(0,1fr) auto 74px 160px 10px;gap:4px 14px;align-items:center;width:100%;padding:6px 12px;text-align:left;color:inherit;cursor:pointer}
+.pill{padding:2px 9px;border-radius:999px;background:var(--cb);color:var(--c);font-size:11.5px;font-weight:500;text-align:center;white-space:nowrap}.chev{color:var(--mute);font-style:normal;font-size:14px;transition:transform .15s}.open .chev{transform:rotate(90deg)}
+.cname{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;min-width:0}.cname>b{overflow-wrap:anywhere}.cname small{font-size:11.5px;color:var(--mute)}.cmin{font-size:11.5px;color:var(--mute);text-align:right;white-space:nowrap}.cmin b{font-size:12.5px;color:var(--ink);font-variant-numeric:tabular-nums}.cmin.key b{color:var(--c)}
+.cdo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px}.cdo label{color:var(--mute);font-size:12px}
+.camp.nd{--c:var(--mute);--cb:var(--soft);--t:var(--line)}.cfs{display:flex;flex-wrap:wrap;gap:6px 8px;margin-left:auto}.csel{border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);padding:3px 8px;font:400 12px/1.6 "Inter",system-ui,sans-serif;max-width:100%}
 .mtag::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;background:var(--mute)}.mtag.on::before{background:var(--good)}.mtag.mid::before{background:light-dark(#E9A66B,#B9763A)}
-.cnums{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.cn{display:flex;flex-direction:column;text-align:right;line-height:1.35}.cn b{font-size:13.5px;font-variant-numeric:tabular-nums;white-space:nowrap}.cn small{font-size:11px;color:var(--mute)}.cn.key b{color:var(--c)}
+.cnums{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.cn{display:flex;flex-direction:column;line-height:1.35}.cn b{font-size:13.5px;font-variant-numeric:tabular-nums;white-space:nowrap}.cn small{font-size:11px;color:var(--mute)}.cn.key b{color:var(--c)}
 .cdet{margin:0 12px;padding:10px 0 12px;border-top:1px solid var(--line);display:grid;gap:12px}.cdet p{margin:0}.cdet h3{font-size:13.5px}.why{color:var(--mute)}.why b{color:var(--ink)}
 .path{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.path li{--n:var(--mute);--nb:var(--soft);display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;padding:7px 10px;min-width:0}.path li.good{--n:var(--good);--nb:var(--goodb)}.path li.bad{--n:var(--badc);--nb:var(--badb)}.path li.nd{border-style:dashed}.path li.first{background:var(--badb);border-color:transparent}
 .path span{align-self:flex-start;font-size:11.5px;font-weight:500;padding:1px 8px;border-radius:99px;background:var(--nb);color:var(--n)}.path .first span{background:var(--bg)}.path span i{font-style:normal;margin-right:4px}.path b{font-size:15px;margin-top:4px;font-variant-numeric:tabular-nums}.path small{font-size:11.5px;line-height:1.4;color:var(--mute)}.path .first small{color:var(--badc)}
@@ -280,9 +283,15 @@ min-height:100%;background:var(--pg);color:var(--ink);font:400 12.5px/1.45 "Inte
 .pps{display:flex;flex-wrap:wrap;gap:4px}.pp{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:2px 9px 2px 3px;font-size:12px}.pp.txt{padding-left:9px}.pp[aria-pressed=true]{border-color:var(--acc2)}.pps.f .pp[aria-pressed=false]{opacity:.55}.pps.f .pp:hover{opacity:1}
 .ini{flex:none;display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;font-size:9px;font-weight:600;line-height:1;background:light-dark(hsl(340 72% 85%),hsl(340 28% 30%));color:light-dark(hsl(340 45% 28%),hsl(340 75% 84%))}.ini.c1{background:light-dark(hsl(212 72% 85%),hsl(212 28% 30%));color:light-dark(hsl(212 45% 28%),hsl(212 75% 84%))}.ini.c2{background:light-dark(hsl(150 50% 82%),hsl(150 28% 28%));color:light-dark(hsl(150 45% 22%),hsl(150 60% 84%))}.ini.c3{background:light-dark(hsl(265 72% 88%),hsl(265 28% 32%));color:light-dark(hsl(265 40% 32%),hsl(265 75% 86%))}
 .cr,.crh{display:grid;grid-template-columns:18px minmax(0,1fr) repeat(3,62px);align-items:center;gap:6px 10px;width:100%;padding:8px 0;text-align:left;border-top:1px solid var(--line)}.crh{border:0;padding:0 0 6px;font-size:11.5px;color:var(--mute);text-align:right}.crh span:first-child{grid-column:1/3;text-align:left}.cr:hover>b{text-decoration:underline}.cr small{margin-left:6px;font-size:11.5px;font-weight:400;color:var(--mute)}.cr>span:not(.ini):not(.stack){text-align:right;font-variant-numeric:tabular-nums}.cr .stack{grid-column:2/-1;height:6px}
-@media(max-width:1040px){.ks{grid-template-columns:repeat(3,minmax(0,1fr))}.chd{grid-template-columns:124px minmax(0,1fr)}.cnums{grid-column:1/-1;border-top:1px solid var(--line);padding-top:7px}.cn{text-align:left}}
-@media(max-width:860px){.cplan,.sgrid{grid-template-columns:minmax(0,1fr)}.ideas{grid-template-columns:repeat(2,minmax(0,1fr))}.path{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:640px){.mchip{margin-left:0}.mchip,.mbtn,.pp{min-height:34px}.mseg button{min-height:32px}.sech .pps{margin-left:0;width:100%}.ks{grid-template-columns:repeat(2,minmax(0,1fr))}.ks.t3{grid-template-columns:minmax(0,1fr)}.chd{grid-template-columns:minmax(0,1fr)}.cst{display:flex;justify-content:space-between;align-items:center;padding:8px 12px}.cgo{font-size:12px}.cnums{grid-template-columns:repeat(3,minmax(0,1fr))}.dos{grid-template-columns:minmax(0,1fr)}.path{grid-template-columns:repeat(2,minmax(0,1fr))}.cr,.crh{grid-template-columns:18px minmax(0,1fr) repeat(3,52px);gap:6px}.cr small{display:block;margin:0}}
+
+.t0{--pb:var(--p1b);--pf:var(--p1)}.t1{--pb:var(--p3b);--pf:var(--p3)}.t2{--pb:var(--p2b);--pf:var(--p2)}.t3:not(.ks){--pb:var(--p4b);--pf:var(--p4)}.t4{--pb:light-dark(#F3EBE1,#3B3025);--pf:light-dark(#7A5A3A,#E9D2B8)}.t5{--pb:light-dark(#E3EFEE,#24383A);--pf:light-dark(#3E6965,#B9DEDA)}
+.cfil{flex:1 0 100%}.cdot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--pf,var(--mute))}.pp.add{border-style:dashed;color:var(--mute)}
+.ctag{appearance:none;field-sizing:content;max-width:170px;margin-left:6px;padding:1px 8px;border:1px dashed var(--line);border-radius:99px;background:transparent;color:var(--mute);font:500 11.5px/1.5 "Inter",system-ui,sans-serif;text-overflow:ellipsis;cursor:pointer}.ctag[class*=" t"]{border:1px solid transparent;background:var(--pb);color:var(--pf)}.ctag option{background:var(--bg);color:var(--ink)}span.ctag{overflow:hidden;white-space:nowrap;cursor:inherit}.ctag:disabled{opacity:.6;cursor:default}
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;margin-bottom:12px}.cats .mnote{grid-column:1/-1;margin:0}.cats input{width:100%;min-width:0;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:6px 9px;font:inherit}.cadd{display:flex;gap:6px;margin-bottom:6px}
+.clist{list-style:none;margin:0;padding:0;display:grid;gap:4px}.clist li{display:flex;align-items:center;gap:8px;min-width:0;padding:4px 8px;border-radius:8px;background:var(--soft)}.clist li>span{flex:1;min-width:0;overflow-wrap:anywhere}.clist li input{flex:1;border-color:transparent;background:transparent;padding:2px 4px}.clist small{font-size:11.5px;color:var(--mute);white-space:nowrap}.clist .non{color:var(--mute)}.clist .lnk{font-size:11.5px;padding:0}
+@media(max-width:1040px){.ks{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:860px){.cats,.cplan,.sgrid{grid-template-columns:minmax(0,1fr)}.ideas{grid-template-columns:repeat(2,minmax(0,1fr))}.path{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.mchip{margin-left:0}.mchip,.mbtn,.pp{min-height:34px}.mseg button{min-height:32px}.sech .pps{margin-left:0;width:100%}.ks{grid-template-columns:repeat(2,minmax(0,1fr))}.ks.t3{grid-template-columns:minmax(0,1fr)}.cfs{margin-left:0;width:100%}.csel{min-height:34px}.chd{grid-template-columns:auto minmax(0,1fr) 10px;padding:8px 12px}.chd .cname{grid-column:1/3;grid-row:2;display:block}.chd .cname>b{display:block}.chd .chev{grid-column:3;grid-row:1}.chd>.ctag{justify-self:end;margin:0}.chd .cmin{grid-row:3;grid-column:1;text-align:left}.chd .cmin.key{grid-column:2/4;text-align:right}.cnums{grid-template-columns:repeat(3,minmax(0,1fr))}.dos{grid-template-columns:minmax(0,1fr)}.path{grid-template-columns:repeat(2,minmax(0,1fr))}.cr,.crh{grid-template-columns:18px minmax(0,1fr) repeat(3,52px);gap:6px}.cr small{display:block;margin:0}}
 /* menú de entrada */
 .menu{min-height:100%;display:flex;flex-direction:column;justify-content:center;padding:clamp(18px,3vw,40px) max(16px,3vw) 40px;background-image:var(--stars);background-size:360px 360px;image-rendering:pixelated}
 .menu .hubhead{margin-bottom:clamp(18px,3vw,34px)}
@@ -863,12 +872,12 @@ addEventListener('hashchange', () => { if (!S.meta || S.busy) return; const h = 
 /* ---------- Meta Ads: KPIs de la agenda de Westlabs (conector WESTLABS) ---------- */
 const MS = 'WESTLABS', ART_URL = 'https://claude.ai/artifact/HTHXcgUsU2vGgZqfyhkVgT';
 const PERIODOS = [['mes', 'Este mes'], ['mes_passat', 'Mes pasado'], ['any', 'Este año']];
-const M = { on: false, own: null, per: 'mes', who: '', open: '', adsAll: false, data: {}, at: {}, err: {}, busy: {} };
+const M = { on: false, own: null, per: 'mes', who: '', open: '', est: '', fil: '', edit: false, del: '', pend: '', hold: false, dirty: false, cat: { cats: [], asg: {}, ren: {} }, data: {}, at: {}, err: {}, busy: {} };
 M.mcpP = use('mcp');
 const num = s => { if (typeof s === 'number') return s; const m = String(s ?? '').replace(/\./g, '').replace(',', '.').match(/-?\d+(\.\d+)?/); return m ? +m[0] : NaN; };
 const cur = s => String(s ?? '').replace(/\s*\(abans[^)]*\)\s*$/, '').trim();
 const prv = s => (String(s ?? '').match(/\(abans ([^)]*)\)/) || [])[1];
-const eur = n => isFinite(n) ? n.toLocaleString('es-ES', { minimumFractionDigits: n < 100 ? 2 : 0, maximumFractionDigits: n < 100 ? 2 : 0 }) + ' €' : '—';
+const eur = n => isFinite(n) ? n.toLocaleString('es-ES', { useGrouping: 'always', minimumFractionDigits: n < 100 ? 2 : 0, maximumFractionDigits: n < 100 ? 2 : 0 }) + ' €' : '—';
 const pct = n => isFinite(n) ? Math.round(n) + ' %' : '—';
 const xf = (r, k) => r?.xifres?.[k];
 
@@ -876,12 +885,15 @@ const xf = (r, k) => r?.xifres?.[k];
 const inf = (periode, seccions, x) => ['informe_meta', { periode, comparar: false, mode: 'cohort', seccions, ...x }];
 const QUERIES = {
   rep: () => inf(M.per, ['velocitat', 'equip'], { comparar: true }),
+  act: () => inf(M.per, ['campanyes'], { comparar: true, mode: 'activitat' }),
+  tot: () => inf('tot', ['campanyes']),
   a30: () => inf('30', ['campanyes']),
   a7: () => inf('7', ['campanyes', 'anuncis', 'evolucio'], { agrupar: 'dia' }),
   ayer: () => inf('ahir', ['campanyes'])
 };
-/* c:<campaña> = una campaña en 30 días; p:<persona> = los leads que lleva un comercial en el periodo */
-const query = k => k.startsWith('c:') ? inf('30', ['campanyes', 'anuncis', 'velocitat'], { campanya: k.slice(2) }) : k.startsWith('p:') ? inf(M.per, ['velocitat'], { responsable: k.slice(2) }) : QUERIES[k]();
+/* c:<campaña> = una campaña en 30 días; p:<persona> = los leads que lleva un comercial en el periodo;
+   k:<campaña>[\t<persona>] = una campaña en el periodo, para sumar las de una categoría */
+const query = k => k.startsWith('k:') ? (([c, r]) => inf(M.per, ['velocitat'], r ? { campanya: c, responsable: r } : { campanya: c, comparar: true }))(k.slice(2).split('\t')) : k.startsWith('c:') ? inf('30', ['campanyes', 'anuncis', 'velocitat'], { campanya: k.slice(2) }) : k.startsWith('p:') ? inf(M.per, ['velocitat'], { responsable: k.slice(2) }) : QUERIES[k]();
 const qid = k => { const [t, i] = query(k); return t + JSON.stringify(i); };
 const got = k => M.data[qid(k)];
 const DENY = /^(needs_reauth|server_not_connected|server_not_found|not_in_manifest|blocked_by_policy|approval_required|consent_required|selection_required|not_granted|capability_disabled|capability_removed|held_export)$/;
@@ -909,10 +921,60 @@ async function metaRefresh(fresh) {
   await metaMany(Object.keys(QUERIES).filter(k => k !== 'rep'), fresh);
   await metaMany(camps(got('a7')).map(c => 'c:' + c.name), fresh);
   await metaMany(campKeys().filter(n => !got('c:' + n)).map(n => 'c:' + n), fresh);
-  await ps;
+  learnNames(); await ps; await metaSel(fresh);
 }
-/* Al cambiar de periodo solo cambian el resumen y la rapidez. */
-async function metaPeriod() { await metaMany(['rep'], false); if (got('rep')) await metaMany(people().map(p => 'p:' + p), false); }
+/* Al cambiar de periodo solo cambian el resumen, las propuestas y la rapidez. */
+async function metaPeriod() { await metaMany(['rep', 'act'], false); if (got('rep')) { await metaMany(people().map(p => 'p:' + p), false); await metaSel(false); } }
+/* Con una categoría elegida: sus campañas, una a una (la agenda solo filtra por un nombre). */
+async function metaSel(fresh) {
+  const ns = selNames(); if (!ns) return;
+  const need = ks => metaMany(ks.filter(k => fresh || (!got(k) && !M.busy[k])), fresh);
+  await need(ns.map(n => 'k:' + n)); await need(people().flatMap(p => ns.map(n => 'k:' + n + '\t' + p)));
+}
+
+/* ---- categorías de campaña: las crea y asigna Alba; se guardan en su cuenta (db), no en la página ---- */
+const catDoc = () => ccol().doc('meta_categorias');
+const curName = n => M.cat.ren[n] || n;
+/* La agenda solo filtra por el nombre actual: cuando se ve uno antiguo junto al actual, se apunta para cuando ya no salga en 7 días. */
+function learnNames() {
+  let ch = false; camps(got('a7')).forEach(c => { const o = alias(c.name); if (o && o !== c.name && M.cat.ren[o] !== c.name) { M.cat.ren[o] = c.name; ch = true; } });
+  if (ch) { saveCats(); metaRender(); }
+}
+const allCamps = () => [...new Set([...camps(got('a7')), ...camps(got('a30')), ...camps(got('tot'))].map(c => curName(c.name)))];
+function catOf(n) { const c = curName(n), id = M.cat.asg[c] || M.cat.asg[Object.keys(M.cat.ren).find(o => M.cat.ren[o] === c && M.cat.asg[o])] || ''; return M.cat.cats.some(x => x.id === id) ? id : ''; }
+const inSel = n => !M.fil || catOf(n) === (M.fil === '-' ? '' : M.fil);
+const selNames = () => M.fil ? allCamps().filter(inSel) : null;
+const catTone = id => 't' + Math.max(0, M.cat.cats.findIndex(c => c.id === id)) % 6;
+function readCats(d) { d = d || {}; M.cat = { cats: d.cats || [], asg: Object.fromEntries((d.asg || []).map(x => [x.n, x.c])), ren: Object.fromEntries((d.ren || []).map(x => [x.o, x.n])) }; if (M.fil && M.fil !== '-' && !M.cat.cats.some(c => c.id === M.fil)) M.fil = ''; }
+async function loadCats() { if (!S.live) return; try { const d = await timeout(catDoc().get(), 10000); if (d.exists) { readCats(d.data()); M.dirty = true; metaRender(); metaSel(false); } } catch { /* se queda lo que ya hay */ } }
+async function saveCats() {
+  if (!S.live) return;
+  const { cats, asg, ren } = M.cat;
+  try { await catDoc().set({ cats, asg: Object.entries(asg).map(([n, c]) => ({ n, c })), ren: Object.entries(ren).map(([o, n]) => ({ o, n })) }); status('ok', 'Guardado'); } catch { status('off', 'No se han podido guardar las categorías'); }
+}
+function setCat(n, id) { const c = curName(n); Object.keys(M.cat.ren).forEach(o => { if (M.cat.ren[o] === c) delete M.cat.asg[o]; }); if (id) M.cat.asg[c] = id; else delete M.cat.asg[c]; if (M.fil === '-' && !allCamps().some(x => !catOf(x))) M.fil = ''; saveCats(); metaRender(); metaSel(false); }
+function addCat(name) {
+  name = name.trim().slice(0, 40); if (!name) return;
+  let c = M.cat.cats.find(x => x.n.toLowerCase() === name.toLowerCase()); if (!c) M.cat.cats.push(c = { id: uid('k_'), n: name });
+  const p = M.pend; M.pend = ''; if (p) setCat(p, c.id); else { saveCats(); metaRender(); }
+}
+function delCat(id) { M.cat.cats = M.cat.cats.filter(c => c.id !== id); Object.keys(M.cat.asg).forEach(n => { if (M.cat.asg[n] === id) delete M.cat.asg[n]; }); if (M.fil === id) M.fil = ''; saveCats(); metaRender(); }
+/* Informe del periodo para el filtro elegido (y, si se pide, una persona): suma los de cada campaña. */
+const selKeys = who => { const ns = selNames(); return ns ? ns.map(n => 'k:' + n + (who ? '\t' + who : '')) : [who ? 'p:' + who : 'rep']; };
+function repFor(who = '') {
+  const rs = selKeys(who).map(got); if (rs.some(r => !r)) return null;
+  if (!M.fil) return rs[0];
+  const add = (k, f) => rs.reduce((t, r) => t + (num(f(xf(r, k))) || 0), 0), es = n => String(Math.round(n * 100) / 100).replace('.', ','), xifres = {};
+  ['Leads entrats', 'Gastat a Meta', 'Hi hem parlat'].forEach(k => { xifres[k] = `${es(add(k, cur))} (abans ${es(add(k, prv))})`; });
+  const files = BUCK.map(([re]) => { const x = rs.flatMap(r => r.velocitat?.files || []).filter(r => re.test(r['Fins al 1r contacte'] || '')), n = sum(x.map(r => ({ n: +r.Leads || 0 })), 'n'); return { 'Fins al 1r contacte': x[0]?.['Fins al 1r contacte'] || '', Leads: n, 'Hi hem parlat': n ? x.reduce((s, r) => s + (+r.Leads || 0) * (num(r['Hi hem parlat']) || 0), 0) / n : 0 }; });
+  /* La mediana no se puede sumar: con varias campañas se dice en qué tramo cae. */
+  const done = files.slice(0, -1), T = sum(done, 'Leads'); let a = 0; const i = done.findIndex(f => (a += f.Leads) >= T / 2 && T);
+  xifres['Fins al 1r contacte'] = rs.length === 1 ? xf(rs[0], 'Fins al 1r contacte') : i < 0 ? '—' : BUCK[i][1];
+  return { xifres, velocitat: { files }, pend: rs.reduce((t, r) => t + pend24(r), 0) };
+}
+const BUCK = [[/menys de 5/i, 'menos de 5 min'], [/5.30 min/i, 'de 5 a 30 min'], [/30 min.+2 h/i, 'de 30 min a 2 h'], [/2.24 h/i, 'de 2 a 24 h'], [/1.3 dies/i, 'de 1 a 3 días'], [/s de 3 dies/i, 'más de 3 días'], [/encara no/i, '']];
+/* Leads que entraron hace más de 24 h y nadie ha contactado (sin contar descartados): la agenda lo dice en las conclusiones. */
+const pend24 = r => r?.pend ?? (Array.isArray(r?.conclusions) ? +(r.conclusions.join('\n').match(/(\d+) leads? fa m[ée]s de 24/i) || [])[1] || 0 : NaN);
 const ASK = /^(not_in_manifest|approval_required|consent_required|upstream_error)$/;
 async function metaAsk() {
   M.busy.rep = true; metaRender();
@@ -1035,16 +1097,23 @@ const goal = (v, t) => `<span class="goal ${v >= t ? 'good' : 'bad'}"><i style="
 function kpis(rep) {
   const v = (k, prev) => num((prev ? prv : cur)(xf(rep, k))), two = f => [f(false), f(true)], div = (a, b) => b ? a / b : NaN, ent = n => isFinite(n) ? n.toLocaleString('es-ES') : '—';
   const [g, gp] = two(p => v('Gastat a Meta', p)), [L, Lp] = two(p => v('Leads entrats', p)), [P, Pp] = two(p => v('Hi hem parlat', p));
-  const hab = (rep.embut || []).find(x => x.etapa === 'Hi hem parlat')?.cost_per_lead_que_hi_arriba;
-  const cpl = v('Cost per lead') || div(g, L), cpc = num(hab) || div(g, P), conv = div(P, L) * 100, pr = v('Propostes enviades'), prp = v('Propostes enviades', true), cl = v('Clients tancats'), clp = v('Clients tancats', true);
-  const card = (cls, t, val, sub, d) => `<div class="k ${cls}"><span class="l">${t}</span>${big(val)}${sub}${d}</div>`, s = t => `<em>${t}</em>`;
+  /* Sin filtro, los costes son los que da la agenda, sin redondeos nuestros. */
+  const paso = (r, e) => M.fil ? NaN : num((r?.embut || []).find(x => x.etapa === e)?.cost_per_lead_que_hi_arriba);
+  const cpl = (!M.fil && v('Cost per lead')) || div(g, L), cpc = paso(rep, 'Hi hem parlat') || div(g, P), conv = div(P, L) * 100, fast = fastPct(rep), pend = pend24(rep);
+  /* Propuestas y clientes: lo que ha pasado en el periodo, aunque el lead entrara antes. */
+  const act = got('act'), ar = (act?.campanyes?.files || []).filter(r => inSel(String(r.Campanya ?? ''))), av = (k, col) => !act ? NaN : M.fil ? ar.reduce((s, r) => s + (+r[col] || 0), 0) : num(cur(xf(act, k))), ap = k => M.fil ? NaN : num(prv(xf(act, k)));
+  const pr = av('Propostes enviades', 'Enviades'), ok = av('Propostes acceptades', 'Acceptades'), cl = av('Clients tancats', 'Tancats');
+  const card = (cls, t, val, sub, d = '') => `<div class="k ${cls}"><span class="l">${t}</span>${big(val)}${sub}${d}</div>`, s = t => `<em>${t}</em>`, wait = act ? '' : M.err.act && !M.busy.act ? 'no se ha podido leer' : 'leyendo la agenda…';
   return `<div class="ks">
-  ${card('', 'Por conversación', eur(cpc), s('cuesta cada lead con el que se habla'), delta(cpc, div(gp, Pp), true, eur))}
   ${card('', 'Gasto', eur(g), s('en Meta Ads'), delta(g, gp, null, eur))}
-  ${card('', 'Leads', ent(L), s(`${eur(cpl)} por lead`), delta(L, Lp, false, ent))}
-  ${card('', 'Se habla con', pct(conv), s(`${ent(P)} de ${ent(L)} leads`) + goal(conv, 50) + s('objetivo, más del 50 %'), delta(conv, div(Pp, Lp) * 100, false, pct))}
-  ${card('', 'Propuestas', ent(pr), s(pr ? `${eur(g / pr)} por propuesta` : 'ninguna todavía'), delta(pr, prp, false, ent))}
-  ${card('', 'Clientes', ent(cl), s(cl ? `${eur(g / cl)} por cliente` : 'ninguno todavía'), delta(cl, clp, false, ent))}</div>`;
+  ${card('', 'Leads', ent(L), s(L ? `${eur(cpl)} por lead` : 'ninguno todavía'), delta(L, Lp, false, ent))}
+  ${card('hot', 'Coste por conversación', eur(cpc), s(L ? `se habla con el ${pct(conv)} de los leads` : 'sin leads todavía') + (L ? goal(conv, 50) + s('objetivo, más del 50 %') : ''), delta(cpc, div(gp, Pp), true, eur))}
+  ${card('', 'Propuestas enviadas', ent(pr), s(wait || (pr ? [g ? `${eur(paso(act, 'Proposta enviada') || g / pr)} por propuesta` : '', ok ? plu(ok, 'aceptada', 'aceptadas') : ''].filter(Boolean).join(' · ') || 'en este periodo' : 'ninguna en este periodo')), delta(pr, ap('Propostes enviades'), false, ent))}
+  ${card('', 'Clientes', ent(cl), s(wait || (cl ? (g ? `${eur(g / cl)} por cliente` : 'en este periodo') : 'ninguno en este periodo')), delta(cl, ap('Clients tancats'), false, ent))}</div>
+  <div class="ks t3">
+  ${card('', 'Llamados en menos de 30 min', pct(fast), L ? goal(fast, 80) + s('objetivo, más del 80 %') : s('sin leads todavía'))}
+  ${card('', 'Hasta la primera llamada', dur(cur(xf(rep, 'Fins al 1r contacte'))) || '—', s(L ? 'espera típica de un lead' : 'sin leads todavía'))}
+  ${card(pend ? 'kred' : '', 'Más de 24 h sin llamar', ent(pend), s(pend ? `${pend === 1 ? 'lead' : 'leads'} por llamar hoy` : isFinite(pend) ? 'no hay ninguno pendiente' : 'sin datos'))}</div>`;
 }
 
 /* ---- campañas: estado y qué hacer (reglas de la guía de Meta Ads de Alba) ---- */
@@ -1056,7 +1125,7 @@ const FAST = /menys de 5|5.30 min/i;
 function fastPct(rep) { const f = rep?.velocitat?.files || [], T = f.reduce((s, r) => s + (+r.Leads || 0), 0); return T ? f.filter(r => FAST.test(r['Fins al 1r contacte'] || '')).reduce((s, r) => s + (+r.Leads || 0), 0) / T * 100 : NaN; }
 /* La agenda guarda a veces el nombre antiguo de una campaña en los periodos largos. Los 7 últimos días traen el actual:
    se pide esa campaña por su nombre actual y la fila que vuelve dice con qué nombre sale en 30 días. */
-const campKeys = () => { const a = camps(got('a7')).map(c => c.name), b = camps(got('a30')).map(c => c.name), old = new Set(a.map(n => alias(n)).filter(Boolean)); return [...a, ...b.filter(n => !a.includes(n) && !old.has(n))]; };
+const campKeys = () => { const a = camps(got('a7')).map(c => c.name), b = camps(got('a30')).map(c => curName(c.name)), old = new Set(a.map(n => alias(n)).filter(Boolean)); return [...a, ...b.filter(n => !a.includes(n) && !old.has(n))]; };
 function alias(n) { const f = camps(got('c:' + n)); return f.length === 1 ? f[0].name : null; }
 function judge(a, m) {
   const c = a.P ? a.g / a.P : Infinity, ctr = a.imp ? a.cl / a.imp * 100 : NaN, sh = m.G ? a.g / m.G : 0, mc = eur(m.cpc);
@@ -1092,8 +1161,8 @@ function steps(a) {
   return [
     [st(ctr, ctr >= 1), 'Engancha', 'Clics (CTR)', n1(ctr), 'Más del 1 %', 'La gente ve el anuncio y pasa de largo.', [['Cambia el mensaje y el arranque', 'Haz un anuncio nuevo con otra idea y otros primeros 3 segundos: una pregunta directa, una cifra o una demostración.'], ['Prueba un formato más natural', 'Una persona hablando a cámara o la pantalla de un caso real suelen funcionar mejor que algo muy producido.']]],
     [st(cpl, cpl <= 45), 'Rellena', 'Coste por lead', eur(cpl), 'Hasta 45 €', 'Hacen clic, pero pocos dejan sus datos.', [['Mejora lo que ofreces a cambio', 'En vez de «pide información», algo útil y gratis: un diagnóstico de 30 minutos, una sesión práctica o mirarles el crédito de FUNDAE. Valida con la asesoría lo que prometas de FUNDAE.'], ['Acorta el formulario', 'Quita la pregunta que menos uses para decidir a quién llamar.'], ['Cambia solo una de las dos cosas cada vez', 'Así sabrás cuál ha funcionado.']]],
-    [st(en ? a.fast : NaN, a.fast >= 80), 'Llamamos', 'En menos de 30 min', en ? pct(a.fast) : '—', 'Más del 80 %', 'Se llama tarde, y a las pocas horas el lead ya no se acuerda. Esto se arregla en el equipo, no en Meta.', [...(a.sin ? [[`Llama hoy a ${a.sin === 1 ? 'el lead' : `los ${a.sin} leads`} de esta campaña sin contactar`, 'Están en la agenda, en los leads de Meta. Empieza por los más recientes.']] : []), ['Pon una persona responsable en cada franja', 'Con aviso al móvil cada vez que entra un lead. La primera llamada, en los primeros 5 minutos.'], ['Manda un WhatsApp automático al momento', 'Quién sois, desde qué número llamáis y un enlace para reservar hora.'], ['Si no contesta, sigue estos intentos', 'A las 2 horas, segunda llamada y WhatsApp. Día 1, tercera llamada. Día 2, correo con un caso. Día 4, cuarta llamada y audio. Día 7, último mensaje y pasa a frío con el motivo.']]],
-    [st(conv, conv >= 50), 'Hablamos', 'Leads que contestan', pct(conv), 'Más del 50 %', 'Se llama, pero se habla con menos de la mitad.', [...(a.sin ? [[`Llama hoy a ${a.sin === 1 ? 'el lead' : `los ${a.sin} leads`} de esta campaña sin contactar`, 'Todavía cuentan como no hablados.']] : []), ['Usa el formulario de «Mayor intención»', 'La persona revisa sus datos antes de enviarlos. Desactiva el autorrelleno del teléfono para que no lleguen números antiguos.'], ['Avisa de la llamada en la pantalla final', '«Te llamamos en los próximos 15 minutos desde este número», con un enlace para reservar hora.'], ['Haz todos los intentos antes de darlo por perdido', 'Cuatro llamadas en días y franjas distintas, más WhatsApp y un correo, durante 7 días.']]],
+    [st(en ? a.fast : NaN, a.fast >= 80), 'Llamamos', 'En menos de 30 min', en ? pct(a.fast) : '—', 'Más del 80 %', 'Se llama tarde, y a las pocas horas el lead ya no se acuerda. Esto se arregla en el equipo, no en Meta.', [...(a.sin ? [[`Llama hoy a ${a.sin === 1 ? 'el lead' : `los ${a.sin} leads`} de esta campaña que ${a.sin === 1 ? 'lleva' : 'llevan'} más de un día sin llamar`, 'Están en la agenda, en los leads de Meta. Empieza por los más recientes.']] : []), ['Pon una persona responsable en cada franja', 'Con aviso al móvil cada vez que entra un lead. La primera llamada, en los primeros 5 minutos.'], ['Manda un WhatsApp automático al momento', 'Quién sois, desde qué número llamáis y un enlace para reservar hora.'], ['Si no contesta, sigue estos intentos', 'A las 2 horas, segunda llamada y WhatsApp. Día 1, tercera llamada. Día 2, correo con un caso. Día 4, cuarta llamada y audio. Día 7, último mensaje y pasa a frío con el motivo.']]],
+    [st(conv, conv >= 50), 'Hablamos', 'Leads que contestan', pct(conv), 'Más del 50 %', 'Se llama, pero se habla con menos de la mitad.', [...(a.sin ? [[`Llama hoy a ${a.sin === 1 ? 'el lead' : `los ${a.sin} leads`} de esta campaña que ${a.sin === 1 ? 'lleva' : 'llevan'} más de un día sin llamar`, 'Todavía cuentan como no hablados.']] : []), ['Usa el formulario de «Mayor intención»', 'La persona revisa sus datos antes de enviarlos. Desactiva el autorrelleno del teléfono para que no lleguen números antiguos.'], ['Avisa de la llamada en la pantalla final', '«Te llamamos en los próximos 15 minutos desde este número», con un enlace para reservar hora.'], ['Haz todos los intentos antes de darlo por perdido', 'Cuatro llamadas en días y franjas distintas, más WhatsApp y un correo, durante 7 días.']]],
     [st(a.L > 25 ? a.prop : NaN, a.prop > 0), 'Avanza', 'Propuestas', String(a.prop), 'Desde 25 leads', 'Se habla con ellos, pero no se llega a propuesta.', [['Cierra la reunión en la primera llamada', '30 minutos, con día y hora, antes de colgar.'], ['Pregunta siempre lo mismo', 'Qué les ha hecho mirarlo ahora, cuántas personas son y de qué departamentos. Si no hay necesidad clara, apúntalo como motivo.'], ['Revisa la oferta de entrada', 'Tiene que resolver algo pequeño y concreto que lleve a la formación.']]]
   ];
 }
@@ -1103,8 +1172,8 @@ function adsModel() {
   const m = { G, L, P, cpl: L ? G / L : NaN, cpc: P ? G / P : NaN, cpp: PR ? G / PR : NaN };
   const by = rep => Object.fromEntries(camps(rep).map(c => [c.name, c.g])), s7 = by(a7), s1 = by(got('ayer')), ad7 = {}; adsOf(a7).forEach(a => { ad7[a.ad] = (ad7[a.ad] || 0) + a.g; });
   m.rows = campKeys().flatMap(n => {
-    const rep = got('c:' + n), one = camps(rep), own = alias(n), c = one.length === 1 ? one[0] : base.find(x => x.name === n); if (!c) return [];
-    const ads = one.length === 1 ? adsOf(rep) : [], g7 = s7[n] ?? s7[own] ?? 0, g1 = s1[n] ?? s1[own] ?? 0, fast = one.length === 1 ? fastPct(rep) : NaN, sin = one.length === 1 ? sum((rep?.velocitat?.files || []).filter(r => /encara no/i.test(r['Fins al 1r contacte'] || '')).map(r => ({ n: +r.Leads || 0 })), 'n') : 0;
+    const rep = got('c:' + n), one = camps(rep), own = alias(n), c = one.length === 1 ? one[0] : base.find(x => curName(x.name) === n); if (!c) return [];
+    const ads = one.length === 1 ? adsOf(rep) : [], g7 = s7[n] ?? s7[own] ?? 0, g1 = s1[n] ?? s1[own] ?? 0, fast = one.length === 1 ? fastPct(rep) : NaN, sin = one.length === 1 ? pend24(rep) || 0 : 0;
     const est = g1 > 0 ? ['on', 'Activa'] : g7 > 0 ? ['mid', got('ayer') ? 'Sin gasto ayer' : 'Con gasto esta semana'] : ['off', 'Parada'];
     if (ads.length < 2) return [{ ...c, name: n, id: n, g7, est, fast, sin }];
     /* varios anuncios en la campaña: una fila por anuncio, con su nombre debajo */
@@ -1117,23 +1186,49 @@ const day = c => { const [y, m, d] = c.split('-'); return new Date(+y, m - 1, +d
 const todoList = a => `<ol class="todo">${a.map(([t, d]) => `<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('')}</ol>`;
 function detail(r, m) {
   const st = steps(r), bad = st.find(s => s[0] === 'bad'), p = plan(r, m), same = bad && bad[1] === 'Engancha' && p.n, two = bad && !same, mark = { good: '✓', bad: '!', nd: '–' };
-  return `<div class="cdet"><p class="why"><b>Por qué:</b> ${esc(r.why)}</p>
+  return `<p class="why"><b>Por qué:</b> ${esc(r.why)}</p>
   <ol class="path" aria-label="Dónde se pierden los leads">${st.map(s => `<li class="${s[0]}${s === bad ? ' first' : ''}"><span><i aria-hidden="true">${mark[s[0]]}</i>${s[1]}</span><b>${esc(s[3])}</b><small>${s[2]}<br>${s[0] === 'nd' ? 'faltan datos' : s[4].charAt(0).toLowerCase() + s[4].slice(1)}</small></li>`).join('')}</ol>
   <div class="cplan${two ? '' : ' one'}"><section class="blo"><h3>Qué hacer con el anuncio</h3>${todoList(p.s)}</section>
   ${two ? `<section class="blo"><h3>Lo primero que falla: ${esc(bad[1].toLowerCase())}</h3><p>${esc(bad[5])}</p>${todoList(bad[6])}</section>` : ''}</div>
   ${p.n ? `<section class="blo"><h3>Ideas para el anuncio nuevo</h3><p>Elige al menos dos cosas distintas a las del anuncio actual.</p><div class="ideas">${IDEAS.map(([t, l]) => `<div><h4>${t}</h4>${l.map(x => `<span>${x}</span>`).join('')}</div>`).join('')}</div></section>` : ''}
-  <div class="dos"><div><h4>Cuándo volver a mirarla</h4>${esc(p.v)}</div><div><h4>Qué evitar</h4>${esc(p.no)}</div></div></div>`;
+  <div class="dos"><div><h4>Cuándo volver a mirarla</h4>${esc(p.v)}</div><div><h4>Qué evitar</h4>${esc(p.no)}</div></div>`;
 }
-function adsList() {
-  const m = adsModel(), on = m.rows.filter(r => r.est[0] === 'on').length, off = m.rows.filter(r => r.est[0] === 'off'), rows = M.adsAll ? m.rows : m.rows.filter(r => r.est[0] !== 'off');
-  if (!m.rows.length) return '<p class="mnote">La agenda no tiene campañas con gasto en los últimos 30 días.</p>';
-  const last = [...(got('a7')?.evolucio?.punts || [])].reverse().find(x => +x.despesa > 0), cell = (t, v, x = '') => `<span class="cn${x}"><b>${v}</b><small>${t}</small></span>`;
-  return `${on || !got('ayer') ? '' : `<p class="spa">Ninguna campaña gastó ayer según la agenda.${last && /^\d{4}-\d\d-\d\d$/.test(last.clau) ? ` El último gasto es del ${day(last.clau)}.` : ''} Si no las has pausado, revisa los avisos de la cuenta de Meta.</p>`}
-  <div class="mcamps">${rows.map((r, i) => { const op = M.open === r.id; return `<article class="camp ${r.k}${op ? ' open' : ''}"><div class="chd"><button class="cst" data-mopen="${esc(r.id)}" aria-expanded="${op}" aria-controls="cd${i}" aria-label="${esc(r.d)}: ${op ? 'cerrar' : 'ver qué hacer'} en ${esc(r.name)}"><span class="pill">${esc(r.d)}</span><span class="cgo">${op ? 'Cerrar' : 'Ver qué hacer'}<i aria-hidden="true">›</i></span></button>
-  <div class="cname"><b>${esc(r.name)}</b><small><span class="mtag ${r.est[0]}">${r.est[1]}</span>${r.ad ? ` · ${esc(r.ad)}` : ''}</small><span class="cdo"><b>Toca:</b> ${esc(r.todo.charAt(0).toLowerCase() + r.todo.slice(1))}</span></div>
-  <div class="cnums">${cell('gasto', eur(r.g))}${cell('leads', r.L)}${cell('por lead', r.L ? eur(r.cpl || r.g / r.L) : '—')}${cell(r.L ? `hablados · ${pct(r.P / r.L * 100)}` : 'hablados', r.P)}${cell('por conversación', r.P ? eur(r.g / r.P) : '—', ' key')}</div></div>
-  <div class="cdw" id="cd${i}"${op ? '' : ' hidden'}>${op ? detail(r, m) : ''}</div></article>`; }).join('') || '<p class="mnote">Ninguna campaña con gasto en los últimos 7 días.</p>'}</div>
-  ${off.length ? `<button class="lnk" data-mall="${M.adsAll ? 0 : 1}">${M.adsAll ? 'Ocultar las paradas' : `Ver también las paradas (${off.length})`}</button>` : ''}`;
+/* Aviso de arriba: ninguna campaña gastó ayer. */
+function noSpend() {
+  if (!got('ayer') || adsModel().rows.some(r => r.est[0] === 'on')) return '';
+  const last = [...(got('a7')?.evolucio?.punts || [])].reverse().find(x => +x.despesa > 0);
+  return `<p class="spa">Ninguna campaña gastó ayer según la agenda.${last && /^\d{4}-\d\d-\d\d$/.test(last.clau) ? ` El último gasto es del ${day(last.clau)}.` : ''} Si no las has pausado, revisa los avisos de la cuenta de Meta.</p>`;
+}
+const catSel = n => { const id = catOf(n); return `<select class="ctag ${id ? catTone(id) : ''}" data-mcat="${esc(n)}" aria-label="Categoría de ${esc(n)}"${S.live ? '' : ' disabled'}><option value="">Sin categoría</option>${M.cat.cats.map(c => `<option value="${esc(c.id)}"${c.id === id ? ' selected' : ''}>${esc(c.n)}</option>`).join('')}<option value="+">Nueva categoría…</option></select>`; };
+function catFilter() {
+  const cs = M.cat.cats, b = (v, t, cls) => `<button class="pp txt" data-mfil="${esc(v)}" aria-pressed="${M.fil === v}">${cls ? `<i class="cdot ${cls}"></i>` : ''}${esc(t)}</button>`;
+  return `<div class="pps cfil${M.fil ? ' f' : ''}" role="group" aria-label="Categoría">${cs.length ? b('', 'Todas') + cs.map(c => b(c.id, c.n, catTone(c.id))).join('') + (allCamps().some(n => !catOf(n)) ? b('-', 'Sin categoría') : '') : ''}<button class="pp txt add" data-medit="1" aria-expanded="${M.edit}">${M.edit ? 'Cerrar categorías' : cs.length ? 'Editar categorías' : 'Crear categorías'}</button></div>`;
+}
+function catEditor() {
+  const cs = M.cat.cats, ns = allCamps(), used = id => ns.filter(n => catOf(n) === id).length;
+  return `<section class="mpan cats" aria-label="Categorías"><div><h3>Categorías</h3><form class="cadd" data-madd="1"><input id="catNew" maxlength="40" placeholder="${M.pend ? `Nueva categoría para ${esc(M.pend)}` : 'Copilot, Implementación, FUNDAE…'}" aria-label="Nueva categoría"${S.live ? '' : ' disabled'}><button class="mbtn"${S.live ? '' : ' disabled'}>Añadir</button></form>
+  <ul class="clist">${cs.map(c => `<li><i class="cdot ${catTone(c.id)}"></i><input data-mren="${esc(c.id)}" value="${esc(c.n)}" maxlength="40" aria-label="Nombre de la categoría ${esc(c.n)}"${S.live ? '' : ' disabled'}><small>${plu(used(c.id), 'campaña', 'campañas')}</small><button class="lnk" data-mdel="${esc(c.id)}">${M.del === c.id ? 'Confirmar' : 'Quitar'}</button></li>`).join('') || '<li class="non">Todavía no hay ninguna.</li>'}</ul></div>
+  <div><h3>Campañas</h3><ul class="clist">${ns.map(n => `<li><span>${esc(n)}</span>${catSel(n)}</li>`).join('') || '<li class="non">Leyendo la agenda…</li>'}</ul></div>
+  ${S.live ? '' : '<p class="mnote">Ahora mismo no se puede guardar en esta vista, así que las categorías no se pueden cambiar.</p>'}</section>`;
+}
+/* Estados del filtro de campañas. Activa: gastó ayer; el resto, paradas. */
+const ESTADOS = [['', 'Todas', () => true], ['on', 'Activas', r => r.est[0] === 'on'], ['off', 'Paradas', r => r.est[0] !== 'on'], ['bad', 'Por arreglar', r => r.k === 'bad']];
+/* Las de los últimos 30 días y, al final, las antiguas (con sus cifras de siempre y sin diagnóstico). */
+function campRows() {
+  const m = adsModel(), now = new Set(m.rows.map(r => r.name));
+  const old = camps(got('tot')).map(c => ({ ...c, name: curName(c.name) })).filter(c => !now.has(c.name) && (c.g || c.L)).map(c => ({ ...c, id: c.name, old: true, k: 'nd', d: 'Terminada', est: ['off', 'Sin gasto en 30 días'] }));
+  return [m, [...m.rows, ...old].filter(r => inSel(r.name))];
+}
+function campHead(rows) {
+  const cs = M.cat.cats, o = (v, t) => `<option value="${esc(v)}"${M.fil === v ? ' selected' : ''}>${esc(t)}</option>`;
+  return `<div class="cfs"><div class="mseg" role="group" aria-label="Estado">${ESTADOS.map(([v, t, f]) => `<button data-mest="${v}" aria-pressed="${M.est === v}">${t} (${rows.filter(f).length})</button>`).join('')}</div>${cs.length ? `<select class="csel" data-mfsel="1" aria-label="Categoría">${o('', 'Todas las categorías')}${cs.map(c => o(c.id, c.n)).join('')}${o('-', 'Sin categoría')}</select>` : ''}</div>`;
+}
+function adsList(m, all) {
+  const rows = all.filter(ESTADOS.find(e => e[0] === M.est)[2]), cell = (t, v, x = '') => `<span class="cn${x}"><b>${v}</b><small>${t}</small></span>`, conv = r => r.P ? eur(r.g / r.P) : '—';
+  if (!rows.length) return '<p class="mnote">No hay ninguna campaña con estos filtros.</p>';
+  return `<div class="mcamps">${rows.map((r, i) => { const op = M.open === r.id, id = catOf(r.name); return `<article class="camp ${r.k}${op ? ' open' : ''}"><button class="chd" data-mopen="${esc(r.id)}" aria-expanded="${op}" aria-controls="cd${i}"><span class="pill">${esc(r.d)}</span><span class="cname"><b>${esc(r.name)}</b><small><span class="mtag ${r.est[0]}">${r.est[1]}</span>${r.ad ? ` · ${esc(r.ad)}` : ''}</small></span>${id ? `<span class="ctag ${catTone(id)}">${esc(M.cat.cats.find(c => c.id === id).n)}</span>` : '<span></span>'}<span class="cmin"><b>${r.L}</b> ${r.L === 1 ? 'lead' : 'leads'}</span><span class="cmin key"><b>${conv(r)}</b> por conversación</span><i class="chev" aria-hidden="true">›</i></button>
+  <div class="cdw" id="cd${i}"${op ? '' : ' hidden'}>${op ? `<div class="cdet"><div class="cnums">${cell('gasto', eur(r.g))}${cell('leads', r.L)}${cell('por lead', r.L ? eur(r.cpl || r.g / r.L) : '—')}${cell(r.L ? `hablados · ${pct(r.P / r.L * 100)}` : 'hablados', r.P)}${cell('por conversación', conv(r), ' key')}</div>
+  <div class="cdo">${r.old ? '<span>Cifras desde que empezó.</span>' : `<span><b>Toca:</b> ${esc(r.todo.charAt(0).toLowerCase() + r.todo.slice(1))}</span>`}<label>Categoría ${catSel(r.name)}</label></div>${r.old ? '' : detail(r, m)}</div>` : ''}</div></article>`; }).join('')}</div>`;
 }
 
 /* ---- rapidez de la primera llamada, por comercial ---- */
@@ -1148,28 +1243,31 @@ const strip = s => `<span class="stack" role="img" aria-label="${s.b.filter(x =>
 const ini = (p, i) => `<span class="ini c${i % 4}" aria-hidden="true">${esc(p.split(/\s+/).map(x => x[0]).join('').slice(0, 2).toUpperCase())}</span>`;
 /* Devuelve [pastillas de comerciales, contenido]: las pastillas van en la cabecera del bloque. */
 function speed() {
-  const ps = people(), who = ps.includes(M.who) ? M.who : '', k = who ? 'p:' + who : 'rep', rep = got(k);
+  const ps = people(), who = ps.includes(M.who) ? M.who : '', rep = repFor(who), bad = selKeys(who).find(k => !got(k) && M.err[k] && !M.busy[k]);
   const chips = `<div class="pps${who ? ' f' : ''}" role="group" aria-label="Comercial"><button class="pp txt" data-mwho="" aria-pressed="${!who}">Todo el equipo</button>${ps.map((p, i) => `<button class="pp" data-mwho="${esc(p)}" aria-pressed="${p === who}">${ini(p, i)}${esc(p)}</button>`).join('')}</div>`;
-  if (!rep) return [chips, `<p class="mnote">${M.err[k] && !M.busy[k] ? esc(mcpErr(M.err[k])[0]) : 'Leyendo la agenda…'}</p>`];
+  if (!rep) return [chips, `<p class="mnote">${bad ? esc(mcpErr(M.err[bad])[0]) : 'Leyendo la agenda…'}</p>`];
   const s = speedOf(rep); if (!s.T) return [chips, '<p class="mnote">No hay leads en este periodo.</p>'];
-  const comp = !who && ps.length > 1 ? `<div class="mpan"><h3>Comparación entre comerciales</h3><div class="crh" aria-hidden="true"><span>Comercial</span><span>1.ª llamada</span><span>En 30 min</span><span>Hablados</span></div>${ps.map((p, i) => { const r = got('p:' + p); if (!r) return `<div class="cr">${ini(p, i)}<b>${esc(p)}<small>Leyendo…</small></b></div>`; const x = speedOf(r); return `<button class="cr" data-mwho="${esc(p)}">${ini(p, i)}<b>${esc(p)}<small>${plu(x.T, 'lead', 'leads')}</small></b><span aria-label="Primera llamada: ${esc(x.med)}">${esc(x.med)}</span><span aria-label="En menos de 30 min: ${pct(x.fast)}">${pct(x.fast)}</span><span aria-label="Hablados: ${pct(x.conv)}">${pct(x.conv)}</span>${strip(x)}</button>`; }).join('')}</div>` : '';
-  return [chips, `<div class="ks t3"><div class="k"><span class="l">Primera llamada</span>${big(s.med)}<em>la mitad de los leads espera más que esto</em></div>
-  <div class="k"><span class="l">En menos de 30 min</span>${big(pct(s.fast))}${goal(s.fast, 80)}<em>objetivo, más del 80 %</em></div><div class="k"><span class="l">Se habla con</span>${big(pct(s.conv))}${goal(s.conv, 50)}<em>objetivo, más del 50 %</em></div></div>
-  <div class="sgrid${comp ? '' : ' one'}"><div class="mpan"><h3>Cuánto se tarda en llamar</h3>${strip(s)}${s.b.map(x => `<div class="hbar"><span class="lab">${x.t}</span><span class="trk"><i class="sw ${x.k}" style="width:${x.p}%"></i></span><b>${x.n}</b><small>${pct(x.p)}</small>${x.k !== 'nd' && x.n ? `<small class="talk">se habla con el ${pct(x.h)}</small>` : ''}</div>`).join('')}</div>${comp}</div>${who ? '<p class="mnote">Cuenta los leads que lleva esta persona. Los que aún no tienen responsable solo salen en Todo el equipo.</p>' : ''}`];
+  const comp = !who && ps.length > 1 ? `<div class="mpan"><h3>Comparación entre comerciales</h3><div class="crh" aria-hidden="true"><span>Comercial</span><span>1.ª llamada</span><span>En 30 min</span><span>Hablados</span></div>${ps.map((p, i) => { const r = repFor(p); if (!r) return `<div class="cr">${ini(p, i)}<b>${esc(p)}<small>Leyendo…</small></b></div>`; const x = speedOf(r); return `<button class="cr" data-mwho="${esc(p)}">${ini(p, i)}<b>${esc(p)}<small>${plu(x.T, 'lead', 'leads')}</small></b><span aria-label="Primera llamada: ${esc(x.med)}">${esc(x.med)}</span><span aria-label="En menos de 30 min: ${pct(x.fast)}">${pct(x.fast)}</span><span aria-label="Hablados: ${pct(x.conv)}">${pct(x.conv)}</span>${strip(x)}</button>`; }).join('')}</div>` : '';
+  return [chips, `${!who ? '' : `<div class="ks t3"><div class="k"><span class="l">Primera llamada</span>${big(s.med)}<em>espera típica de un lead</em></div>
+  <div class="k"><span class="l">En menos de 30 min</span>${big(pct(s.fast))}${goal(s.fast, 80)}<em>objetivo, más del 80 %</em></div><div class="k"><span class="l">Se habla con</span>${big(pct(s.conv))}${goal(s.conv, 50)}<em>objetivo, más del 50 %</em></div></div>`}
+  <div class="sgrid${comp ? '' : ' one'}"><div class="mpan"><h3>Cuánto se tarda en llamar</h3>${strip(s)}${s.b.map(x => `<div class="hbar"><span class="lab">${x.t}</span><span class="trk"><i class="sw ${x.k}" style="width:${x.p}%"></i></span><b>${x.n}</b><small>${pct(x.p)}</small>${x.k !== 'nd' && x.n ? `<small class="talk">se habla con el ${pct(x.h)}</small>` : ''}</div>`).join('')}</div>${comp}</div><p class="mnote">Cuenta el primer contacto apuntado en la agenda, sea llamada, WhatsApp o correo.</p>${who ? '<p class="mnote">Cuenta los leads que lleva esta persona. Los que aún no tienen responsable solo salen en Todo el equipo.</p>' : ''}`];
 }
 function metaRender() {
   if (!M.on || M.own !== true) return;
-  const rep = got('rep'), at = M.at[qid('rep')] || 0, busy = Object.values(M.busy).some(Boolean), lab = PERIODOS.find(p => p[0] === M.per)[1];
-  const act = document.activeElement, foc = act?.closest?.('#view') && ['mper', 'mopen', 'mwho', 'mall', 'mref'].find(k => act.dataset[k] != null), fv = foc && act.dataset[foc], reg = foc === 'mwho' && act.classList.contains('cr');
+  /* No se repinta mientras se escribe una categoría o hay un desplegable abierto. */
+  if (M.hold || document.activeElement?.matches?.('#view .cats input')) { M.dirty = true; return; }
+  M.dirty = false;
+  const rep = got('rep') && repFor(), bad = got('rep') && selKeys().find(k => !got(k) && M.err[k] && !M.busy[k]), at = M.at[qid('rep')] || 0, busy = Object.values(M.busy).some(Boolean), lab = PERIODOS.find(p => p[0] === M.per)[1];
+  const act = document.activeElement, foc = act?.closest?.('#view') && ['mper', 'mopen', 'mwho', 'mest', 'mref', 'mfil', 'medit', 'mcat', 'mdel', 'mfsel'].find(k => act.dataset[k] != null), fv = foc && act.dataset[foc], reg = foc === 'mwho' && act.classList.contains('cr');
   const ready = got('a30') && got('a7') && !campKeys().some(n => !got('c:' + n) && !M.err['c:' + n]) && (got('ayer') || M.err.ayer), e = M.err.a30 || M.err.a7;
   const wait = '<p class="mnote">Leyendo la agenda…</p>';
-  const flo = ready ? adsModel().rows : [], cnt = f => new Set(flo.filter(r => r.est[0] !== 'off' && f(r)).map(r => r.name)).size, nb = cnt(r => r.k === 'bad'), nt = cnt(() => true);
-  const [spc, spb] = rep ? speed() : [];
-  $('#view').innerHTML = `<div class="mview"><div class="mwrap"><header class="mtop"><h1>Meta Ads</h1><div class="mseg" role="group" aria-label="Periodo">${PERIODOS.map(([v, t]) => `<button data-mper="${v}" aria-pressed="${v === M.per}">${t}</button>`).join('')}</div><button class="mchip${busy ? ' busy' : ''}" data-mref="1" title="Volver a leer la agenda" ${busy ? 'disabled' : ''}><i></i>${busy ? 'Leyendo la agenda…' : at ? `Actualizar · ${esc(ago(at))}` : 'Actualizar'}</button></header>
-  ${!rep ? sec('rep', '', () => '') : `<section aria-label="${esc(lab)}">${M.err.rep ? `<p class="mnote">${esc(mcpErr(M.err.rep)[0])} Se muestran los últimos datos.</p>` : ''}${kpis(rep)}</section>
-  <section><div class="sech"><h2>Campañas</h2>${ready && nt ? `<span>${nt} en los últimos 30 días</span>${nb ? `<span class="w">${nb} con algo que arreglar</span>` : '<span>ninguna en rojo</span>'}` : '<span>últimos 30 días</span>'}</div>${ready ? adsList() : e && !M.busy.a30 && !M.busy.a7 ? `<p class="mbad">${esc(mcpErr(e)[0])}</p>` : wait}</section>
+  const [cm, crs] = ready ? campRows() : [null, []];
+  const [spc, spb] = got('rep') ? speed() : [], cs = act?.closest?.('.cats') ? '.cats ' : '';
+  $('#view').innerHTML = `<div class="mview"><div class="mwrap"><header class="mtop"><h1>Meta Ads</h1><div class="mseg" role="group" aria-label="Periodo">${PERIODOS.map(([v, t]) => `<button data-mper="${v}" aria-pressed="${v === M.per}">${t}</button>`).join('')}</div><button class="mchip${busy ? ' busy' : ''}" data-mref="1" title="Volver a leer la agenda" ${busy ? 'disabled' : ''}><i></i>${busy ? 'Leyendo la agenda…' : at ? `Actualizar · ${esc(ago(at))}` : 'Actualizar'}</button>${got('rep') ? catFilter() : ''}</header>
+  ${!got('rep') ? sec('rep', '', () => '') : `${M.edit ? catEditor() : ''}${ready ? noSpend() : ''}<section aria-label="${esc(lab)}">${M.err.rep ? `<p class="mnote">${esc(mcpErr(M.err.rep)[0])} Se muestran los últimos datos.</p>` : ''}${rep ? kpis(rep) : bad ? `<p class="mbad">${esc(mcpErr(M.err[bad])[0])}</p>` : wait}</section>
+  <section><div class="sech"><h2>Campañas</h2><span>últimos 30 días</span>${ready ? campHead(crs) : ''}</div>${ready ? adsList(cm, crs) : e && !M.busy.a30 && !M.busy.a7 ? `<p class="mbad">${esc(mcpErr(e)[0])}</p>` : wait}</section>
   <section><div class="sech"><h2>Rapidez de la primera llamada</h2><span>${esc(lab.toLowerCase())}</span>${spc}</div>${spb}</section>`}</div></div>`;
-  if (foc) [...document.querySelectorAll(`#view [data-${foc}]`)].find(b => b.dataset[foc] === fv && (foc !== 'mwho' || b.classList.contains('cr') === reg))?.focus({ preventScroll: true });
+  if (foc) [...document.querySelectorAll(`#view ${foc === 'mcat' ? cs || '.camp ' : ''}[data-${foc}]`)].find(b => b.dataset[foc] === fv && (foc !== 'mwho' || b.classList.contains('cr') === reg))?.focus({ preventScroll: true });
 }
 const META_ICON = `<svg class="px" viewBox="0 0 30 22" aria-hidden="true"><rect x="0" y="21" width="30" height="1" fill="#3d5d93"/><rect x="2" y="14" width="4" height="7" fill="#2a6fc4"/><rect x="8" y="10" width="4" height="11" fill="#3b86d6"/><rect x="14" y="12" width="4" height="9" fill="#2a6fc4"/><rect x="20" y="6" width="4" height="15" fill="#6BC3E1"/><rect x="2" y="9" width="2" height="2" fill="#bdf0ff"/><rect x="4" y="7" width="2" height="2" fill="#bdf0ff"/><rect x="6" y="5" width="2" height="2" fill="#bdf0ff"/><rect x="8" y="5" width="2" height="2" fill="#bdf0ff"/><rect x="10" y="6" width="2" height="2" fill="#bdf0ff"/><rect x="12" y="7" width="2" height="2" fill="#bdf0ff"/><rect x="14" y="6" width="2" height="2" fill="#bdf0ff"/><rect x="16" y="4" width="2" height="2" fill="#bdf0ff"/><rect x="18" y="3" width="2" height="2" fill="#bdf0ff"/><rect x="20" y="2" width="2" height="2" fill="#bdf0ff"/><rect x="22" y="1" width="2" height="2" fill="#bdf0ff"/><rect x="25" y="0" width="3" height="3" fill="#ffffff"/></svg>`;
 function menuView() {
@@ -1186,7 +1284,7 @@ function metaView() {
   S.agent = null; S.cur = null; S.planOpen = false; M.on = true; setTab('meta'); $('#crumb').textContent = '/ Meta Ads'; document.body.classList.remove('hubmode'); hubRO?.disconnect();
   if (location.hash !== '#meta') history.replaceState(null, '', '#meta');
   if (M.own !== true) { $('#view').innerHTML = `<div class="loading">${M.own === false ? 'Esta sección es privada. Solo puede abrirla quien administra la app.' : 'Comprobando tu acceso…'}</div>`; return; }
-  metaRender(); metaRefresh(false);
+  metaRender(); loadCats(); metaRefresh(false);
 }
 /* Meta Ads es privada: solo la ve la cuenta propietaria del artefacto. M.own es null hasta saberlo. */
 async function metaAccess() {
@@ -1197,14 +1295,28 @@ async function metaAccess() {
 $('#view').addEventListener('click', e => {
   const go = e.target.closest('[data-go]'); if (go) { if (go.dataset.go === 'meta') metaView(); else home(); return; }
   if (!M.on) return;
-  const b = e.target.closest('[data-mper],[data-mref],[data-mask],[data-mall],[data-mopen],[data-mwho]'); if (!b) return; const d = b.dataset;
+  const b = e.target.closest('[data-mper],[data-mref],[data-mask],[data-mest],[data-mopen],[data-mwho],[data-mfil],[data-medit],[data-mdel]'); if (!b) return; const d = b.dataset;
   if (d.mask) metaAsk();
-  else if (d.mall) { M.adsAll = d.mall === '1'; metaRender(); }
+  else if (d.mest != null) { M.est = d.mest; metaRender(); }
   else if (d.mopen != null) { M.open = M.open === d.mopen ? '' : d.mopen; metaRender(); }
   else if (d.mwho != null) { M.who = d.mwho; metaRender(); }
+  else if (d.mfil != null) { M.fil = d.mfil; metaRender(); metaSel(false); }
+  else if (d.medit) { M.edit = !M.edit; M.pend = M.del = ''; metaRender(); }
+  else if (d.mdel) { if (!S.live) return; if (M.del === d.mdel) { M.del = ''; delCat(d.mdel); } else { M.del = d.mdel; metaRender(); } }
   else if (d.mper) { M.per = d.mper; metaRender(); metaPeriod(); }
   else metaRefresh(true);
 });
+
+const isCat = e => M.on && e.target.matches?.('select');
+$('#view').addEventListener('pointerdown', e => { if (isCat(e) && !e.target.disabled) M.hold = true; });
+$('#view').addEventListener('change', e => {
+  if (!M.on) return; const d = e.target.dataset; M.hold = false;
+  if (d.mfsel) { M.fil = e.target.value; metaRender(); metaSel(false); }
+  else if (d.mcat != null) { if (document.activeElement !== e.target) document.activeElement?.blur(); if (e.target.value === '+') { M.edit = true; M.pend = curName(d.mcat); document.activeElement?.blur(); metaRender(); $('#catNew')?.focus(); $('#catNew')?.scrollIntoView({ block: 'center' }); } else setCat(d.mcat, e.target.value); }
+  else if (d.mren) { const c = M.cat.cats.find(x => x.id === d.mren), v = e.target.value.trim(); if (c && v) { c.n = v; saveCats(); } else if (c) e.target.value = c.n; M.dirty = true; }
+});
+$('#view').addEventListener('focusout', e => { if (!M.on) return; if (isCat(e)) M.hold = false; if (M.dirty) setTimeout(() => { if (M.dirty) metaRender(); }, 200); });
+$('#view').addEventListener('submit', e => { if (!M.on || !e.target.dataset.madd) return; e.preventDefault(); const i = $('#catNew'), v = i.value; i.value = ''; i.blur(); addCat(v); $('#catNew')?.focus({ preventScroll: true }); });
 
 /* ---------- desktop app ---------- */
 function drawIcon() {
@@ -1254,7 +1366,8 @@ metaAccess();
       S.db = db; S.uid = await user.id();
       const sn = await timeout(ccol().get(), 10000);
       S.chats = sn.docs.filter(d => d.id.startsWith('c_')).map(d => ({ id: d.id, ...d.data() })).map(c => ({ ...c, clips: c.clips || {}, notes: c.notes || '' }));
-      S.live = true; status('ok', 'Tus chats se guardan en tu cuenta');
+      const mc = sn.docs.find(d => d.id === 'meta_categorias'); if (mc) readCats(mc.data());
+      S.live = true; status('ok', 'Tus chats se guardan en tu cuenta'); if (M.on) { metaRender(); metaSel(false); }
       if (!S.busy) { if (S.agent) { if (!S.cur || S.cur.example) openAgent(S.agent.id); else $('#side') && ($('#side').innerHTML = sideHtml()); } else if (M.on) metaView(); else if ($('#stage')) home(); else menuView(); }
     } catch { status('off', 'No se han podido cargar tus chats'); }
   } else status('off', 'Esta vista no guarda los chats');
