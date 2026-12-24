@@ -49,7 +49,7 @@ Contexto para Claude Code. Este repo continúa una conversación con Alba (Westl
     - Activa: gastó ayer. Si ninguna gastó ayer, sale un aviso con la fecha del último gasto.
     - En periodos largos `informe_meta` puede devolver el nombre antiguo de una campaña renombrada. Los 7 últimos días traen el actual: la página pide cada campaña por ese nombre (filtro `campanya`) y así sabe con qué nombre sale en 30 días (`alias`).
   - **Rapidez de la primera llamada** (`speed`), del periodo elegido: todo el equipo o un comercial (filtro `responsable`). Salen solos los que llevan leads en ese periodo; con dos o más, aparece la comparación. La agenda agrupa de 5 a 30 minutos, así que se mide «en menos de 30 min» y no los 15 de la guía.
-  - **Tamaño:** compacto, con las medidas del artefacto «Calendario de formaciones» de Alba (texto de 12,5 px, cifras de 20 px, tarjetas con 12 px de radio y poco margen). No lo agrandes.
+  - **Aspecto** (24 de diciembre, pedido por Alba): sigue el estilo de su artefacto «GESTIÓN INTERNA», solo en esta pestaña. Fredoka en títulos y cifras, Nunito en el texto, rosa `#E8175D` de acento, pastillas de estado en pastel, filas con borde de color a la izquierda, botones con contorno y sombra dura, y etiquetas en mayúsculas pequeñas. Las variables están en `.mview` y no afectan al resto de la app. Cada métrica de arriba es una llamada a `card(...)` en `kpis`; Alba está decidiendo cuáles quiere.
   - Los datos del conector son reales: nunca los copies en la página ni en el repo.
 - **Chats:** se guardan con `db` en `data/users/<uid>`. Cada chat es un documento `c_…` y sus mensajes van en `data/users/<uid>/cmsgs/<chatId>`.
 
@@ -79,7 +79,7 @@ Orden para montarlo: primero Descripciones e Historias (solo texto, funcionan de
 - La página no ejecuta scripts ni envía correos. Lo que haya que ejecutar se entrega como "Encargo para Claude Code".
 - Textos de la interfaz en castellano, sin emojis.
 - Diseño:
-  - Poppins.
+  - Poppins (Meta Ads usa Fredoka y Nunito, ver su apartado).
   - Navy `#1E355F`, celeste `#6BC3E1`.
   - Portada oscura; chats claros.
   - Letra contenida: Alba pidió un tamaño algo más pequeño.
